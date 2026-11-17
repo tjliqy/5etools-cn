@@ -1048,6 +1048,8 @@ Parser.itemRechargeToFull = function (recharge) {
 Parser.ITEM_MISC_TAG_TO_FULL = {
 	"CF/W": "创造食物/水",
 	"CNS": "消耗品",
+	"DRK": "饮品",
+	"FOD": "食品",
 	"TT": "小装饰品",
 };
 Parser.itemMiscTagToFull = function (type) {

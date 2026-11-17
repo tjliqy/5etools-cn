@@ -4303,7 +4303,7 @@ Renderer.utils = class {
 					}
 
 					const prereqsToJoin = Object.entries(pr)
-						.filter(([k]) => !prereqsShared[k])
+						.filter(([k]) => !(k in prereqsShared))
 						.sort(([kA], [kB]) => this._WEIGHTS[kA] - this._WEIGHTS[kB])
 						.map(([k, v]) => {
 							if (k === "note" || blocklistKeys?.has(k)) return false;
@@ -4684,38 +4684,40 @@ Renderer.utils = class {
 			}
 
 			const parts = v.map(obj => {
-				return Object.entries(obj).map(([profType, prof]) => {
-					switch (profType) {
-						case "armor": {
-							if (prof === "shield") {
-								if (isListMode) return styleHint === "classic" ? "盾牌熟练项" : "盾牌受训";
-								return styleHint === "classic" ? "熟练使用盾牌" : "盾牌受训";
-							}
+				return Object.entries(obj)
+					.map(([profType, prof]) => {
+						switch (profType) {
+							case "armor": {
+								if (prof === "shield") {
+									if (isListMode) return styleHint === "classic" ? "盾牌熟练项" : "盾牌受训";
+									return styleHint === "classic" ? "熟练使用盾牌" : "盾牌受训";
+								}
 
-							if (isListMode) return styleHint === "classic" ? `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲熟练项` : `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲受训`;
-							return styleHint === "classic" ? `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲熟练项` : `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲受训`;
+								if (isListMode) return styleHint === "classic" ? `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲熟练项` : `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲受训`;
+								return styleHint === "classic" ? `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲熟练项` : `${Parser.ARMOR_FULL_TO_CN[prof] || prof.toTitleCase()}甲受训`;
+							}
+							case "weapon": {
+								return isListMode ? `熟练于${prof}武器` : `具有${prof}武器熟练项`;
+							}
+							case "weaponGroup": {
+								return isListMode ? `熟练于${prof}武器` : `${prof.toTitleCase()}武器熟练项`;
+							}
+							case "skill": {
+								if (prof === true) return isListMode ? `技能熟练项` : `一项技能熟练项`;
+								return isListMode
+									? prof.map(skill => skill.toTitleCase()).join("+")
+									: `熟练于${prof.map(skill => `{@skill ${skill.toTitleCase()}}`).join("、")}`;
+							}
+							case "tool": {
+								if (prof === true) return isListMode ? "工具熟练项" : "熟练于一个工具";
+								return isListMode
+									? prof.map(tool => tool.toTitleCase()).join("+")
+									: `熟练于${prof.map(tool => tool.toTitleCase()).joinConjunct(", ", " 和 ")}`;
+							}
+							default: throw new Error(`Unhandled proficiency type: "${profType}"`);
 						}
-						case "weapon": {
-							return isListMode ? `熟练于${prof}武器` : `具有${prof}武器熟练项`;
-						}
-						case "weaponGroup": {
-							return isListMode ? `熟练于${prof}武器` : `${prof.toTitleCase()}武器熟练项`;
-						}
-						case "skill": {
-							if (prof === true) return isListMode ? `技能熟练项` : `一项技能熟练项`;
-							return isListMode
-								? prof.map(skill => skill.toTitleCase()).join("+")
-								: `熟练于${prof.map(skill => `{@skill ${skill.toTitleCase()}}`).join("、")}`;
-						}
-						case "tool": {
-							if (prof === true) return isListMode ? "工具熟练项" : "熟练于一个工具";
-							return isListMode
-								? prof.map(tool => tool.toTitleCase()).join("+")
-								: `熟练于${prof.map(tool => tool.toTitleCase()).joinConjunct(", ", " 和 ")}`;
-						}
-						default: throw new Error(`Unhandled proficiency type: "${profType}"`);
-					}
-				});
+					})
+					.joinConjunct(isListMode ? "+" : ", ", isListMode ? "+" : " 和 ");
 			});
 			return isListMode ? parts.join("/") : parts.joinConjunct(", ", " 或 ");
 		}
@@ -10870,7 +10872,7 @@ Renderer.monster = class {
 		// const prefix = mon.isNamedCreature ? "" : isTitleCase || isSentenceCase ? "The " : "the ";
 		const prefix = "";
 		if (shortName === true) return `${prefix}${name}`;
-		else if (shortName) return `${prefix}${!prefix && isTitleCase ? shortName.toTitleCase() : shortName.toLowerCase()}`;
+		else if (shortName) return `${prefix}${!prefix && isTitleCase ? shortName.toTitleCase() : (mon.isNamedCreature ? shortName : shortName.toLowerCase())}`;
 
 		const out = Renderer.monster.getShortNameFromName(name, {isNamedCreature: mon.isNamedCreature});
 		return `${prefix}${out}`;

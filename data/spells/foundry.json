@@ -329,12 +329,16 @@
 					"target": {
 						"template": {
 							"units": "ft",
-							"type": "cube",
-							"size": "5"
+							"type": "wall",
+							"size": "10",
+							"count": "2",
+							"width": "5",
+							"height": "5"
 						},
 						"affects": {
-							"count": "1",
-							"type": "object"
+							"count": "2",
+							"type": "space",
+							"special": "Large, unoccupied spaces"
 						}
 					}
 				}
@@ -381,15 +385,13 @@
 					"ENG_name": "Natural Weapons",
 					"name": "天生武器",
 					"type": "utility",
-					"img": "icons/creatures/abilities/fang-tooth-blood-red.webp",
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
-						{
-							"foundryId": "alterSelf2"
-						}
-					]
+					"roll": {
+						"formula": "@attributes.hd.largest",
+						"name": "Roll Largest Hit Die"
+					}
 				},
 				{
 					"ENG_name": "Attack: Claws",
@@ -409,9 +411,8 @@
 						},
 						"ability": "施法"
 					},
-					"damage": {
-						"includeBase": true,
-						"parts": [
+					"consumption": {
+						"targets": [
 							{
 								"number": 1,
 								"denomination": 6,
@@ -420,10 +421,26 @@
 									"挥砍"
 								],
 								"scaling": {
-									"number": 1
+									"mode": "amount",
+									"formula": "1"
 								}
 							}
 						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": 6,
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
 					}
 				},
 				{
@@ -444,9 +461,8 @@
 						},
 						"ability": "施法"
 					},
-					"damage": {
-						"includeBase": true,
-						"parts": [
+					"consumption": {
+						"targets": [
 							{
 								"number": 1,
 								"denomination": 6,
@@ -455,10 +471,26 @@
 									"穿刺"
 								],
 								"scaling": {
-									"number": 1
+									"mode": "amount",
+									"formula": "1"
 								}
 							}
 						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": 8,
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
 					}
 				},
 				{
@@ -466,11 +498,20 @@
 					"name": "攻击：蹄击",
 					"type": "attack",
 					"activation": {
-						"type": "action"
+						"type": ""
 					},
-					"range": {
-						"value": "5",
-						"units": "ft"
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d10",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
 					},
 					"attack": {
 						"type": {
@@ -479,9 +520,8 @@
 						},
 						"ability": "施法"
 					},
-					"damage": {
-						"includeBase": true,
-						"parts": [
+					"consumption": {
+						"targets": [
 							{
 								"number": 1,
 								"denomination": 6,
@@ -490,14 +530,70 @@
 									"钝击"
 								],
 								"scaling": {
-									"number": 1
+									"mode": "amount",
+									"formula": "1"
 								}
 							}
 						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": 12,
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Expend d12 Hit Dice",
+					"type": "heal",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "2",
+								"target": "d12",
+								"scaling": {
+									"mode": "amount",
+									"formula": "1"
+								}
+							}
+						]
+					},
+					"healing": {
+						"number": 2,
+						"denomination": 12,
+						"bonus": "@mod",
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"formula": "2d@attributes.hd.largestFace + @mod"
+						},
+						"scaling": {
+							"mode": "whole",
+							"number": 1
+						}
 					}
 				}
 			],
-			"effects": [
+			"migrationVersion": 3
+		},
+		{
+			"name": "Armor of Agathys",
+			"source": "PHB",
+			"activities": [
 				{
 					"ENG_name": "Aquatic Adaptation",
 					"name": "水栖适应",
@@ -505,11 +601,17 @@
 					"duration": {
 						"seconds": 3600
 					},
-					"changes": [
-						{
-							"key": "system.attributes.movement.swim",
-							"mode": "UPGRADE",
-							"value": 1
+					"healing": {
+						"bonus": "5",
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"formula": "5 * @item.level"
+						},
+						"scaling": {
+							"mode": "whole",
+							"formula": "5"
 						}
 					],
 					"description": "你可以在水下呼吸，并获得等于你速度的游泳速度。"
@@ -541,9 +643,6 @@
 			"ENG_name": "Animal Friendship",
 			"name": "化兽为友",
 			"source": "XPHB",
-			"system": {
-				"target.affects.count": "@item.level"
-			},
 			"activities": [
 				{
 					"type": "save",
@@ -551,11 +650,24 @@
 						"type": "action"
 					},
 					"damage": {
-						"onSave": "half"
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"str"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -563,7 +675,7 @@
 					},
 					"effects": [
 						{
-							"foundryId": "animalFriendship"
+							"foundryId": "armsOfHadar"
 						}
 					]
 				}
@@ -574,8 +686,7 @@
 					"name": "魅惑",
 					"foundryId": "animalFriendship",
 					"duration": {
-						"rounds": 1,
-						"seconds": 86400
+						"turns": 1
 					},
 					"statuses": [
 						"charmed"
@@ -597,24 +708,14 @@
 			},
 			"activities": [
 				{
-					"type": "save",
+					"name": "Cast Spell",
+					"type": "utility",
 					"activation": {
 						"type": "action"
 					},
-					"damage": {
-						"onSave": "half"
-					},
-					"save": {
-						"ability": [
-							"cha"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
-					},
 					"effects": [
 						{
-							"foundryId": "animalMessenger"
+							"foundryId": "auraOfEvasion"
 						}
 					]
 				}
@@ -647,7 +748,7 @@
 					"activation": {
 						"type": "action"
 					},
-					"profiles": [
+					"effects": [
 						{
 							"cr": "4",
 							"sizes": [
@@ -690,7 +791,7 @@
 					"activation": {
 						"type": "action"
 					},
-					"profiles": [
+					"changes": [
 						{
 							"cr": "4",
 							"sizes": [
@@ -735,12 +836,10 @@
 			"ENG_name": "Animate Dead",
 			"name": "活化死尸",
 			"source": "XPHB",
-			"system": {
-				"target.affects.count": "@item.level * 2 - 5"
-			},
 			"activities": [
 				{
-					"type": "summon",
+					"name": "Damage and Banish",
+					"type": "save",
 					"activation": {
 						"type": "action"
 					},
@@ -772,6 +871,7 @@
 			},
 			"activities": [
 				{
+					"name": "Cast Spell",
 					"type": "summon",
 					"activation": {
 						"type": "action"
@@ -796,9 +896,19 @@
 							"uuid": "@creature[活化物件（中型或更小）|xphb]"
 						}
 					],
+					"creatureTypes": [
+						"celestial",
+						"fey",
+						"fiend"
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "5 * (@item.level - 2)"
+					},
 					"match": {
-						"proficiency": true,
-						"attacks": true
+						"attacks": true,
+						"disposition": true,
+						"proficiency": true
 					}
 				}
 			],
@@ -813,22 +923,46 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "utility",
-					"activation": {
-						"type": "action"
+					"duration": {
+						"rounds": 1
 					},
-					"effects": [
+					"changes": [
 						{
-							"foundryId": "antilifeShell"
+							"key": "system.traits.dr.value",
+							"mode": "CUSTOM",
+							"value": "bludgeoning",
+							"priority": 20
+						},
+						{
+							"key": "system.traits.dr.value",
+							"mode": "CUSTOM",
+							"value": "piercing",
+							"priority": 20
+						},
+						{
+							"key": "system.traits.dr.value",
+							"mode": "CUSTOM",
+							"value": "slashing",
+							"priority": 20
 						}
 					]
 				}
 			],
-			"effects": [
+			"migrationVersion": 3
+		},
+		{
+			"name": "Blade Ward",
+			"source": "XPHB",
+			"activities": [
 				{
-					"foundryId": "antilifeShell",
-					"duration": {
-						"seconds": 3600
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"roll": {
+						"visible": true,
+						"name": "Attack Penalty",
+						"formula": "1d4"
 					}
 				}
 			],
@@ -849,12 +983,24 @@
 					"activation": {
 						"type": "action"
 					},
+					"damage": {
+						"parts": [
+							{
+								"number": 3,
+								"denomination": 8,
+								"types": [
+									"radiant"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
 					"effects": [
 						{
-							"foundryId": "antipathysympath"
-						},
-						{
-							"foundryId": "antipathysympat1"
+							"foundryId": "blindingSmite"
 						}
 					]
 				},
@@ -862,7 +1008,6 @@
 					"ENG_name": "Antipathy Save",
 					"name": "嫌恶术豁免",
 					"type": "save",
-					"img": "icons/magic/control/modfiy-luck-fortune-red.webp",
 					"activation": {
 						"type": ""
 					},
@@ -881,11 +1026,11 @@
 						"value": "120"
 					},
 					"damage": {
-						"onSave": "half"
+						"onSave": "none"
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -893,10 +1038,12 @@
 					},
 					"effects": [
 						{
-							"foundryId": "antipathysympat2"
+							"foundryId": "blindingSmite"
 						}
 					]
-				},
+				}
+			],
+			"effects": [
 				{
 					"ENG_name": "Sympathy Save",
 					"name": "关怀术豁免",
@@ -909,30 +1056,62 @@
 						"units": "日",
 						"value": "10"
 					},
+					"statuses": [
+						"blinded"
+					],
+					"description": "The target has the Blinded condition until the spell ends. At the end of each of its turns, the Blinded target makes a [[/save ability=con]] saving throw, ending the spell on itself on a success."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Booming Blade",
+			"source": "TCE",
+			"activities": [
+				{
+					"type": "damage",
 					"target": {
 						"affects": {
 							"count": "1",
 							"type": "creature"
+						},
+						"template": {
+							"units": ""
 						}
-					},
-					"range": {
-						"value": "120",
-						"units": "ft"
 					},
 					"damage": {
-						"onSave": "half"
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(floor(((@details.level + @attributes.spell.level) + 1) / 6))d8[on hit]"
+								},
+								"types": [
+									"thunder"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Catnap",
+			"source": "AU",
+			"system": {
+				"target.affects.count": "@item.level"
+			},
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"activation": {
+						"type": "action"
 					},
 					"effects": [
 						{
-							"foundryId": "antipathysympat3"
+							"foundryId": "catnap"
 						}
 					]
 				}
@@ -981,10 +1160,11 @@
 					"name": "魅惑",
 					"foundryId": "antipathysympat3",
 					"duration": {
-						"seconds": 864000
+						"value": 10,
+						"units": "minutes"
 					},
 					"statuses": [
-						"charmed"
+						"unconscious"
 					],
 					"descriptionEntries": [
 						"该生物拥有&Reference[Charmed apply=false]状态。受魅惑的生物必须在自己的回合内使用其移动力，以最安全的路线尽可能靠近目标。如果该生物距离目标5英尺以内，则不能主动远离。如果目标伤害了受魅惑的生物，则该生物可以进行一次感知豁免来终止此效果，如下所述。",
@@ -1028,6 +1208,15 @@
 							"type": "space",
 							"special": "大型、空旷的空间"
 						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "circleOfPower",
+					"name": "Circle's Power",
+					"duration": {
+						"seconds": 600
 					}
 				}
 			],
@@ -1062,15 +1251,30 @@
 					"consumption": {
 						"targets": [
 							{
-								"type": "hitDice",
-								"value": "2",
-								"target": "d6",
+								"number": 4,
+								"denomination": 4,
+								"types": [
+									"slashing"
+								],
 								"scaling": {
-									"mode": "amount",
-									"formula": "1"
+									"mode": "whole",
+									"number": 2
 								}
 							}
 						]
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Compelled Duel",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
 					},
 					"healing": {
 						"number": 2,
@@ -1079,32 +1283,34 @@
 						"types": [
 							"治疗"
 						],
-						"custom": {
-							"formula": "2d@attributes.hd.largestFace + @mod"
-						},
-						"scaling": {
-							"mode": "whole",
-							"number": 1
+						"dc": {
+							"calculation": "spellcasting"
 						}
-					}
-				},
+					},
+					"effects": [
+						{
+							"foundryId": "compelledDuel"
+						}
+					]
+				}
+			],
+			"effects": [
 				{
 					"ENG_name": "Expend d8 Hit Dice",
 					"name": "消耗d8生命骰",
 					"type": "heal",
 					"activation": {
-						"type": ""
+						"type": "action"
 					},
-					"consumption": {
-						"targets": [
+					"damage": {
+						"onSave": "half",
+						"parts": [
 							{
-								"type": "hitDice",
-								"value": "2",
-								"target": "d8",
-								"scaling": {
-									"mode": "amount",
-									"formula": "1"
-								}
+								"number": 8,
+								"denomination": 8,
+								"types": [
+									"force"
+								]
 							}
 						]
 					},
@@ -1115,15 +1321,21 @@
 						"types": [
 							"治疗"
 						],
-						"custom": {
-							"formula": "2d@attributes.hd.largestFace + @mod"
-						},
-						"scaling": {
-							"mode": "whole",
-							"number": 1
+						"dc": {
+							"calculation": "spellcasting"
 						}
 					}
-				},
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Cordon of Arrows",
+			"source": "XPHB",
+			"system": {
+				"target.affects.count": "2 * @item.level"
+			},
+			"activities": [
 				{
 					"ENG_name": "Expend d10 Hit Dice",
 					"name": "消耗d10生命骰",
@@ -1134,13 +1346,8 @@
 					"consumption": {
 						"targets": [
 							{
-								"type": "hitDice",
-								"value": "2",
-								"target": "d10",
-								"scaling": {
-									"mode": "amount",
-									"formula": "1"
-								}
+								"type": "itemUses",
+								"value": "1"
 							}
 						]
 					},
@@ -1167,15 +1374,21 @@
 					"activation": {
 						"type": ""
 					},
-					"consumption": {
-						"targets": [
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
 							{
-								"type": "hitDice",
-								"value": "2",
-								"target": "d12",
+								"number": 2,
+								"denomination": 4,
+								"types": [
+									"piercing"
+								],
 								"scaling": {
-									"mode": "amount",
-									"formula": "1"
+									"number": 1
 								}
 							}
 						]
@@ -1187,12 +1400,8 @@
 						"types": [
 							"治疗"
 						],
-						"custom": {
-							"formula": "2d@attributes.hd.largestFace + @mod"
-						},
-						"scaling": {
-							"mode": "whole",
-							"number": 1
+						"dc": {
+							"calculation": "spellcasting"
 						}
 					}
 				},
@@ -1201,18 +1410,13 @@
 					"name": "消耗d12生命骰",
 					"type": "heal",
 					"activation": {
-						"type": ""
+						"type": "action"
 					},
 					"consumption": {
 						"targets": [
 							{
-								"type": "hitDice",
-								"value": "2",
-								"target": "d12",
-								"scaling": {
-									"mode": "amount",
-									"formula": "1"
-								}
+								"type": "itemUses",
+								"value": "@item.uses.value - (2 * @item.level)"
 							}
 						]
 					},
@@ -1226,9 +1430,9 @@
 						"custom": {
 							"formula": "2d@attributes.hd.largestFace + @mod"
 						},
-						"scaling": {
-							"mode": "whole",
-							"number": 1
+						"affects": {
+							"choice": true,
+							"type": "creature"
 						}
 					}
 				}
@@ -1242,16 +1446,40 @@
 			"source": "PHB",
 			"activities": [
 				{
-					"type": "heal",
-					"healing": {
-						"custom": {
-							"enabled": true,
-							"formula": "5"
-						},
-						"types": [
-							"temphp"
-						]
-					}
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "crownOfMadness"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "crownOfMadness",
+					"name": "Spectral Crown",
+					"duration": {
+						"rounds": 1,
+						"seconds": 60
+					},
+					"statuses": [
+						"charmed"
+					],
+					"description": "The target must use its action before moving on each of its turns to make a melee attack against a creature other than itself that you mentally choose. The target can act normally on its turn if you choose no creature or if no creature is within its reach. The target repeats the [[/save ability=wis]] save at the end of each of its turns, ending the spell on itself on a success."
 				}
 			],
 			"migrationVersion": 3,
@@ -1269,20 +1497,14 @@
 					"activation": {
 						"type": "action"
 					},
-					"healing": {
-						"bonus": "5",
-						"types": [
-							"temphp"
-						],
-						"custom": {
-							"formula": "5 * @item.level"
-						},
-						"scaling": {
-							"mode": "whole",
-							"formula": "5"
+					"effects": [
+						{
+							"foundryId": "crusadersMantle"
 						}
-					}
-				},
+					]
+				}
+			],
+			"effects": [
 				{
 					"ENG_name": "Frost Damage",
 					"name": "霜冻伤害",
@@ -1291,10 +1513,16 @@
 						"type": "",
 						"condition": "当生物以近战攻击命中你时"
 					},
-					"target": {
-						"affects": {
-							"count": "1",
-							"type": "creature"
+					"changes": [
+						{
+							"key": "system.bonuses.mwak.damage",
+							"mode": "ADD",
+							"value": "1d4[radiant]"
+						},
+						{
+							"key": "system.bonuses.rwak.damage",
+							"mode": "ADD",
+							"value": "1d4[radiant]"
 						}
 					},
 					"range": {
@@ -1336,13 +1564,22 @@
 						"onSave": "half",
 						"parts": [
 							{
-								"number": 2,
+								"number": 5,
+								"denomination": 6,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 5,
 								"denomination": 6,
 								"types": [
 									"暗蚀"
 								],
 								"scaling": {
-									"mode": "whole",
 									"number": 1
 								}
 							}
@@ -1350,7 +1587,7 @@
 					},
 					"save": {
 						"ability": [
-							"str"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -1358,7 +1595,7 @@
 					},
 					"effects": [
 						{
-							"foundryId": "armsOfHadar"
+							"foundryId": "destructiveWave"
 						}
 					]
 				}
@@ -1383,7 +1620,9 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "utility",
+					"name": "Detonate Target",
+					"type": "save",
+					"description": "The target makes a Constitution saving throw, taking [[/damage average]] damage on a failed save or half as much damage on a successful one.",
 					"activation": {
 						"type": "action"
 					},
@@ -1422,9 +1661,21 @@
 					"activation": {
 						"type": "action"
 					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
 					"effects": [
 						{
-							"foundryId": "auraOfEvasion"
+							"foundryId": "disruptiveTune"
 						}
 					]
 				}
@@ -1451,35 +1702,70 @@
 					"name": "创造灵光",
 					"type": "heal",
 					"activation": {
-						"type": "action"
+						"type": "special"
 					},
 					"healing": {
 						"bonus": "1",
 						"types": [
 							"治疗"
 						],
-						"custom": {
-							"formula": "1"
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Shortened Space",
+					"type": "utility",
+					"description": "Choose this effect for an eligible creature in the Sphere. Apply the Shortened Space effect to increase the creature's Speed by 20 feet until the end of its next turn.",
+					"activation": {
+						"type": "special"
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
 						}
 					},
 					"effects": [
 						{
-							"foundryId": "auraOfLife"
+							"foundryId": "distortedDistanc"
 						}
 					]
+				},
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "Create the 60-foot-radius Sphere. Choose Dizzying Elongation or Shortened Space for each eligible creature in the Sphere.",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "sphere",
+							"size": "60"
+						},
+						"affects": {
+							"type": "space",
+							"count": "1"
+						}
+					}
 				}
 			],
 			"effects": [
 				{
-					"foundryId": "auraOfLife",
+					"foundryId": "distortedDistanc",
+					"name": "+20 Speed",
 					"duration": {
-						"seconds": 600
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"changes": [
 						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
+							"key": "system.attributes.movement.bonus",
+							"value": 20,
+							"mode": "ADD"
 						}
 					],
 					"description": "当处于此光环内时，你和你的盟友获得对暗蚀伤害的抗性，并且生命值上限不会降低。如果一个生命值为0的盟友在此光环内开始其回合，该盟友将恢复[[/healing 1 type=healing]]{1点生命值}。"
@@ -1499,28 +1785,27 @@
 					"ENG_name": "Create Aura",
 					"name": "创造灵光",
 					"type": "utility",
+					"description": "Place the 15-foot-radius Sphere and designate the willing creatures participating in the duel. Apply the {@b Dueling Ground Target} active effect to each designated creature.",
 					"activation": {
 						"type": "action"
 					},
 					"effects": [
 						{
-							"foundryId": "auraOfPurity"
+							"foundryId": "duelingGround"
 						}
 					]
 				}
 			],
 			"effects": [
 				{
-					"foundryId": "auraOfPurity",
+					"foundryId": "duelingGround",
+					"name": "Mark Dueling Ground Target",
 					"duration": {
-						"seconds": 600
+						"value": 1,
+						"units": "hours"
 					},
-					"changes": [
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
-						}
+					"statuses": [
+						"marked"
 					],
 					"description": "处于该光环范围内时，你和盟友对毒素伤害具有抗性，并且在避免或终止以下状态效应的豁免检定上具有优势：&Reference[目盲 apply=false]、&Reference[魅惑 apply=false]、&Reference[耳聋 apply=false]、&Reference[恐慌 apply=false]、&Reference[麻痹 apply=false]、&Reference[中毒 apply=false] 或 &Reference[震慑 apply=false]状态。"
 				}
@@ -1608,43 +1893,81 @@
 					},
 					"effects": [
 						{
-							"foundryId": "bane"
+							"foundryId": "elementalWeapon"
+						},
+						{
+							"foundryId": "elementalWeapon1"
+						},
+						{
+							"foundryId": "elementalWeapon2"
+						},
+						{
+							"foundryId": "elementalWeapon3"
+						},
+						{
+							"foundryId": "elementalWeapon4"
+						},
+						{
+							"foundryId": "elementalWeapon5"
+						},
+						{
+							"foundryId": "elementalWeapon6"
+						},
+						{
+							"foundryId": "elementalWeapon7"
+						},
+						{
+							"foundryId": "elementalWeapon8"
+						},
+						{
+							"foundryId": "elementalWeapon9"
+						},
+						{
+							"foundryId": "elementalWeapo10"
+						},
+						{
+							"foundryId": "elementalWeapo11"
+						},
+						{
+							"foundryId": "elementalWeapo12"
+						},
+						{
+							"foundryId": "elementalWeapo13"
+						},
+						{
+							"foundryId": "elementalWeapo14"
 						}
 					]
 				}
 			],
 			"effects": [
 				{
-					"foundryId": "bane",
+					"foundryId": "elementalWeapon",
+					"name": "Elemental Acid +1",
+					"type": "enchantment",
 					"duration": {
-						"rounds": 1,
-						"seconds": 60
+						"seconds": 3600
 					},
 					"changes": [
 						{
-							"key": "system.bonuses.abilities.save",
+							"key": "system.properties",
 							"mode": "ADD",
-							"value": "-1d4"
+							"value": "mgc"
 						},
 						{
-							"key": "system.bonuses.mwak.attack",
+							"key": "system.attack.bonus",
 							"mode": "ADD",
-							"value": "-1d4"
+							"value": 1
 						},
 						{
-							"key": "system.bonuses.msak.attack",
+							"key": "system.damage.parts",
 							"mode": "ADD",
-							"value": "-1d4"
-						},
-						{
-							"key": "system.bonuses.rsak.attack",
-							"mode": "ADD",
-							"value": "-1d4"
-						},
-						{
-							"key": "system.bonuses.rwak.attack",
-							"mode": "ADD",
-							"value": "-1d4"
+							"value": [
+								[
+									"1d4",
+									"acid"
+								]
+							]
 						}
 					],
 					"description": "当法术结束前，每当目标进行攻击检定或豁免检定时，该目标必须从攻击检定或豁免检定中减去1d4。"
@@ -1680,24 +2003,9 @@
 									"number": 1
 								}
 							}
-						]
-					},
-					"save": {
-						"ability": [
-							"cha"
-						],
-						"dc": {
-							"calculation": "spellcasting"
 						}
-					},
-					"effects": [
-						{
-							"foundryId": "banishingSmite"
-						}
-					]
-				}
-			],
-			"effects": [
+					}
+				},
 				{
 					"ENG_name": "Banished",
 					"name": "放逐",
@@ -1738,9 +2046,26 @@
 							"calculation": "spellcasting"
 						}
 					},
-					"effects": [
+					"changes": [
 						{
-							"foundryId": "banishment"
+							"key": "system.properties",
+							"mode": "ADD",
+							"value": "mgc"
+						},
+						{
+							"key": "system.attack.bonus",
+							"mode": "ADD",
+							"value": 1
+						},
+						{
+							"key": "system.damage.parts",
+							"mode": "ADD",
+							"value": [
+								[
+									"1d4",
+									"cold"
+								]
+							]
 						}
 					]
 				}
@@ -1778,10 +2103,8 @@
 						{
 							"foundryId": "barkskin"
 						}
-					]
-				}
-			],
-			"effects": [
+					}
+				},
 				{
 					"ENG_name": "Bark-like Skin",
 					"name": "树皮状皮肤",
@@ -1879,10 +2202,10 @@
 						{
 							"key": "system.abilities.wis.save.roll.mode",
 							"mode": "ADD",
-							"value": 1
+							"value": "mgc"
 						},
 						{
-							"key": "system.attributes.death.roll.mode",
+							"key": "system.attack.bonus",
 							"mode": "ADD",
 							"value": 1
 						}
@@ -18435,30 +18758,45 @@
 						{
 							"foundryId": "stoneskin"
 						}
-					]
-				}
-			],
-			"effects": [
+					],
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 3,
+									"max": 4
+								}
+							}
+						}
+					}
+				},
 				{
-					"foundryId": "stoneskin",
+					"foundryId": "elementalWeapon3",
+					"name": "Elemental Lightning +1",
+					"type": "enchantment",
 					"duration": {
 						"seconds": 3600
 					},
 					"changes": [
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.properties",
 							"mode": "ADD",
-							"value": "bludgeoning"
+							"value": "mgc"
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.attack.bonus",
 							"mode": "ADD",
-							"value": "piercing"
+							"value": 1
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.damage.parts",
 							"mode": "ADD",
-							"value": "slashing"
+							"value": [
+								[
+									"1d4",
+									"lightning"
+								]
+							]
 						}
 					]
 				}
@@ -18493,22 +18831,8 @@
 									"number": 1
 								}
 							}
-						],
-						"onSave": "none"
-					},
-					"save": {
-						"ability": [
-							"con"
-						],
-						"dc": {
-							"calculation": "spellcasting"
 						}
-					},
-					"effects": [
-						{
-							"foundryId": "stormOfVengeance"
-						}
-					]
+					}
 				},
 				{
 					"ENG_name": "Turn 2: Acid Rain",
@@ -18540,7 +18864,7 @@
 									"number": 1
 								}
 							}
-						]
+						}
 					}
 				},
 				{
@@ -18573,15 +18897,6 @@
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
-					},
-					"save": {
-						"ability": [
-							"dex"
-						],
-						"dc": {
-							"calculation": "spellcasting"
 						}
 					}
 				},
@@ -18615,7 +18930,7 @@
 									"number": 1
 								}
 							}
-						]
+						}
 					}
 				},
 				{
@@ -18690,21 +19005,14 @@
 						"dc": {
 							"calculation": "spellcasting"
 						}
-					},
-					"effects": [
-						{
-							"foundryId": "suggestion"
-						}
-					]
-				}
-			],
-			"effects": [
+					}
+				},
 				{
 					"ENG_name": "Pursuing Suggestion",
 					"name": "追随暗示",
 					"foundryId": "suggestion",
 					"duration": {
-						"seconds": 28800
+						"seconds": 3600
 					},
 					"statuses": [
 						"charmed"
@@ -18741,15 +19049,15 @@
 							"uuid": "@creature[异怪灵魄（星之子）|TCE]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 4) * 10",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true,
-						"saves": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18762,11 +19070,13 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
-					"activation": {
-						"type": "action"
+					"foundryId": "elementalWeapon9",
+					"name": "Elemental Thunder +2",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 3600
 					},
-					"profiles": [
+					"changes": [
 						{
 							"uuid": "@creature[异怪灵魄（类眼魔）|xphb]"
 						},
@@ -18777,15 +19087,15 @@
 							"uuid": "@creature[异怪灵魄（夺心魔）|xphb]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 4)",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true,
-						"saves": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 5,
+									"max": 6
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18798,8 +19108,13 @@
 			"source": "TCE",
 			"activities": [
 				{
-					"type": "summon",
-					"profiles": [
+					"foundryId": "elementalWeapo10",
+					"name": "Elemental Acid +3",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 3600
+					},
+					"changes": [
 						{
 							"ENG_name": "Air",
 							"name": "空气",
@@ -18816,14 +19131,14 @@
 							"uuid": "@creature[野兽灵魄（海洋）|TCE]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 2) * 5",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18836,11 +19151,13 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
-					"activation": {
-						"type": "action"
+					"foundryId": "elementalWeapo11",
+					"name": "Elemental Cold +3",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 3600
 					},
-					"profiles": [
+					"changes": [
 						{
 							"uuid": "@creature[野兽灵魄（天空）|xphb]"
 						},
@@ -18851,14 +19168,14 @@
 							"uuid": "@creature[野兽灵魄（海洋）|xphb]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "5 * (@item.level - 2)",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18871,8 +19188,13 @@
 			"source": "TCE",
 			"activities": [
 				{
-					"type": "summon",
-					"profiles": [
+					"foundryId": "elementalWeapo12",
+					"name": "Elemental Fire +3",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 3600
+					},
+					"changes": [
 						{
 							"ENG_name": "Avenger",
 							"name": "复仇者",
@@ -18884,15 +19206,14 @@
 							"uuid": "@creature[天界灵魄（守护圣灵）|TCE]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 5) * 10",
-						"attackDamage": "@item.level",
-						"healing": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18905,11 +19226,13 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
-					"activation": {
-						"type": "action"
+					"foundryId": "elementalWeapo13",
+					"name": "Elemental Lightning +3",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 3600
 					},
-					"profiles": [
+					"changes": [
 						{
 							"ENG_name": "Avenger",
 							"name": "复仇者",
@@ -18921,14 +19244,14 @@
 							"uuid": "@creature[天界灵魄（守护圣灵）|xphb]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 5)",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"attacks": true,
-						"proficiency": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18941,8 +19264,13 @@
 			"source": "TCE",
 			"activities": [
 				{
-					"type": "summon",
-					"profiles": [
+					"foundryId": "elementalWeapo14",
+					"name": "Elemental Thunder +3",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 3600
+					},
+					"changes": [
 						{
 							"ENG_name": "Clay",
 							"name": "粘土",
@@ -18959,15 +19287,14 @@
 							"uuid": "@creature[构装灵魄（岩石）|TCE]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 4) * 15",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true,
-						"saves": true
+					"flags": {
+						"dnd5e": {
+							"enchantment": {
+								"level": {
+									"min": 7
+								}
+							}
+						}
 					}
 				}
 			],
@@ -18980,7 +19307,42 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
+					"name": "Initial Life Drain",
+					"type": "save",
+					"description": "The target makes a [[/save format=long]]. On a failed save, roll the Necrotic damage and maintain the spell on that target. On a successful save, apply half damage and end the spell.",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 6,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				},
+				{
+					"name": "Drain Life",
+					"type": "damage",
+					"description": "Deal [[/damage]] damage to the creature affected by this casting of {@spell Enervation|XGE}.",
 					"activation": {
 						"type": "action"
 					},
@@ -19006,10 +19368,19 @@
 						"hp": "15 * (@item.level - 4)",
 						"attackDamage": "@item.level"
 					},
-					"match": {
-						"proficiency": true,
-						"attacks": true,
-						"saves": true
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"necrotic"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
 					}
 				}
 			],
@@ -19043,7 +19414,18 @@
 								"min": 6,
 								"max": 9
 							}
+						]
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
 						},
+						"visible": true
+					},
+					"effects": [
 						{
 							"uuid": "@creature[Dinosaur Spirit (Tyrannosaur)|au]",
 							"level": {
@@ -19051,17 +19433,7 @@
 								"max": 9
 							}
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 6)",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"attacks": true,
-						"disposition": true,
-						"proficiency": true
-					}
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -19089,7 +19461,8 @@
 							"name": "金属",
 							"uuid": "@creature[龙类灵魄（金属）|FTD]"
 						}
-					]
+					],
+					"description": "You have the &Reference[Stunned apply=false] condition. While Stunned by this spell, your Speed is halved."
 				}
 			],
 			"migrationVersion": 3,
@@ -19099,13 +19472,13 @@
 			"ENG_name": "Summon Dragon",
 			"name": "龙类召唤术",
 			"source": "XPHB",
-			"activities": [
+			"effects": [
 				{
-					"type": "summon",
-					"activation": {
-						"type": "action"
+					"name": "Cataleptic",
+					"duration": {
+						"seconds": 3600
 					},
-					"profiles": [
+					"changes": [
 						{
 							"uuid": "@creature[龙类灵魄（强酸）|xphb]"
 						},
@@ -19213,16 +19586,7 @@
 							"name": "饮水",
 							"uuid": "@creature[元素灵魄（水）|xphb]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 4)",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"proficiency": true,
-						"attacks": true
-					}
+					]
 				}
 			],
 			"migrationVersion": 3,
@@ -19246,21 +19610,46 @@
 							"name": "欢欣",
 							"uuid": "@creature[妖精灵魄（欢欣）|TCE]"
 						},
+						"visible": true
+					},
+					"effects": [
 						{
 							"ENG_name": "Tricksy",
 							"name": "诡诈",
 							"uuid": "@creature[妖精灵魄（诡诈）|TCE]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 3) * 10",
-						"attackDamage": "@item.level"
+					]
+				},
+				{
+					"name": "Ongoing Poison Damage",
+					"type": "damage",
+					"description": "A creature Poisoned by {@spell Festering Blast|AU} takes Poison damage at the start of its turn.",
+					"activation": {
+						"type": "special"
 					},
-					"match": {
-						"proficiency": true,
-						"attacks": true,
-						"saves": true
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "Poisoned by the spell"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 10,
+								"types": [
+									"poison"
+								],
+								"scaling": {
+									"number": 1
+								}
+							}
+						]
 					}
 				}
 			],
@@ -19273,9 +19662,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
+					"name": "Repeat Save",
+					"type": "save",
+					"description": "At the end of its turn, a creature Poisoned by {@spell Festering Blast|AU} repeats the Constitution saving throw, ending the spell on itself on a success.",
 					"activation": {
-						"type": "action"
+						"type": "special"
 					},
 					"profiles": [
 						{
@@ -19287,16 +19678,21 @@
 						{
 							"uuid": "@creature[妖精灵魄（诡诈）|xphb]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 3)",
-						"attackDamage": "@item.level"
 					},
-					"match": {
-						"attacks": true,
-						"saves": true,
-						"proficiency": true
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
 					}
 				}
 			],
@@ -19333,11 +19729,10 @@
 						"attackDamage": "@item.level",
 						"saveDamage": "@item.level"
 					},
-					"match": {
-						"attacks": true,
-						"proficiency": true,
-						"saves": true
-					}
+					"statuses": [
+						"poisoned"
+					],
+					"description": "The target is &Reference[Poisoned apply=false] for one minute."
 				}
 			],
 			"migrationVersion": 3,
@@ -19349,9 +19744,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
+					"name": "Blinding Reaction",
+					"type": "save",
 					"activation": {
-						"type": "action"
+						"type": "reaction",
+						"condition": "you take damage from a creature you can see within range"
 					},
 					"profiles": [
 						{
@@ -19369,18 +19766,7 @@
 							"name": "尤格罗斯魔",
 							"uuid": "@creature[邪魔灵魄（尤格罗斯魔）|xphb]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "15 * (@item.level - 6)",
-						"attackDamage": "@item.level",
-						"saveDamage": "@item.level"
-					},
-					"match": {
-						"attacks": true,
-						"proficiency": true,
-						"saves": true
-					}
+					]
 				}
 			],
 			"migrationVersion": 3,
@@ -19398,7 +19784,7 @@
 					"activation": {
 						"type": "action"
 					},
-					"profiles": [
+					"changes": [
 						{
 							"ENG_name": "Fungus",
 							"name": "真菌",
@@ -19414,17 +19800,18 @@
 							"name": "藤蔓",
 							"uuid": "@creature[Plant Spirit (Vine)|au]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 5)",
-						"attackDamage": "@item.level"
+					]
+				},
+				{
+					"foundryId": "fountOfMoonlight",
+					"name": "Blinded",
+					"duration": {
+						"rounds": 1
 					},
-					"match": {
-						"attacks": true,
-						"disposition": true,
-						"proficiency": true
-					}
+					"statuses": [
+						"blinded"
+					],
+					"description": "The creature has the &Reference[Blinded apply=false] condition until the end of your next turn."
 				}
 			],
 			"migrationVersion": 3
@@ -19447,21 +19834,15 @@
 							"name": "绝望",
 							"uuid": "@creature[暗影灵魄（绝望）|TCE]"
 						},
+						"visible": true
+					},
+					"effects": [
 						{
 							"ENG_name": "Fear",
 							"name": "恐惧术",
 							"uuid": "@creature[暗影灵魄（恐惧）|TCE]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 3) * 15",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"attacks": true,
-						"saves": true
-					}
+					]
 				}
 			],
 			"migrationVersion": 3,
@@ -19473,8 +19854,13 @@
 			"source": "TCE",
 			"activities": [
 				{
-					"type": "summon",
-					"profiles": [
+					"foundryId": "fracturedAwarene",
+					"name": "Disadv. D20 Tests",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"changes": [
 						{
 							"ENG_name": "Ghostly",
 							"name": "幽体",
@@ -19491,16 +19877,7 @@
 							"uuid": "@creature[亡灵灵魄（骷髅）|TCE]"
 						}
 					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "(@item.level - 3) * 10",
-						"attackDamage": "@item.level"
-					},
-					"match": {
-						"attacks": true,
-						"proficiency": true,
-						"saves": true
-					}
+					"description": "Conflicting visions disrupt the target's ability to act decisively, imposing Disadvantage on their D20 Tests."
 				}
 			],
 			"migrationVersion": 3,
@@ -19512,7 +19889,7 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "summon",
+					"type": "save",
 					"activation": {
 						"type": "action"
 					},
@@ -19526,17 +19903,20 @@
 						{
 							"uuid": "@creature[亡灵灵魄（骷髅）|xphb]"
 						}
-					],
-					"bonuses": {
-						"ac": "@item.level",
-						"hp": "10 * (@item.level - 3)",
-						"attackDamage": "@item.level"
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "friends",
+					"name": "Charmed",
+					"duration": {
+						"seconds": 60
 					},
-					"match": {
-						"proficiency": true,
-						"attacks": true,
-						"saves": true
-					}
+					"statuses": [
+						"charmed"
+					],
+					"description": "The spell ends early if the &Reference[Charmed apply=false] target takes damage or if you make an attack roll, deal damage, or force anyone to make a saving throw. When the spell ends, the target knows it was Charmed by you."
 				}
 			],
 			"migrationVersion": 3,
@@ -19551,35 +19931,43 @@
 					"ENG_name": "Initial Cast",
 					"name": "初始施法",
 					"type": "save",
+					"description": "Skeletal hands burst from the ground. Enemies caught in the area make a Strength saving throw, taking Necrotic damage and weakening their damage rolls on a failed save.",
 					"activation": {
 						"type": "action"
 					},
 					"damage": {
+						"onSave": "none",
 						"parts": [
 							{
 								"number": 6,
-								"denomination": 8,
+								"denomination": 6,
 								"types": [
 									"光耀"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
+						]
 					},
 					"save": {
 						"ability": [
-							"con"
+							"str"
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain"
+						}
+					],
 					"effects": [
 						{
-							"foundryId": "sunbeam"
+							"foundryId": "graveGround"
 						}
 					]
 				},
@@ -19587,36 +19975,48 @@
 					"ENG_name": "Create New Sunbeam",
 					"name": "创造新阳炎射线",
 					"type": "save",
-					"img": "systems/dnd5e/icons/svg/statuses/concentrating.svg",
+					"description": "An enemy that enters the grave ground or ends its turn there makes a Strength saving throw. On a failed save, the skeletal hands deal Necrotic damage and weaken the creature's damage rolls.",
 					"activation": {
-						"type": "action"
+						"type": "special",
+						"condition": "When an enemy enters the area or ends its turn there"
+					},
+					"target": {
+						"affects": {
+							"type": "enemy",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
+						"onSave": "none",
 						"parts": [
 							{
 								"number": 6,
-								"denomination": 8,
+								"denomination": 6,
 								"types": [
 									"光耀"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
+						]
 					},
 					"save": {
 						"ability": [
-							"con"
+							"str"
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
-							"foundryId": "sunbeam"
+							"foundryId": "graveGround"
 						}
 					]
 				}
@@ -19627,10 +20027,15 @@
 					"name": "目盲",
 					"foundryId": "sunbeam",
 					"duration": {
-						"rounds": 1
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
-					"statuses": [
-						"blinded"
+					"changes": [
+						{
+							"key": "damage",
+							"value": "-1d6",
+							"mode": "DND5E.BONUS"
+						}
 					],
 					"description": "目标获得&Reference[目盲 apply=false]状态，持续至你的下一回合开始。"
 				}
@@ -19650,24 +20055,38 @@
 					"activation": {
 						"type": "action"
 					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"onSave": "half",
 						"parts": [
 							{
-								"number": 12,
-								"denomination": 6,
+								"number": 1,
+								"denomination": 10,
 								"types": [
 									"光耀"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
+						]
 					},
 					"save": {
 						"ability": [
-							"con"
+							"dex"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -19708,6 +20127,7 @@
 					"ENG_name": "Cast",
 					"name": "施放",
 					"type": "utility",
+					"description": "You peer backward through the fabric of time, witnessing visions of events that occurred within range during the past 10 years.",
 					"activation": {
 						"type": "action"
 					}
@@ -19775,17 +20195,6 @@
 					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
 					"activation": {
 						"type": "action"
-					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "circle",
-							"size": "1"
-						},
-						"affects": {
-							"count": "1",
-							"type": "object"
-						}
 					}
 				},
 				{
@@ -19796,37 +20205,28 @@
 						"type": ""
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "60"
-						},
 						"affects": {
+							"count": "1",
 							"type": "creature"
 						}
+					},
+					"range": {
+						"units": "any"
 					},
 					"damage": {
 						"parts": [
 							{
-								"number": 10,
-								"denomination": 10,
+								"number": 2,
+								"denomination": 6,
 								"types": [
 									"暗蚀"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
-					},
-					"save": {
-						"ability": [
-							"con"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
+						]
 					}
 				},
 				{
@@ -19841,32 +20241,46 @@
 						"value": "1"
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "60"
-						},
 						"affects": {
+							"count": "1",
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
-						"onSave": "half"
+						"parts": [
+							{
+								"number": 2,
+								"denomination": 6,
+								"types": [
+									"acid"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						],
+						"onSave": "none"
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"dex"
 						],
 						"dc": {
 							"calculation": "spellcasting"
 						}
-					},
-					"effects": [
-						{
-							"foundryId": "symbol"
-						}
-					]
-				},
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Illusory Dragon",
+			"source": "AU",
+			"activities": [
 				{
 					"ENG_name": "Fear",
 					"name": "恐惧术",
@@ -19879,17 +20293,42 @@
 						"value": "1"
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "60"
-						},
 						"affects": {
-							"type": "creature"
+							"type": "creature",
+							"count": "1"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
+					"check": {
+						"associated": [
+							"inv"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true,
+						"ability": "int"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Inflict Doubt",
+			"source": "AU",
+			"activities": [
+				{
+					"ENG_name": "Pain",
+					"name": "苦痛",
+					"type": "save",
+					"description": "The target makes a Wisdom saving throw. On a failed save, it has Disadvantage on D20 Tests for the duration.",
+					"activation": {
+						"type": "action"
+					},
 					"damage": {
-						"onSave": "half"
+						"onSave": "none"
 					},
 					"save": {
 						"ability": [
@@ -19897,48 +20336,17 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "symbol1"
-						}
-					]
-				},
-				{
-					"ENG_name": "Pain",
-					"name": "苦痛",
-					"type": "save",
-					"activation": {
-						"type": ""
-					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "60"
 						},
-						"affects": {
-							"type": "creature"
-						}
-					},
-					"damage": {
-						"onSave": "half"
-					},
-					"save": {
-						"ability": [
-							"con"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
+						"visible": true
 					},
 					"effects": [
 						{
-							"foundryId": "symbol2"
+							"foundryId": "inflictDoubt"
 						}
 					]
-				},
+				}
+			],
+			"effects": [
 				{
 					"ENG_name": "Sleep",
 					"name": "睡眠术",
@@ -19950,33 +20358,86 @@
 						"units": "分钟",
 						"value": "10"
 					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "60"
+					"changes": [
+						{
+							"key": "system.rolls.attack.mode",
+							"value": -1,
+							"mode": "ADD"
 						},
-						"affects": {
-							"type": "creature"
+						{
+							"key": "system.rolls.ability.check.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.save.mode",
+							"value": -1,
+							"mode": "ADD"
 						}
-					},
-					"damage": {
-						"onSave": "half"
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
+					],
+					"description": "The creature has Disadvantage on D20 Tests."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Invulnerability",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "You become immune to all damage until the spell ends.",
+					"activation": {
+						"type": "action"
 					},
 					"effects": [
 						{
-							"foundryId": "symbol3"
+							"foundryId": "invulnerability"
 						}
 					]
-				},
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "invulnerability",
+					"disabled": true,
+					"transfer": true,
+					"duration": {
+						"value": 10,
+						"units": "minutes"
+					},
+					"changes": [
+						{
+							"key": "system.traits.di.value",
+							"value": "ALL",
+							"mode": "ADD"
+						}
+					],
+					"description": "You have Immunity to all damage until the spell ends."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Iron Body",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "A willing creature you touch transforms into living metal, gaining the spell's resistances and immunities for the duration.",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "ironBody"
+						}
+					]
+				}
+			],
+			"effects": [
 				{
 					"ENG_name": "Stunning",
 					"name": "震慑",
@@ -19988,22 +20449,88 @@
 						"units": "分钟",
 						"value": "1"
 					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "60"
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "bludgeoning",
+							"mode": "ADD"
 						},
-						"affects": {
-							"type": "creature"
+						{
+							"key": "system.traits.dr.value",
+							"value": "fire",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "piercing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "slashing",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.di.value",
+							"value": "poison",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "paralyzed",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "petrified",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "poisoned",
+							"mode": "ADD"
 						}
+					],
+					"description": "The creature has Resistance to Bludgeoning, Fire, Piercing, and Slashing damage; Immunity to Poison damage; and Immunity to the Paralyzed, Petrified, and Poisoned conditions."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Jallarzi's Storm of Radiance",
+			"source": "XPHB",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
 					},
 					"damage": {
-						"onSave": "half"
+						"onSave": "half",
+						"parts": [
+							{
+								"types": [
+									"radiant"
+								],
+								"custom": {
+									"enabled": true,
+									"formula": "(@item.level - 3)d10"
+								}
+							},
+							{
+								"types": [
+									"thunder"
+								],
+								"custom": {
+									"enabled": true,
+									"formula": "(@item.level - 3)d10"
+								}
+							}
+						]
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -20011,7 +20538,7 @@
 					},
 					"effects": [
 						{
-							"foundryId": "symbol4"
+							"foundryId": "jallarzisStormOf"
 						}
 					]
 				}
@@ -20089,36 +20616,27 @@
 						"type": "action"
 					},
 					"damage": {
+						"onSave": "half",
 						"parts": [
 							{
-								"number": 8,
-								"denomination": 6,
+								"number": 4,
+								"denomination": 8,
 								"types": [
 									"心灵"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
+						]
 					},
 					"save": {
-						"ability": [
-							"int"
-						],
 						"dc": {
 							"calculation": "spellcasting"
 						}
-					},
-					"effects": [
-						{
-							"foundryId": "synapticStatic"
-						}
-					]
-				}
-			],
-			"effects": [
+					}
+				},
 				{
 					"ENG_name": "Muddled Thoughts",
 					"name": "混乱思绪",
@@ -20175,25 +20693,65 @@
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
 					"activation": {
-						"type": "action"
+						"type": "special",
+						"condition": "When the Emanation enters a creature's space, or a creature enters the Emanation or ends its turn there"
 					},
-					"consumption": {
-						"targets": [
+					"damage": {
+						"onSave": "half",
+						"parts": [
 							{
-								"type": "itemUses",
-								"value": "-@attributes.spell.dc"
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"number": 1
+								}
+							},
+							{
+								"number": 3,
+								"denomination": 6,
+								"types": [
+									"thunder"
+								],
+								"scaling": {
+									"number": 1
+								}
 							}
 						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "lightningRing"
+						}
+					]
+				},
+				{
+					"name": "Lightning Line",
+					"type": "save",
+					"description": "You emit a 60-foot-long, 5-foot-wide Line of lightning. Creatures in the Line make a Dexterity saving throw, taking [[/damage]] damage on a failed save or half as much damage on a successful one.",
+					"activation": {
+						"type": "action"
 					},
 					"target": {
 						"template": {
 							"units": "ft",
-							"type": "square",
-							"size": "5"
+							"type": "line",
+							"size": "60",
+							"width": "5"
 						},
 						"affects": {
-							"count": "1",
-							"type": "space"
+							"type": "creature"
 						}
 					}
 				},
@@ -20206,18 +20764,69 @@
 						"type": "bonus",
 						"condition": "你或一名盟友"
 					},
-					"consumption": {
-						"targets": [
+					"damage": {
+						"onSave": "half",
+						"parts": [
 							{
-								"type": "itemUses",
-								"value": "1"
+								"number": 6,
+								"denomination": 6,
+								"types": [
+									"lightning"
+								],
+								"scaling": {
+									"number": 1
+								}
 							}
 						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "lightningRing",
+					"name": "Deafened",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"deafened"
+					],
+					"description": "The target is &Reference[deafened apply=false] for one minute."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Magic Stone",
+			"source": "XGE",
+			"system": {
+				"range.value": 60,
+				"range.units": "ft"
+			},
+			"activities": [
+				{
+					"type": "damage",
+					"activation": {
+						"value": 1,
+						"type": "action"
 					},
 					"target": {
 						"affects": {
 							"count": "1",
-							"type": "object"
+							"type": "creature"
+						},
+						"template": {
+							"units": ""
 						}
 					},
 					"range": {
@@ -20235,9 +20844,6 @@
 			"ENG_name": "Tasha's Hideous Laughter",
 			"name": "塔莎狂笑术",
 			"source": "XPHB",
-			"system": {
-				"target.affects.count": "@item.level"
-			},
 			"activities": [
 				{
 					"type": "save",
@@ -20245,11 +20851,24 @@
 						"type": "action"
 					},
 					"damage": {
-						"onSave": "half"
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"types": [
+									"psychic"
+								],
+								"scaling": {
+									"mode": "whole",
+									"number": 1
+								}
+							}
+						],
+						"onSave": "none"
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"int"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -20257,7 +20876,7 @@
 					},
 					"effects": [
 						{
-							"foundryId": "tashasHideousLau"
+							"foundryId": "mindSliver"
 						}
 					]
 				}
@@ -20268,18 +20887,13 @@
 					"name": "失控狂笑",
 					"foundryId": "tashasHideousLau",
 					"duration": {
-						"seconds": 60
+						"rounds": 1
 					},
-					"statuses": [
-						"incapacitated"
-					],
-					"flags": {
-						"dnd5e": {
-							"riders": {
-								"statuses": [
-									"prone"
-								]
-							}
+					"changes": [
+						{
+							"key": "system.bonuses.abilities.save",
+							"mode": "ADD",
+							"value": "-1d4"
 						}
 					},
 					"description": "在法术持续时间内，目标处于&Reference[倒地 apply=false]和&Reference[失能 apply=false]状态。在此期间，如果目标能够发笑，则会不受控制地大笑，并且无法自行解除倒地状态。在它的每个回合结束时以及每次受到伤害时，它需要进行一次[[/save ability=wis dc=@attributes.spell.dc]]豁免检定。若豁免检定由受到伤害触发，则目标在检定中具有优势。豁免成功时，法术终止。"
@@ -20299,6 +20913,7 @@
 					"ENG_name": "Create Telepathic Link",
 					"name": "建立心灵感应链接",
 					"type": "utility",
+					"description": "Change the roll of your failed D20 test to a 20, or turn the roll of the triggering attack roll into a 1.",
 					"activation": {
 						"type": "action"
 					},
@@ -20328,7 +20943,9 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Cast Spell",
 					"type": "utility",
+					"description": "You can recover up to two expended spell slots of the level allowed by the spell slot used to cast this spell.",
 					"activation": {
 						"type": "action"
 					}
@@ -20345,18 +20962,23 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Recover 1st-Level Slot",
 					"type": "utility",
+					"description": "Recover one 1st-level spell slot.",
 					"activation": {
-						"type": "action"
+						"type": "special",
+						"condition": "After casting the spell."
 					},
-					"effects": [
-						{
-							"foundryId": "thaumaturgy"
-						}
-					]
-				}
-			],
-			"effects": [
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
+							}
+						]
+					}
+				},
 				{
 					"ENG_name": "Booming Voice",
 					"name": "扩音",
@@ -20389,16 +21011,16 @@
 					"name": "攻击并拉回",
 					"type": "attack",
 					"activation": {
-						"type": "action"
+						"type": "special",
+						"condition": "After casting the spell."
 					},
 					"attack": {
 						"type": {
 							"value": "近战"
 						}
 					},
-					"damage": {
-						"includeBase": true,
-						"parts": [
+					"consumption": {
+						"targets": [
 							{
 								"number": 1,
 								"denomination": 6,
@@ -20423,15 +21045,19 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "damage",
+					"name": "Save: Living Target",
+					"type": "save",
+					"description": "A non-Undead creature makes a Constitution saving throw, taking [[/damage]] damage on a failed save or half as much damage on a successful one.",
 					"activation": {
 						"type": "action"
 					},
 					"damage": {
+						"onSave": "half",
 						"parts": [
 							{
-								"number": 2,
-								"denomination": 6,
+								"number": 3,
+								"denomination": 10,
+								"bonus": "25",
 								"types": [
 									"雷鸣"
 								],
@@ -20441,6 +21067,15 @@
 								}
 							}
 						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
 					}
 				},
 				{
@@ -20448,22 +21083,34 @@
 					"name": "对抗推动豁免",
 					"type": "save",
 					"activation": {
-						"type": ""
+						"type": "action"
 					},
-					"damage": {
-						"onSave": "none"
-					},
-					"save": {
-						"ability": [
-							"str"
+					"healing": {
+						"types": [
+							"temphp"
 						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
+						"scaling": {
+							"number": 1
+						},
+						"number": 3,
+						"denomination": 10
+					}
+				},
+				{
+					"name": "Raise Zombie",
+					"type": "summon",
+					"description": "A humanoid killed by this spell rises as a zombie at the start of your next turn.",
+					"activation": {
+						"type": "special",
+						"condition": "At the start of your next turn after a Humanoid is killed by this spell"
 					},
-					"effects": [
+					"duration": {
+						"units": "hour",
+						"value": "24"
+					},
+					"profiles": [
 						{
-							"foundryId": "thunderousSmite"
+							"uuid": "@creature[zombie|xmm]"
 						}
 					]
 				}
@@ -20527,33 +21174,48 @@
 					"damage": {
 						"parts": [
 							{
-								"number": 1,
+								"number": 6,
 								"denomination": 8,
 								"types": [
 									"暗蚀"
 								],
 								"scaling": {
-									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "powerWordPain"
+						}
+					]
+				},
+				{
+					"name": "Spellcasting Save",
+					"type": "save",
+					"description": "The affected creature makes a Constitution saving throw before casting its spell. On a failed save, resolve the failed-casting consequences described in {@spell Power Word Pain|XGE}.",
+					"activation": {
+						"type": "special"
+					},
+					"damage": {
 						"onSave": "none"
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					}
 				},
 				{
 					"ENG_name": "Damaged Target",
 					"name": "受损目标",
 					"type": "save",
-					"img": "systems/dnd5e/icons/svg/trait-damage-vulnerabilities.svg",
+					"description": "At the end of its turn, the affected creature makes a Constitution saving throw, ending {@spell Power Word Pain|XGE} on itself on a successful save.",
 					"activation": {
 						"type": "action"
 					},
@@ -20582,11 +21244,12 @@
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					}
 				}
 			],
@@ -20616,15 +21279,75 @@
 					"name": "通用交流",
 					"foundryId": "tongues",
 					"duration": {
-						"seconds": 3600
+						"value": 1,
+						"units": "minutes"
 					},
+					"statuses": [
+						"charmed"
+					],
 					"changes": [
 						{
-							"key": "system.traits.languages.custom",
-							"mode": "ADD",
-							"value": ";all spoken or signed languages"
+							"key": "system.rolls.attack.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.rolls.ability.check.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.str.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.dex.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.int.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.wis.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.abilities.cha.save.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.death.roll.mode",
+							"value": -1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.speeds.walk",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						},
+						{
+							"key": "system.attributes.movement.speeds.burrow",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						},
+						{
+							"key": "system.attributes.movement.speeds.climb",
+							"value": 10,
+							"mode": "DOWNGRADE"
+						},
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": 10,
+							"mode": "DOWNGRADE"
 						}
-					]
+					],
+					"description": "The target is &Reference[Charmed apply=false]. Its Speed can be no more than 10 feet, and it has Disadvantage on D20 Tests except Constitution saving throws."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -20644,6 +21367,64 @@
 					"description": "你指定一个60尺内能看见的生物进行一次魅力豁免。豁免失败则被该法术魅惑并陷入失能状态。在此次施法期间，针对后续目标和伤害地形的豁免，使用此卡牌的魅力豁免而无需再次激活法术。",
 					"activation": {
 						"type": "action"
+					}
+				},
+				{
+					"name": "Strengthened Fate",
+					"type": "heal",
+					"description": "If the rerolled D20 Test succeeds, the creature gains [[/healing]] Temporary Hit Points.",
+					"activation": {
+						"type": "special"
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 6,
+						"denomination": 10
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Spirit Lantern",
+			"source": "AU",
+			"system": {
+				"uses.max": "@attributes.spell.mod"
+			},
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "utility",
+					"description": "You conjure the spirit lantern, which sheds Dim Light in a 60-foot radius for the spell's duration.",
+					"activation": {
+						"type": "action"
+					},
+					"effects": [
+						{
+							"foundryId": "spiritLantern"
+						}
+					]
+				},
+				{
+					"ENG_name": "Psychic Damage",
+					"name": "心灵伤害",
+					"type": "damage",
+					"description": "当一个被此次施放所魅惑的生物在其回合结束时位于你5尺内时，投掷心灵伤害。",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
 					},
 					"target": {
 						"affects": {
@@ -20656,51 +21437,16 @@
 						"value": "60"
 					},
 					"damage": {
-						"onSave": "none"
-					},
-					"save": {
-						"ability": [
-							"cha"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						},
-						"visible": true
-					},
-					"effects": [
-						{
-							"foundryId": "transfix"
-						}
-					]
-				},
-				{
-					"ENG_name": "Psychic Damage",
-					"name": "心灵伤害",
-					"type": "damage",
-					"description": "当一个被此次施放所魅惑的生物在其回合结束时位于你5尺内时，投掷心灵伤害。",
-					"activation": {
-						"type": "special"
-					},
-					"target": {
-						"affects": {
-							"type": "creature",
-							"count": "1"
-						}
-					},
-					"range": {
-						"units": "ft",
-						"value": "5"
-					},
-					"damage": {
+						"onSave": "half",
 						"parts": [
 							{
 								"number": 4,
 								"denomination": 8,
+								"bonus": "@mod",
 								"types": [
 									"心灵"
 								],
 								"scaling": {
-									"mode": "whole",
 									"number": 1
 								}
 							}
@@ -20741,17 +21487,20 @@
 					},
 					"save": {
 						"ability": [
-							"wis"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					}
 				},
 				{
-					"type": "transform",
+					"name": "Repair Undead",
+					"type": "heal",
+					"description": "The soul fragment flies into an Undead creature of your choice that you can see within 60 feet of yourself. That creature regains Hit Points equal to 4d8 plus your spellcasting ability modifier.",
 					"activation": {
-						"type": ""
+						"type": "bonus"
 					},
 					"profiles": [
 						{
@@ -20812,8 +21561,9 @@
 					"ENG_name": "Grant Truesight",
 					"name": "授予真实视觉",
 					"type": "utility",
+					"description": "The soul fragment darts around a creature of your choice that you can see within 60 feet of yourself. Other creatures have Disadvantage on attack rolls against the chosen creature until the start of your next turn.",
 					"activation": {
-						"type": "action"
+						"type": "bonus"
 					},
 					"effects": [
 						{
@@ -20828,13 +21578,21 @@
 					"name": "真实视觉",
 					"foundryId": "trueSeeing",
 					"duration": {
-						"seconds": 3600
+						"units": "round",
+						"value": "1"
 					},
-					"changes": [
-						{
-							"key": "system.attributes.senses.truesight",
-							"mode": "UPGRADE",
-							"value": 120
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
 						}
 					]
 				}
@@ -20856,30 +21614,13 @@
 					"activation": {
 						"type": "action"
 					},
-					"restrictions": {
-						"allowMagical": true,
-						"type": "weapon"
+					"range": {
+						"units": "ft",
+						"value": "60"
 					},
 					"effects": [
 						{
-							"foundryId": "trueStrike",
-							"riders": {
-								"activity": [
-									{
-										"foundryId": "trueStrike"
-									}
-								]
-							}
-						},
-						{
-							"foundryId": "trueStrike1",
-							"riders": {
-								"activity": [
-									{
-										"foundryId": "trueStrike1"
-									}
-								]
-							}
+							"foundryId": "spiritLantern1"
 						}
 					]
 				},
@@ -20919,45 +21660,33 @@
 						},
 						"ability": "施法"
 					},
-					"damage": {
-						"includeBase": true
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-1"
+							}
+						]
 					}
 				}
 			],
 			"effects": [
 				{
-					"foundryId": "trueStrike",
-					"type": "enchantment",
+					"foundryId": "spiritLantern",
+					"disabled": true,
+					"transfer": true,
 					"duration": {
-						"turns": 1
+						"value": 10,
+						"units": "minutes"
 					},
 					"changes": [
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "radiant"
-						},
-						{
-							"key": "name",
-							"mode": "OVERRIDE",
-							"value": "{} (True Strike)"
-						},
-						{
-							"key": "system.damage.parts",
-							"mode": "ADD",
-							"value": [
-								[
-									"(floor((@details.level + 1) / 6))d6",
-									"radiant"
-								]
-							]
-						},
-						{
-							"key": "activities[attack].attack.ability",
-							"mode": "OVERRIDE",
-							"value": "spellcasting"
+							"key": "token.light.dim",
+							"value": 60,
+							"mode": "UPGRADE"
 						}
-					]
+					],
+					"description": "A ghostly black lantern hovers above you and sheds Dim Light in a 60-foot radius."
 				},
 				{
 					"ENG_name": "Ranged Weapon",
@@ -20965,23 +21694,24 @@
 					"type": "enchantment",
 					"foundryId": "trueStrike1",
 					"duration": {
-						"turns": 1
+						"units": "seconds",
+						"expiry": "sourceStart"
 					},
-					"changes": [
+					"description": "Other creatures have Disadvantage on attack rolls against this creature until the start of the caster's next turn."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Spirit of Death",
+			"source": "BMT",
+			"activities": [
+				{
+					"type": "summon",
+					"profiles": [
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "radiant"
-						},
-						{
-							"key": "name",
-							"mode": "OVERRIDE",
-							"value": "{} (True Strike)"
-						},
-						{
-							"key": "system.damage.base.bonus",
-							"mode": "ADD",
-							"value": "(floor((@details.level + 1) / 6))d6[radiant]"
+							"name": "Reaper Spirit",
+							"uuid": "@creature[reaper spirit|bmt]"
 						}
 					]
 				}
@@ -21003,38 +21733,38 @@
 					"activation": {
 						"type": "action"
 					},
-					"consumption": {
-						"targets": [
-							{
-								"type": "itemUses",
-								"value": "-6"
-							}
-						]
-					},
 					"damage": {
+						"onSave": "full",
 						"parts": [
 							{
-								"number": 6,
-								"denomination": 10,
+								"number": 4,
+								"denomination": 6,
 								"types": [
 									"钝击"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						],
-						"onSave": "half"
+						]
 					},
 					"save": {
 						"ability": [
-							"str"
+							"wis"
 						],
 						"dc": {
 							"calculation": "spellcasting"
 						}
 					}
-				},
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Aberration",
+			"source": "TCE",
+			"activities": [
 				{
 					"ENG_name": "Start of Turn Effects",
 					"name": "回合开始效果",
@@ -21056,6 +21786,11 @@
 						"affects": {
 							"type": "creature"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 4) * 10",
+						"attackDamage": "@item.level"
 					},
 					"range": {
 						"units": "ft",
@@ -21079,13 +21814,43 @@
 						],
 						"onSave": "half"
 					},
-					"save": {
-						"ability": [
-							"str"
-						],
-						"dc": {
-							"calculation": "spellcasting"
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"saves": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Beast",
+			"source": "TCE",
+			"activities": [
+				{
+					"type": "summon",
+					"profiles": [
+						{
+							"name": "Air",
+							"uuid": "@creature[bestial spirit (air)|tce]"
+						},
+						{
+							"name": "Land",
+							"uuid": "@creature[bestial spirit (land)|tce]"
+						},
+						{
+							"name": "Water",
+							"uuid": "@creature[bestial spirit (water)|tce]"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 2) * 5",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true
 					}
 				}
 			],
@@ -21107,26 +21872,64 @@
 					"activation": {
 						"type": "action"
 					},
-					"damage": {
-						"onSave": "none"
-					},
-					"save": {
-						"ability": [
-							"int"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						},
-						"visible": true
-					},
-					"effects": [
+					"profiles": [
 						{
-							"foundryId": "uncertainFooting"
+							"uuid": "@creature[bestial spirit (air)|xphb]"
+						},
+						{
+							"uuid": "@creature[bestial spirit (land)|xphb]"
+						},
+						{
+							"uuid": "@creature[bestial spirit (water)|xphb]"
 						}
-					]
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "5 * (@item.level - 2)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true
+					}
 				}
 			],
-			"effects": [
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Celestial",
+			"source": "TCE",
+			"activities": [
+				{
+					"type": "summon",
+					"profiles": [
+						{
+							"name": "Avenger",
+							"uuid": "@creature[celestial spirit (avenger)|tce]"
+						},
+						{
+							"name": "Defender",
+							"uuid": "@creature[celestial spirit (defender)|tce]"
+						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 5) * 10",
+						"attackDamage": "@item.level",
+						"healing": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Celestial",
+			"source": "XPHB",
+			"activities": [
 				{
 					"ENG_name": "Hampered",
 					"name": "受阻",
@@ -21135,11 +21938,14 @@
 						"value": 1,
 						"units": "分钟"
 					},
-					"changes": [
+					"profiles": [
 						{
-							"key": "system.attributes.movement.multiplier",
-							"value": 0.5,
-							"mode": "ADD"
+							"name": "Avenger",
+							"uuid": "@creature[celestial spirit (avenger)|xphb]"
+						},
+						{
+							"name": "Defender",
+							"uuid": "@creature[celestial spirit (defender)|xphb]"
 						}
 					],
 					"description": "该生物的速度减半，并且不能执行&Reference[疾走]动作。"
@@ -21162,6 +21968,11 @@
 							"value": "近战",
 							"classification": "法术"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 4) * 15",
+						"attackDamage": "@item.level"
 					},
 					"damage": {
 						"includeBase": true,
@@ -21192,7 +22003,7 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "save",
+					"type": "summon",
 					"activation": {
 						"type": "action"
 					},
@@ -21222,7 +22033,8 @@
 					},
 					"effects": [
 						{
-							"foundryId": "viciousMockery"
+							"name": "Stone",
+							"uuid": "@creature[construct spirit (stone)|xphb]"
 						}
 					]
 				}
@@ -21269,20 +22081,20 @@
 									"number": 1
 								}
 							}
-						]
-					},
-					"save": {
-						"ability": [
-							"int"
-						],
-						"dc": {
-							"calculation": "spellcasting"
 						},
-						"visible": true
-					},
-					"effects": [
 						{
-							"foundryId": "visionOfElapsing"
+							"uuid": "@creature[dinosaur spirit (triceratops)|au]",
+							"level": {
+								"min": 6,
+								"max": 9
+							}
+						},
+						{
+							"uuid": "@creature[dinosaur spirit (tyrannosaur)|au]",
+							"level": {
+								"min": 6,
+								"max": 9
+							}
 						}
 					]
 				}
@@ -21379,7 +22191,12 @@
 					}
 				}
 			],
-			"effects": [
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Elemental",
+			"source": "TCE",
+			"activities": [
 				{
 					"ENG_name": "Lingering Acid",
 					"name": "持续性强酸",
@@ -21429,16 +22246,36 @@
 						"dc": {
 							"calculation": "spellcasting"
 						},
-						"visible": true
-					},
-					"effects": [
 						{
-							"foundryId": "wailOfTheBanshee"
+							"name": "Earth",
+							"uuid": "@creature[elemental spirit (earth)|xphb]"
+						},
+						{
+							"name": "Fire",
+							"uuid": "@creature[elemental spirit (fire)|xphb]"
+						},
+						{
+							"name": "Water",
+							"uuid": "@creature[elemental spirit (water)|xphb]"
 						}
-					]
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 4)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true
+					}
 				}
 			],
-			"effects": [
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Fey",
+			"source": "TCE",
+			"activities": [
 				{
 					"ENG_name": "Deafened",
 					"name": "耳聋",
@@ -21468,17 +22305,21 @@
 					"activation": {
 						"type": "action"
 					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "wall",
-							"size": "60",
-							"width": "1",
-							"height": "20"
+					"profiles": [
+						{
+							"uuid": "@creature[fey spirit (fuming)|xphb]"
 						},
-						"affects": {
-							"type": "creature"
+						{
+							"uuid": "@creature[fey spirit (mirthful)|xphb]"
+						},
+						{
+							"uuid": "@creature[fey spirit (tricksy)|xphb]"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 3)",
+						"attackDamage": "@item.level"
 					},
 					"damage": {
 						"onSave": "half",
@@ -21504,7 +22345,14 @@
 							"calculation": "spellcasting"
 						}
 					}
-				},
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Fiend",
+			"source": "TCE",
+			"activities": [
 				{
 					"ENG_name": "Create Ring",
 					"name": "制造环型",
@@ -21548,6 +22396,17 @@
 						"dc": {
 							"calculation": "spellcasting"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "15 * @item.level",
+						"attackDamage": "@item.level",
+						"saveDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"proficiency": true,
+						"saves": true
 					}
 				}
 			],
@@ -21568,14 +22427,39 @@
 					"activation": {
 						"type": "action"
 					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "sphere",
-							"size": "10"
+					"profiles": [
+						{
+							"name": "Demon",
+							"uuid": "@creature[fiendish spirit (demon)|xphb]"
+						},
+						{
+							"name": "Devil",
+							"uuid": "@creature[fiendish spirit (devil)|xphb]"
+						},
+						{
+							"name": "Yugoloth",
+							"uuid": "@creature[fiendish spirit (yugoloth)|xphb]"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "15 * (@item.level - 6)",
+						"attackDamage": "@item.level",
+						"saveDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"proficiency": true,
+						"saves": true
 					}
-				},
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Plant",
+			"source": "AU",
+			"activities": [
 				{
 					"ENG_name": "Panels",
 					"name": "面板",
@@ -21583,16 +22467,29 @@
 					"activation": {
 						"type": "action"
 					},
-					"target": {
-						"template": {
-							"contiguous": true,
-							"units": "ft",
-							"type": "wall",
-							"size": "10",
-							"count": "10",
-							"width": "1/12",
-							"height": "10"
+					"profiles": [
+						{
+							"name": "Fungus",
+							"uuid": "@creature[plant spirit (fungus)|au]"
+						},
+						{
+							"name": "Tree",
+							"uuid": "@creature[plant spirit (tree)|au]"
+						},
+						{
+							"name": "Vine",
+							"uuid": "@creature[plant spirit (vine)|au]"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 5)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"attacks": true,
+						"disposition": true,
+						"proficiency": true
 					}
 				}
 			],
@@ -21620,6 +22517,11 @@
 							"type": "sphere",
 							"size": "10"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 3) * 15",
+						"attackDamage": "@item.level"
 					},
 					"damage": {
 						"parts": [
@@ -21645,7 +22547,14 @@
 							"calculation": "spellcasting"
 						}
 					}
-				},
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Undead",
+			"source": "TCE",
+			"activities": [
 				{
 					"ENG_name": "Create Panels",
 					"name": "创建面板",
@@ -21664,6 +22573,11 @@
 							"width": "1",
 							"height": "10"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "(@item.level - 3) * 10",
+						"attackDamage": "@item.level"
 					},
 					"damage": {
 						"parts": [
@@ -21689,7 +22603,14 @@
 							"calculation": "spellcasting"
 						}
 					}
-				},
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Summon Undead",
+			"source": "XPHB",
+			"activities": [
 				{
 					"ENG_name": "Frigid Air",
 					"name": "极寒空气",
@@ -21724,13 +22645,26 @@
 						],
 						"onSave": "half"
 					},
-					"save": {
-						"ability": [
-							"con"
-						],
-						"dc": {
-							"calculation": "spellcasting"
+					"profiles": [
+						{
+							"uuid": "@creature[undead spirit (ghostly)|xphb]"
+						},
+						{
+							"uuid": "@creature[undead spirit (putrid)|xphb]"
+						},
+						{
+							"uuid": "@creature[undead spirit (skeletal)|xphb]"
 						}
+					],
+					"bonuses": {
+						"ac": "@item.level",
+						"hp": "10 * (@item.level - 3)",
+						"attackDamage": "@item.level"
+					},
+					"match": {
+						"proficiency": true,
+						"attacks": true,
+						"saves": true
 					}
 				}
 			],
@@ -21750,17 +22684,6 @@
 					"type": "utility",
 					"activation": {
 						"type": "action"
-					},
-					"target": {
-						"template": {
-							"contiguous": true,
-							"units": "ft",
-							"type": "wall",
-							"size": "10",
-							"count": "10",
-							"width": "1/2",
-							"height": "10"
-						}
 					}
 				},
 				{
@@ -21770,17 +22693,44 @@
 					"activation": {
 						"type": "action"
 					},
-					"target": {
-						"template": {
-							"contiguous": true,
-							"units": "ft",
-							"count": "10",
-							"type": "wall",
-							"size": "20",
-							"width": "1/4",
-							"height": "10"
+					"restrictions": {
+						"allowMagical": true,
+						"categories": [
+							"simpleR",
+							"martialR"
+						],
+						"properties": [
+							"amm"
+						],
+						"type": "weapon"
+					},
+					"effects": [
+						{
+							"foundryId": "swiftQuiver"
 						}
-					}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "swiftQuiver",
+					"name": "Endless Ammunition",
+					"type": "enchantment",
+					"duration": {
+						"seconds": 60
+					},
+					"changes": [
+						{
+							"key": "system.properties",
+							"mode": "ADD",
+							"value": "-amm"
+						},
+						{
+							"key": "name",
+							"mode": "OVERRIDE",
+							"value": "Swift {}"
+						}
+					]
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -21842,7 +22792,6 @@
 					"ENG_name": "Create Circle",
 					"name": "创造圆形",
 					"type": "save",
-					"img": "icons/magic/nature/trap-spikes-thorns-green.webp",
 					"activation": {
 						"type": "action"
 					},
@@ -21904,13 +22853,12 @@
 					"damage": {
 						"parts": [
 							{
-								"number": 7,
-								"denomination": 8,
+								"number": 8,
+								"denomination": 6,
 								"types": [
 									"挥砍"
 								],
 								"scaling": {
-									"mode": "whole",
 									"number": 1
 								}
 							}
@@ -21919,7 +22867,7 @@
 					},
 					"save": {
 						"ability": [
-							"dex"
+							"int"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -21944,7 +22892,7 @@
 					},
 					"effects": [
 						{
-							"foundryId": "wardingBond"
+							"foundryId": "synapticStatic"
 						}
 					]
 				}
@@ -21955,83 +22903,73 @@
 					"name": "联结",
 					"foundryId": "wardingBond",
 					"duration": {
-						"seconds": 3600
+						"seconds": 60
 					},
 					"changes": [
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.bonuses.mwak.attack",
 							"mode": "ADD",
-							"value": "acid"
+							"value": "- 1d6"
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.bonuses.msak.attack",
 							"mode": "ADD",
-							"value": "bludgeoning"
+							"value": "- 1d6"
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.bonuses.rsak.attack",
 							"mode": "ADD",
-							"value": "cold"
+							"value": "- 1d6"
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.bonuses.rwak.attack",
 							"mode": "ADD",
-							"value": "fire"
+							"value": "- 1d6"
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.bonuses.abilities.check",
 							"mode": "ADD",
-							"value": "force"
+							"value": "- 1d6"
 						},
 						{
-							"key": "system.traits.dr.value",
+							"key": "system.attributes.concentration.bonuses.save",
 							"mode": "ADD",
-							"value": "lightning"
+							"value": "- 1d6"
+						}
+					],
+					"description": "The target subtracts 1d6 from all its attack rolls and ability checks, as well as any Constitution saving throws to maintain Concentration. The target makes an [[/save ability=int format=long]] at the end of each of its turns, ending the effect on itself on a success."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tasha's Bubbling Cauldron",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Create Cauldron",
+					"type": "utility",
+					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-@attributes.spell.dc"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "square",
+							"size": "5"
 						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "piercing"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "psychic"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "radiant"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "slashing"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "thunder"
-						},
-						{
-							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 1
-						},
-						{
-							"key": "system.bonuses.abilities.save",
-							"mode": "ADD",
-							"value": 1
+						"affects": {
+							"count": "1",
+							"type": "space"
 						}
 					],
 					"description": "当目标处于你60尺范围内时，其AC和豁免检定获得+1加值，并且对所有伤害具有抗性。此外，每当目标受到伤害时，你也会受到等量伤害。若你的生命值降至0点，或你与目标相距超过60尺，法术即会终止。若对任一连接生物再次施放此法术，效果同样会终止。"
@@ -22048,20 +22986,22 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Create Telepathic Link",
 					"type": "utility",
 					"activation": {
 						"type": "action"
 					},
 					"effects": [
 						{
-							"foundryId": "waterBreathing"
+							"foundryId": "telepathy"
 						}
 					]
 				}
 			],
 			"effects": [
 				{
-					"foundryId": "waterBreathing",
+					"foundryId": "telepathy",
+					"name": "Telepathically Linked",
 					"duration": {
 						"seconds": 86400
 					}
@@ -22078,13 +23018,14 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"type": "utility",
+					"name": "Attack and Pull",
+					"type": "attack",
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
-						{
-							"foundryId": "waterWalk"
+					"attack": {
+						"type": {
+							"value": "melee"
 						}
 					]
 				}
@@ -22116,23 +23057,22 @@
 					"name": "释放波动",
 					"type": "save",
 					"activation": {
-						"type": "bonus"
+						"type": ""
 					},
 					"damage": {
 						"onSave": "none"
 					},
 					"save": {
 						"ability": [
-							"con"
+							"str"
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						},
-						"visible": true
+						}
 					},
 					"effects": [
 						{
-							"foundryId": "wavesOfExhaustio"
+							"foundryId": "thunderousSmite"
 						}
 					]
 				}
@@ -22146,7 +23086,7 @@
 						"units": "秒"
 					},
 					"statuses": [
-						"exhaustion"
+						"prone"
 					],
 					"description": "目标获得一级&Reference[Exhaustion apply=false]。"
 				}
@@ -22159,28 +23099,38 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Healthy Target",
 					"type": "save",
+					"img": "systems/dnd5e/icons/svg/hit-points.svg",
 					"activation": {
 						"type": "action"
 					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature",
+							"special": "undamaged creature"
+						}
+					},
 					"damage": {
-						"onSave": "full",
 						"parts": [
 							{
-								"number": 2,
-								"denomination": 4,
+								"number": 1,
+								"denomination": 8,
 								"types": [
 									"火焰"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
-						]
+						],
+						"onSave": "none"
 					},
 					"save": {
 						"ability": [
-							"dex"
+							"wis"
 						],
 						"dc": {
 							"calculation": "spellcasting"
@@ -22199,24 +23149,34 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"name": "Damaged Target",
 					"type": "save",
+					"img": "systems/dnd5e/icons/svg/trait-damage-vulnerabilities.svg",
 					"activation": {
 						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature",
+							"special": "creature missing any of its Hit Points"
+						}
 					},
 					"damage": {
 						"parts": [
 							{
-								"number": 10,
-								"denomination": 10,
+								"number": 1,
+								"denomination": 12,
 								"types": [
 									"心灵"
 								],
 								"scaling": {
+									"mode": "whole",
 									"number": 1
 								}
 							}
 						],
-						"onSave": "half"
+						"onSave": "none"
 					},
 					"save": {
 						"ability": [
@@ -22225,10 +23185,47 @@
 						"dc": {
 							"calculation": "spellcasting"
 						}
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Transfix",
+			"source": "AU",
+			"activities": [
+				{
+					"name": "Cast Spell",
+					"type": "save",
+					"description": "One creature you can see within 60 feet makes a Charisma saving throw. On a failed save, it becomes Charmed and Incapacitated by this spell. For subsequent targets and damaging-terrain saves during this casting, use this card's Charisma saving throw without activating the spell again.",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"cha"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
+						"visible": true
 					},
 					"effects": [
 						{
-							"foundryId": "weird"
+							"foundryId": "transfix"
 						}
 					]
 				},
@@ -22242,8 +23239,8 @@
 					},
 					"target": {
 						"affects": {
-							"count": "1",
-							"type": "creature"
+							"type": "creature",
+							"count": "1"
 						}
 					},
 					"range": {
@@ -22252,8 +23249,8 @@
 					"damage": {
 						"parts": [
 							{
-								"number": 5,
-								"denomination": 10,
+								"number": 4,
+								"denomination": 8,
 								"types": [
 									"心灵"
 								],
@@ -22280,10 +23277,12 @@
 					"name": "惊骇恐惧",
 					"foundryId": "weird",
 					"duration": {
-						"seconds": 60
+						"value": 1,
+						"units": "minutes"
 					},
 					"statuses": [
-						"frightened"
+						"charmed",
+						"incapacitated"
 					],
 					"description": "一个 &Reference[Frightened apply=false] 目标在其每个回合结束时进行一次[[/save ability=wis format=long]] (感知豁免)。如果豁免失败，它将受到[[/damage 5d10 type=psychic]] (5d10点心灵伤害)。如果豁免成功，法术对该目标结束。"
 				}
@@ -22305,12 +23304,21 @@
 					"activation": {
 						"type": "action"
 					},
-					"roll": {
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"int"
+						],
+						"dc": {
+							"calculation": "spellcasting"
+						},
 						"visible": true
 					},
 					"effects": [
 						{
-							"foundryId": "windWalk"
+							"foundryId": "uncertainFooting"
 						}
 					]
 				}
@@ -22321,41 +23329,14 @@
 					"name": "云雾形态",
 					"foundryId": "windWalk",
 					"duration": {
-						"seconds": 28800
+						"value": 1,
+						"units": "minutes"
 					},
-					"statuses": [
-						"transformed"
-					],
 					"changes": [
 						{
-							"key": "system.attributes.movement.fly",
-							"mode": "UPGRADE",
-							"value": 300
-						},
-						{
-							"key": "system.attributes.movement.hover",
-							"mode": "OVERRIDE",
-							"value": true
-						},
-						{
-							"key": "system.traits.ci.value",
-							"mode": "ADD",
-							"value": "prone"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "bludgeoning"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "piercing"
-						},
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "slashing"
+							"key": "system.attributes.movement.multiplier",
+							"value": 0.5,
+							"mode": "ADD"
 						}
 					],
 					"description": "目标在此形态下唯一能采取的行动是执行&Reference[疾走]动作或使用魔法动作开始恢复其正常形态。恢复过程需要1分钟，在此期间目标处于&Reference[震慑 apply=false]状态。直到法术结束前，目标可以恢复为云雾形态，同样需要进行魔法动作，随后经历1分钟的转变过程。"
@@ -22375,27 +23356,16 @@
 					"ENG_name": "Create Single Wall",
 					"name": "创建单一墙壁",
 					"type": "save",
+					"description": "One creature makes an Intelligence saving throw. On a failed save, it takes [[/damage]] Psychic damage and becomes &Reference[Paralyzed apply=false] for the duration.",
 					"activation": {
 						"type": "action"
 					},
-					"target": {
-						"template": {
-							"units": "ft",
-							"type": "wall",
-							"size": "50",
-							"width": "1",
-							"height": "15"
-						},
-						"affects": {
-							"type": "creature"
-						}
-					},
 					"damage": {
-						"onSave": "half",
+						"onSave": "none",
 						"parts": [
 							{
-								"number": 4,
-								"denomination": 8,
+								"number": 10,
+								"denomination": 12,
 								"types": [
 									"钝击"
 								],
@@ -22407,13 +23377,40 @@
 					},
 					"save": {
 						"ability": [
-							"str"
+							"int"
 						],
 						"dc": {
 							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "visionOfElapsing"
 						}
-					}
-				},
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "visionOfElapsing",
+					"name": "Paralyzed",
+					"duration": {
+						"value": 1,
+						"units": "minutes"
+					},
+					"statuses": [
+						"paralyzed"
+					],
+					"description": "The target is &Reference[Paralyzed apply=false] condition for the duration."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Wail of the Banshee",
+			"source": "AU",
+			"activities": [
 				{
 					"ENG_name": "Create Segmented Wall",
 					"name": "创建分段墙壁",
@@ -22421,26 +23418,12 @@
 					"activation": {
 						"type": "action"
 					},
-					"target": {
-						"template": {
-							"contiguous": true,
-							"units": "ft",
-							"type": "wall",
-							"size": "10",
-							"width": "1",
-							"height": "15",
-							"count": "5"
-						},
-						"affects": {
-							"type": "creature"
-						}
-					},
 					"damage": {
 						"onSave": "half",
 						"parts": [
 							{
-								"number": 4,
-								"denomination": 8,
+								"number": 12,
+								"denomination": 10,
 								"types": [
 									"钝击"
 								],
@@ -22452,12 +23435,32 @@
 					},
 					"save": {
 						"ability": [
-							"str"
+							"con"
 						],
 						"dc": {
 							"calculation": "spellcasting"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "wailOfTheBanshee"
 						}
-					}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "wailOfTheBanshee",
+					"name": "Deafened",
+					"duration": {
+						"value": 1,
+						"units": "hours"
+					},
+					"statuses": [
+						"deafened"
+					],
+					"description": "The target is &Reference[Deafened apply=false] condition for 1 hour."
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -22474,7 +23477,7 @@
 					"type": "utility",
 					"descriptionChat": "{@spell 祈愿术|XPHB}在掷出1时失效：[[/r 1d3cs1]]",
 					"activation": {
-						"type": "action"
+						"type": "bonus"
 					},
 					"roll": {
 						"ENG_name": "Strength Sap Duration",
@@ -22483,7 +23486,7 @@
 					},
 					"effects": [
 						{
-							"foundryId": "wish"
+							"foundryId": "wavesOfExhaustio"
 						}
 					]
 				}
