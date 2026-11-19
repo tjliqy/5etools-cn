@@ -693,7 +693,7 @@ globalThis.Renderer = class {
 		return Renderer.stripTags(
 			[entry.title, entry.credit ? `绘画作者: ${entry.credit}` : null]
 				.filter(Boolean)
-				.join(". "),
+				.join("\n"),
 		).qq();
 	}
 
@@ -3819,7 +3819,7 @@ Renderer.utils = class {
 			ent.tokenCustom ? `这是自定义/非官方token。` : "",
 		]
 			.filter(Boolean)
-			.join(". ");
+			.join("\n");
 
 		return [
 			`alt="标记图${tokenName ? `：${tokenName.qq()}` : ""}"`,

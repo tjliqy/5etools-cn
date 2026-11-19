@@ -4402,12 +4402,66 @@
 			"source": "BGG",
 			"activities": [
 				{
-					"type": "cast",
+					"type": "save",
 					"activation": {
 						"type": "action"
 					},
 					"duration": {
 						"units": "分钟",
+						"value": "1"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"uses": {
+						"max": "1",
+						"recovery": [
+							{
+								"period": "日",
+								"type": "recoverAll"
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "crownOfTheOgreKi"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"name": "Ogre-Like",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"description": "You are far hungrier than normal. You lose all your table manners, and your daily food requirement triples."
+				},
+				{
+					"foundryId": "crownOfTheOgreKi",
+					"name": "Prone",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Crown of the Wrath Bringer",
+			"source": "BGG",
+			"activities": [
+				{
+					"type": "cast",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"units": "minute",
 						"value": "1"
 					},
 					"consumption": {
@@ -4422,7 +4476,7 @@
 						"max": "1",
 						"recovery": [
 							{
-								"period": "日",
+								"period": "day",
 								"type": "recoverAll"
 							}
 						]
@@ -7725,6 +7779,78 @@
 						"targets": [
 							{
 								"type": "itemUses",
+								"value": "2"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "space",
+							"special": "未占据空间"
+						}
+					},
+					"range": {
+						"value": "60",
+						"units": "ft"
+					},
+					"visibility": {
+						"requireIdentification": true,
+						"requireMagic": true
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[狮鹫|xmm]"
+						}
+					],
+					"creatureSizes": [
+						"lg"
+					],
+					"match": {
+						"disposition": true
+					},
+					"effects": [
+						{
+							"foundryId": "figurineOfWondro"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "figurineOfWondro",
+					"name": "Jeweled Panther Enhancements",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.fly",
+							"value": 30,
+							"mode": "UPGRADE"
+						}
+					],
+					"description": "The panther has a Fly Speed of 30 feet."
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Figurine of Wondrous Power, Bronze Griffon",
+			"source": "XDMG",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"units": "hour",
+						"value": "6"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
 								"value": "5"
 							}
 						]
@@ -7740,7 +7866,7 @@
 					"target": {
 						"affects": {
 							"type": "space",
-							"special": "未占据空间"
+							"special": "unoccupied space"
 						}
 					},
 					"range": {
@@ -7749,7 +7875,7 @@
 					},
 					"profiles": [
 						{
-							"uuid": "@creature[狮鹫|xmm]"
+							"uuid": "@creature[griffon|xmm]"
 						}
 					]
 				}
@@ -8883,14 +9009,15 @@
 			"source": "AU",
 			"activities": [
 				{
-					"type": "cast",
+					"name": "Check",
+					"type": "check",
 					"activation": {
 						"type": "action"
 					},
 					"consumption": {
 						"targets": [
 							{
-								"type": "activityUses",
+								"type": "itemUses",
 								"value": "1"
 							}
 						]
@@ -10116,9 +10243,11 @@
 			"source": "XDMG",
 			"activities": [
 				{
-					"type": "cast",
+					"name": "Attuning to the Helm",
+					"type": "save",
+					"description": "When you attune to the helm, make a DC 18 Charisma saving throw. On a successful save, roll and apply this Activity's 10d6 Psychic damage. On a failed save, your soul merges with the Lich King, who takes control of your body like a puppet, and you become an NPC under the DM's control.",
 					"activation": {
-						"type": "action"
+						"type": "special"
 					},
 					"spell": {
 						"uuid": "@spell[侦测思想|xphb]",
@@ -10132,7 +10261,22 @@
 							"姿势",
 							"材质"
 						],
-						"spellbook": true
+						"max": "1"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"check": {
+						"dc": {
+							"formula": "20"
+						},
+						"visible": true,
+						"ability": "spellcasting"
 					}
 				},
 				{
@@ -10140,19 +10284,27 @@
 					"activation": {
 						"type": "action"
 					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
 					"spell": {
 						"uuid": "@spell[暗示术|xphb]",
 						"challenge": {
-							"save": 13,
-							"override": true
+							"override": true,
+							"save": "18"
 						},
-						"level": 2,
 						"properties": [
 							"声音",
 							"姿势",
 							"材质"
 						],
-						"spellbook": true
+						"spellbook": true,
+						"level": 3
 					}
 				}
 			],
@@ -10189,7 +10341,7 @@
 						"targets": [
 							{
 								"type": "itemUses",
-								"value": "1"
+								"value": "2"
 							}
 						]
 					},
@@ -13491,10 +13643,117 @@
 					"name": "使用毒药",
 					"type": "save",
 					"activation": {
-						"type": ""
+						"type": "action"
 					},
 					"duration": {
 						"units": "小时",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"spell": {
+						"uuid": "@spell[web|xphb]",
+						"challenge": {
+							"override": true,
+							"save": "18"
+						},
+						"properties": [
+							"material"
+						],
+						"spellbook": true,
+						"level": 2
+					}
+				},
+				{
+					"name": "Vampiric Silk",
+					"type": "save",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "spec"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"number": 4,
+								"denomination": 10,
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"formula": "18"
+						},
+						"visible": true
+					},
+					"visibility": {
+						"requireMagic": true
+					}
+				}
+			],
+			"effects": [
+				{
+					"name": "Arachnid's Grace",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.speeds.climb",
+							"value": "@attributes.movement.speeds.walk",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "web",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Lolth's Sting",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Use Poison",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"duration": {
+						"units": "hour",
 						"value": "1"
 					},
 					"consumption": {
@@ -19649,7 +19908,8 @@
 			"source": "XDMG",
 			"activities": [
 				{
-					"type": "cast",
+					"name": "Drink Potion",
+					"type": "utility",
 					"activation": {
 						"type": "bonus"
 					},
@@ -19662,6 +19922,11 @@
 							{
 								"type": "itemUses",
 								"value": "1"
+							},
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
 							}
 						]
 					},
@@ -19704,22 +19969,35 @@
 							{
 								"type": "itemUses",
 								"value": "1"
+							},
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
 							}
 						]
+					}
+				},
+				{
+					"name": "Drink Potion (Recover 2nd Level Slot)",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
 					},
-					"target": {
-						"affects": {
-							"type": "self"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "potionOfNecrotic"
-						}
-					]
-				}
-			],
-			"effects": [
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell2.value"
+							}
+						]
+					}
+				},
 				{
 					"ENG_name": "Necrotic Resistance",
 					"name": "暗蚀抗性",
@@ -19727,13 +20005,19 @@
 					"duration": {
 						"seconds": 3600
 					},
-					"changes": [
-						{
-							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
-						}
-					]
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell3.value"
+							}
+						]
+					}
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -20031,7 +20315,8 @@
 			"source": "XDMG",
 			"activities": [
 				{
-					"type": "cast",
+					"name": "Drink Potion",
+					"type": "heal",
 					"activation": {
 						"type": "bonus"
 					},
@@ -20041,6 +20326,11 @@
 					},
 					"consumption": {
 						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
+							},
 							{
 								"type": "itemUses",
 								"value": "1"
@@ -20056,7 +20346,12 @@
 							"材质",
 							"专注"
 						],
-						"spellbook": true
+						"scaling": {
+							"number": 1
+						},
+						"number": 3,
+						"denomination": 4,
+						"bonus": "3"
 					}
 				}
 			],
@@ -20080,24 +20375,59 @@
 					"consumption": {
 						"targets": [
 							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
+							},
+							{
 								"type": "itemUses",
 								"value": "1"
 							}
 						]
 					},
-					"target": {
-						"affects": {
-							"type": "creature"
-						}
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 6,
+						"denomination": 4,
+						"bonus": "6"
+					}
+				},
+				{
+					"name": "Drink Potion (Recover 2nd Level Slot)",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
 					},
-					"effects": [
-						{
-							"foundryId": "potionOfGiantStr"
-						}
-					]
-				}
-			],
-			"effects": [
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell2.value"
+							},
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 6,
+						"denomination": 4,
+						"bonus": "6"
+					}
+				},
 				{
 					"ENG_name": "Strength of Stone",
 					"name": "磐石之力",
@@ -20105,13 +20435,30 @@
 					"duration": {
 						"seconds": 3600
 					},
-					"changes": [
-						{
-							"key": "system.abilities.str.value",
-							"mode": "UPGRADE",
-							"value": 23
-						}
-					]
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell3.value"
+							},
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 6,
+						"denomination": 4,
+						"bonus": "6"
+					}
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -20134,24 +20481,28 @@
 					"consumption": {
 						"targets": [
 							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell1.value"
+							},
+							{
 								"type": "itemUses",
 								"value": "1"
 							}
 						]
 					},
-					"target": {
-						"affects": {
-							"type": "creature"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "potionOfGiantStr"
-						}
-					]
-				}
-			],
-			"effects": [
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 9,
+						"denomination": 4,
+						"bonus": "9"
+					}
+				},
 				{
 					"ENG_name": "Strength of Storms",
 					"name": "风暴之力",
@@ -20188,26 +20539,88 @@
 					"consumption": {
 						"targets": [
 							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell3.value"
+							},
+							{
 								"type": "itemUses",
 								"value": "1"
 							}
 						]
 					},
-					"target": {
-						"affects": {
-							"type": "creature"
-						}
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 9,
+						"denomination": 4,
+						"bonus": "9"
+					}
+				},
+				{
+					"name": "Drink Potion (Recover 4th Level Slot)",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell4.value"
+							},
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
 					},
 					"healing": {
-						"number": 8,
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"number": 9,
 						"denomination": 4,
+						"bonus": "9"
+					}
+				},
+				{
+					"name": "Drink Potion (Recover 5th Level Slot)",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "attribute",
+								"value": "-1",
+								"target": "spells.spell5.value"
+							},
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"healing": {
 						"types": [
 							"治疗"
 						],
 						"scaling": {
 							"number": 1
 						},
-						"bonus": "8"
+						"number": 9,
+						"denomination": 4,
+						"bonus": "9"
 					}
 				}
 			],
@@ -20228,6 +20641,10 @@
 					"activation": {
 						"type": "bonus"
 					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
 					"consumption": {
 						"targets": [
 							{
@@ -20247,10 +20664,7 @@
 						"types": [
 							"治疗"
 						],
-						"scaling": {
-							"number": 1
-						},
-						"bonus": "20"
+						"spellbook": true
 					}
 				}
 			],
@@ -20281,6 +20695,187 @@
 					},
 					"target": {
 						"affects": {
+							"type": "creature"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "potionOfGiantStr"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Thunder Resistance",
+					"name": "雷鸣抗性",
+					"foundryId": "potionOfThunderR",
+					"duration": {
+						"seconds": 3600
+					},
+					"changes": [
+						{
+							"key": "system.abilities.str.value",
+							"mode": "UPGRADE",
+							"value": 23
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Potion of Storm Giant Strength",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Drink Potion",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "potionOfGiantStr"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "potionOfGiantStr",
+					"name": "Strength of Storms",
+					"duration": {
+						"seconds": 3600
+					},
+					"changes": [
+						{
+							"key": "system.abilities.str.value",
+							"mode": "UPGRADE",
+							"value": 29
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Potion of Superior Healing",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Consume",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"healing": {
+						"number": 8,
+						"denomination": 4,
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"bonus": "8"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Potion of Supreme Healing",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Consume",
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"healing": {
+						"number": 10,
+						"denomination": 4,
+						"types": [
+							"healing"
+						],
+						"scaling": {
+							"number": 1
+						},
+						"bonus": "20"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Potion of Thunder Resistance",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Drink Potion",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
 							"type": "self"
 						}
 					},
@@ -20293,9 +20888,8 @@
 			],
 			"effects": [
 				{
-					"ENG_name": "Thunder Resistance",
-					"name": "雷鸣抗性",
 					"foundryId": "potionOfThunderR",
+					"name": "Thunder Resistance",
 					"duration": {
 						"seconds": 3600
 					},
@@ -24828,18 +25422,12 @@
 							{
 								"number": 2,
 								"denomination": 6,
-								"bonus": "2 + @mod",
 								"types": [
 									"力场"
 								]
 							}
 						]
-					},
-					"effects": [
-						{
-							"foundryId": "shieldOfTheCaval"
-						}
-					]
+					}
 				},
 				{
 					"ENG_name": "Protective Field",
@@ -24847,7 +25435,7 @@
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
 					"activation": {
-						"type": "reaction"
+						"type": "action"
 					},
 					"duration": {
 						"units": "分钟",
@@ -26035,6 +26623,131 @@
 					}
 				},
 				{
+					"foundryId": "staffOfLightAndS",
+					"name": "Shadow Mana",
+					"type": "utility",
+					"description": "For a qualifying spell, roll before confirming its spell-slot expenditure. Compare the result with the spell's level. If the result is higher, cast without spending the slot.",
+					"activation": {
+						"type": "special"
+					},
+					"roll": {
+						"formula": "1d6"
+					},
+					"spell": {
+						"uuid": "@spell[寒冰锥|xphb]",
+						"level": 5,
+						"properties": [
+							"声音",
+							"姿势",
+							"材质"
+						],
+						"spellbook": true
+					}
+				},
+				{
+					"name": "Change Form",
+					"type": "enchant",
+					"activation": {
+						"type": "special"
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"restrictions": {
+						"allowMagical": true
+					},
+					"enchant": {
+						"self": true
+					},
+					"effects": [
+						{
+							"foundryId": "staffOfLightAndS",
+							"riders": {
+								"activity": [
+									{
+										"foundryId": "staffOfLightAndS"
+									}
+								],
+								"effect": [
+									{
+										"foundryId": "staffOfLightAnd1"
+									}
+								]
+							}
+						},
+						{
+							"foundryId": "staffOfLightAnd2",
+							"riders": {
+								"effect": [
+									{
+										"foundryId": "staffOfLightAnd3"
+									}
+								]
+							}
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "staffOfLightAnd1",
+					"name": "Necrotic Resistance",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"spell": {
+						"uuid": "@spell[火球术|xphb]",
+						"level": 5,
+						"properties": [
+							"声音",
+							"姿势",
+							"材质"
+						],
+						"spellbook": true
+					}
+				},
+				{
+					"foundryId": "staffOfLightAnd3",
+					"name": "Radiant Resistance",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"value": "radiant",
+							"mode": "ADD"
+						}
+					]
+				},
+				{
+					"foundryId": "staffOfLightAnd2",
+					"name": "Benediction",
+					"type": "enchantment",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Staff of Power",
+			"source": "XDMG",
+			"activities": [
+				{
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"includeBase": true
+					}
+				},
+				{
 					"type": "cast",
 					"activation": {
 						"type": "action"
@@ -26048,12 +26761,12 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[寒冰锥|xphb]",
+						"uuid": "@spell[cone of cold|xphb]",
 						"level": 5,
 						"properties": [
-							"声音",
-							"姿势",
-							"材质"
+							"vocal",
+							"somatic",
+							"material"
 						],
 						"spellbook": true
 					}
@@ -26072,12 +26785,12 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[火球术|xphb]",
+						"uuid": "@spell[fireball|xphb]",
 						"level": 5,
 						"properties": [
-							"声音",
-							"姿势",
-							"材质"
+							"vocal",
+							"somatic",
+							"material"
 						],
 						"spellbook": true
 					}
@@ -28061,13 +28774,8 @@
 						"special": "直到解除激活"
 					},
 					"target": {
-						"template": {
-							"units": "ft",
-							"type": "square",
-							"size": "20"
-						},
 						"affects": {
-							"type": "space",
+							"type": "creature",
 							"count": "1"
 						}
 					},
@@ -28099,8 +28807,22 @@
 						"type": "action"
 					},
 					"damage": {
-						"includeBase": true
-					}
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "sulfurasHandOfRa"
+						}
+					]
 				},
 				{
 					"ENG_name": "Attack Reaction",
@@ -28113,6 +28835,7 @@
 					},
 					"target": {
 						"affects": {
+							"type": "creature",
 							"count": "1",
 							"type": "creature"
 						}
@@ -28142,13 +28865,26 @@
 						}
 					},
 					"damage": {
-						"includeBase": true
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 10,
+								"types": [
+									"fire"
+								]
+							}
+						]
 					}
 				},
 				{
-					"type": "cast",
+					"name": "Boiling Point",
+					"type": "utility",
 					"activation": {
 						"type": "action"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -28207,20 +28943,21 @@
 					"spell": {
 						"uuid": "@spell[圣言术|xphb]",
 						"challenge": {
-							"save": 18,
-							"override": true
+							"override": true,
+							"save": "18"
 						},
-						"level": 7,
 						"properties": [
 							"声音",
 							"姿势",
 							"材质"
 						],
-						"spellbook": true
+						"spellbook": true,
+						"level": 8
 					}
 				},
 				{
-					"type": "cast",
+					"name": "Eruption",
+					"type": "save",
 					"activation": {
 						"type": "action"
 					},
@@ -29968,8 +30705,7 @@
 					]
 				},
 				{
-					"ENG_name": "Earthquake: Object Damage",
-					"name": "地震术：物体伤害",
+					"name": "Earthquake: Object Damage",
 					"type": "damage",
 					"activation": {
 						"type": ""
@@ -29981,6 +30717,227 @@
 					},
 					"damage": {
 						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "50"
+								},
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					}
+				},
+				{
+					"name": "Earthquake: Fissure",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "10"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "50"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"formula": "20"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "thunderousGreatc"
+						}
+					]
+				},
+				{
+					"name": "Earthquake: Concentration Save",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"formula": "20"
+						}
+					}
+				}
+			],
+			"effects": [
+				{
+					"name": "Thunderous Strength",
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.abilities.str.value",
+							"mode": "UPGRADE",
+							"value": 20
+						}
+					]
+				},
+				{
+					"foundryId": "thunderousGreatc",
+					"name": "Prone",
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tinderbox",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Light",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tome of Clear Thought",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Read",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": true,
+							"max": "48"
+						},
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"scaling": {
+									"mode": "amount"
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "tomeOfClearThoug"
+						}
+					]
+				},
+				{
+					"name": "Reset Progress",
+					"type": "utility",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-48"
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"name": "Clear Minded",
+					"changes": [
+						{
+							"key": "system.abilities.int.value",
+							"mode": "ADD",
+							"value": 2
+						},
+						{
+							"key": "system.abilities.int.max",
+							"mode": "UPGRADE",
+							"value": 30
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Tome of Leadership and Influence",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Read",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": true,
+							"max": "48"
+						},
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"scaling": {
+									"mode": "amount"
+								}
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "tomeOfLeadership"
+						}
+					]
+				},
+				{
+					"ENG_name": "Earthquake: Object Damage",
+					"name": "地震术：物体伤害",
+					"type": "damage",
+					"activation": {
+						"type": ""
+					},
+					"consumption": {
+						"targets": [
 							{
 								"custom": {
 									"enabled": true,
@@ -30063,9 +31020,14 @@
 					"transfer": true,
 					"changes": [
 						{
-							"key": "system.abilities.str.value",
+							"key": "system.abilities.cha.value",
+							"mode": "ADD",
+							"value": 2
+						},
+						{
+							"key": "system.abilities.cha.max",
 							"mode": "UPGRADE",
-							"value": 20
+							"value": 30
 						}
 					]
 				},
@@ -30094,172 +31056,6 @@
 					"type": "utility",
 					"activation": {
 						"type": "bonus"
-					}
-				}
-			],
-			"ignoreSrdActivities": true,
-			"ignoreSrdEffects": true,
-			"migrationVersion": 3,
-			"translator": "不全书"
-		},
-		{
-			"ENG_name": "Tome of Clear Thought",
-			"name": "静思卷册",
-			"source": "XDMG",
-			"activities": [
-				{
-					"ENG_name": "Read",
-					"name": "阅读",
-					"type": "utility",
-					"activation": {
-						"type": "action"
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": true,
-							"max": "48"
-						},
-						"targets": [
-							{
-								"type": "itemUses",
-								"value": "1",
-								"scaling": {
-									"mode": "amount"
-								}
-							}
-						]
-					},
-					"effects": [
-						{
-							"foundryId": "tomeOfClearThoug"
-						}
-					]
-				},
-				{
-					"ENG_name": "Reset Progress",
-					"name": "重置进度",
-					"type": "utility",
-					"activation": {
-						"type": ""
-					},
-					"consumption": {
-						"targets": [
-							{
-								"type": "itemUses",
-								"value": "-48"
-							}
-						]
-					}
-				}
-			],
-			"effects": [
-				{
-					"ENG_name": "Clear Minded",
-					"name": "头脑清晰",
-					"changes": [
-						{
-							"key": "system.abilities.int.value",
-							"mode": "ADD",
-							"value": 2
-						},
-						{
-							"key": "system.abilities.int.max",
-							"mode": "UPGRADE",
-							"value": 30
-						}
-					]
-				}
-			],
-			"ignoreSrdActivities": true,
-			"ignoreSrdEffects": true,
-			"migrationVersion": 3,
-			"translator": "不全书"
-		},
-		{
-			"ENG_name": "Tome of Leadership and Influence",
-			"name": "统御卷册",
-			"source": "XDMG",
-			"activities": [
-				{
-					"ENG_name": "Read",
-					"name": "阅读",
-					"type": "utility",
-					"activation": {
-						"type": "action"
-					},
-					"consumption": {
-						"scaling": {
-							"allowed": true,
-							"max": "48"
-						},
-						"targets": [
-							{
-								"type": "itemUses",
-								"value": "1",
-								"scaling": {
-									"mode": "amount"
-								}
-							}
-						]
-					},
-					"effects": [
-						{
-							"foundryId": "tomeOfLeadership"
-						}
-					]
-				},
-				{
-					"ENG_name": "Reset Progress",
-					"name": "重置进度",
-					"type": "utility",
-					"activation": {
-						"type": ""
-					},
-					"consumption": {
-						"targets": [
-							{
-								"type": "itemUses",
-								"value": "-48"
-							}
-						]
-					}
-				}
-			],
-			"effects": [
-				{
-					"ENG_name": "Leader",
-					"name": "首领",
-					"foundryId": "tomeOfLeadership",
-					"changes": [
-						{
-							"key": "system.abilities.cha.value",
-							"mode": "ADD",
-							"value": 2
-						},
-						{
-							"key": "system.abilities.cha.max",
-							"mode": "UPGRADE",
-							"value": 30
-						}
-					]
-				}
-			],
-			"ignoreSrdActivities": true,
-			"ignoreSrdEffects": true,
-			"migrationVersion": 3,
-			"translator": "不全书"
-		},
-		{
-			"ENG_name": "Tome of the Stilled Tongue",
-			"name": "静语卷册",
-			"source": "XDMG",
-			"activities": [
-				{
-					"ENG_name": "Cast Spell",
-					"name": "施法",
-					"type": "utility",
-					"activation": {
-						"type": "bonus"
 					},
 					"consumption": {
 						"targets": [
@@ -30271,12 +31067,14 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
 		{
-			"ENG_name": "Tome of Understanding",
-			"name": "通晓卷册",
+			"ENG_name": "Tome of Clear Thought",
+			"name": "静思卷册",
 			"source": "XDMG",
 			"activities": [
 				{
@@ -30326,9 +31124,8 @@
 			],
 			"effects": [
 				{
-					"ENG_name": "Understanding",
-					"name": "理解",
 					"foundryId": "tomeOfUnderstand",
+					"name": "Understanding",
 					"changes": [
 						{
 							"key": "system.abilities.wis.value",
@@ -30345,12 +31142,10 @@
 			],
 			"ignoreSrdActivities": true,
 			"ignoreSrdEffects": true,
-			"migrationVersion": 3,
-			"translator": "不全书"
+			"migrationVersion": 3
 		},
 		{
-			"ENG_name": "Torch",
-			"name": "火把",
+			"name": "Torch",
 			"source": "XPHB",
 			"activities": [
 				{
@@ -30361,7 +31156,7 @@
 					},
 					"duration": {
 						"value": "1",
-						"units": "小时"
+						"units": "hour"
 					},
 					"consumption": {
 						"targets": [
@@ -30376,6 +31171,364 @@
 							"type": "radius",
 							"size": "40",
 							"units": "ft"
+						}
+					},
+					"attack": {
+						"ability": "str",
+						"type": {
+							"value": "melee",
+							"classification": "weapon"
+						}
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "1"
+								},
+								"types": [
+									"fire"
+								]
+							}
+						]
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3
+		},
+		{
+			"name": "Torpor",
+			"source": "XDMG",
+			"activities": [
+				{
+					"name": "Use Poison",
+					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"duration": {
+						"units": "hour"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"formula": "15"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "torpor"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Clear Minded",
+					"name": "头脑清晰",
+					"changes": [
+						{
+							"key": "system.abilities.int.value",
+							"mode": "ADD",
+							"value": 2
+						},
+						{
+							"key": "system.abilities.int.max",
+							"mode": "UPGRADE",
+							"value": 30
+						}
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3,
+			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Tome of Leadership and Influence",
+			"name": "统御卷册",
+			"source": "XDMG",
+			"activities": [
+				{
+					"ENG_name": "Read",
+					"name": "阅读",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"spell": {
+						"uuid": "@spell[teleport|xphb]",
+						"properties": [
+							"vocal",
+							"somatic",
+							"material"
+						],
+						"level": 7
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Trident of Fish Command",
+			"source": "XDMG",
+			"activities": [
+				{
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"damage": {
+						"includeBase": true
+					}
+				},
+				{
+					"ENG_name": "Reset Progress",
+					"name": "重置进度",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Leader",
+					"name": "首领",
+					"foundryId": "tomeOfLeadership",
+					"changes": [
+						{
+							"key": "system.abilities.cha.value",
+							"mode": "ADD",
+							"value": 2
+						},
+						"level": 4,
+						"properties": [
+							"vocal",
+							"somatic",
+							"material"
+						],
+						"spellbook": true,
+						"uuid": "@spell[dominate beast|xphb]"
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3,
+			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Tome of the Stilled Tongue",
+			"name": "静语卷册",
+			"source": "XDMG",
+			"activities": [
+				{
+					"ENG_name": "Cast Spell",
+					"name": "施法",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"condition": "When you drink the potion and then at the start of each of your turns"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"custom": {
+							"enabled": true,
+							"formula": "2"
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Tome of Understanding",
+			"name": "通晓卷册",
+			"source": "XDMG",
+			"activities": [
+				{
+					"ENG_name": "Read",
+					"name": "阅读",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"condition": "When you drink the potion and then at the start of each of your turns"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"custom": {
+							"enabled": true,
+							"formula": "4"
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					}
+				}
+			],
+			"migrationVersion": 3
+		},
+		{
+			"name": "Troll's Blood Elixir (Superior)",
+			"source": "WoW",
+			"identifier": "superior-trolls-blood-elixir",
+			"activities": [
+				{
+					"ENG_name": "Reset Progress",
+					"name": "重置进度",
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"condition": "When you drink the potion and then at the start of each of your turns"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Understanding",
+					"name": "理解",
+					"foundryId": "tomeOfUnderstand",
+					"changes": [
+						{
+							"key": "system.abilities.wis.value",
+							"mode": "ADD",
+							"value": 2
+						},
+						"scaling": {
+							"number": 1
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					}
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
+			"migrationVersion": 3,
+			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Torch",
+			"name": "火把",
+			"source": "XPHB",
+			"activities": [
+				{
+					"name": "Consume & Heal",
+					"type": "heal",
+					"activation": {
+						"type": "special",
+						"condition": "When you drink the potion and then at the start of each of your turns"
+					},
+					"duration": {
+						"value": "1",
+						"units": "小时"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
 						}
 					},
 					"attack": {
@@ -30442,12 +31595,12 @@
 							"con"
 						],
 						"dc": {
-							"formula": "15"
+							"formula": "10"
 						}
 					},
 					"effects": [
 						{
-							"foundryId": "torpor"
+							"foundryId": "truthSerum"
 						}
 					]
 				}
@@ -30473,15 +31626,47 @@
 			"source": "AU",
 			"activities": [
 				{
-					"type": "cast",
+					"name": "First Blade Attack",
+					"type": "attack",
 					"activation": {
 						"type": "action"
 					},
-					"consumption": {
-						"targets": [
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"damage": {
+						"includeBase": true
+					}
+				},
+				{
+					"name": "Fiend Damage",
+					"type": "damage",
+					"description": "Ignore Psychic Resistance and Immunity for this roll",
+					"activation": {
+						"type": "special",
+						"condition": "use after that blade hits a Fiend"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "Fiend only"
+						}
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
 							{
-								"type": "itemUses",
-								"value": "1"
+								"number": 2,
+								"denomination": 8,
+								"types": [
+									"psychic"
+								]
 							}
 						]
 					},
@@ -30504,9 +31689,16 @@
 			"source": "XDMG",
 			"activities": [
 				{
+					"name": "Second Blade Attack",
 					"type": "attack",
 					"activation": {
-						"type": "action"
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
 					},
 					"damage": {
 						"includeBase": true
@@ -30519,20 +31711,28 @@
 					"activation": {
 						"type": "action"
 					},
+					"duration": {
+						"units": "minute",
+						"concentration": true,
+						"value": "1"
+					},
 					"consumption": {
 						"targets": [
 							{
-								"type": "itemUses",
+								"type": "activityUses",
 								"value": "1"
 							}
 						]
 					},
+					"uses": {
+						"max": "1"
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
 					"spell": {
-						"challenge": {
-							"save": 15,
-							"override": true
-						},
-						"level": 4,
+						"uuid": "@spell[summon fiend|xphb]",
 						"properties": [
 							"声音",
 							"姿势",
@@ -30558,7 +31758,7 @@
 					"name": "使用毒药",
 					"type": "save",
 					"activation": {
-						"type": ""
+						"type": "action"
 					},
 					"duration": {
 						"units": "小时",
@@ -30567,32 +31767,28 @@
 					"consumption": {
 						"targets": [
 							{
-								"type": "itemUses",
+								"type": "activityUses",
 								"value": "1"
 							}
 						]
 					},
-					"target": {
-						"affects": {
-							"type": "creature"
-						}
+					"uses": {
+						"max": "1"
 					},
-					"damage": {
-						"onSave": "half"
+					"range": {
+						"units": "ft",
+						"value": "30"
 					},
-					"save": {
-						"ability": [
-							"con"
+					"spell": {
+						"uuid": "@spell[summon fiend|xphb]",
+						"properties": [
+							"vocal",
+							"somatic",
+							"material"
 						],
-						"dc": {
-							"formula": "10"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "truthSerum"
-						}
-					]
+						"spellbook": true,
+						"level": 6
+					}
 				}
 			],
 			"effects": [
@@ -30601,11 +31797,13 @@
 					"name": "中毒",
 					"foundryId": "truthSerum",
 					"duration": {
-						"seconds": 3600
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
-						"poisoned"
-					]
+						"stunned"
+					],
+					"description": "The target is &Reference[stunned apply=false] until the end of its next turn."
 				}
 			],
 			"ignoreSrdActivities": true,

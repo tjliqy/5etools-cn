@@ -3986,19 +3986,96 @@
 							"type": "self"
 						}
 					},
+					"transform": {
+						"formless": true,
+						"mode": "form"
+					},
 					"effects": [
 						{
-							"foundryId": "draconicFlight"
+							"foundryId": "darkflight"
 						}
 					]
+				},
+				{
+					"name": "Temp HP",
+					"type": "heal",
+					"description": "When you enter your bestial form, you gain Temporary Hit Points equal to 2 times your Proficiency Bonus.",
+					"activation": {
+						"type": "special",
+						"condition": "When you enter your bestial form"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@prof * 2"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				},
+				{
+					"name": "Instinctual Shift",
+					"type": "forward",
+					"description": "When you roll Initiative while you have one or more uses of your Darkflight species trait remaining, you can immediately use that trait to shape-shift (no action required).",
+					"activation": {
+						"type": "encounter"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"activity": {
+						"foundryId": "darkflight"
+					}
+				},
+				{
+					"name": "Reactive Movement",
+					"type": "utility",
+					"description": "You can take a Reaction to move up to 10 feet when a creature ends its turn within 5 feet of you. This reactive movement doesn't provoke &Reference[Opportunity Attacks].",
+					"activation": {
+						"type": "reaction",
+						"condition": "When a creature ends its turn within 5 feet of you"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					}
 				}
 			],
 			"effects": [
 				{
-					"foundryId": "draconicFlight",
+					"foundryId": "darkflight",
+					"name": "Bestial Form",
 					"duration": {
-						"seconds": 600
-					}
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.bonus",
+							"value": 10,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.dr.value",
+							"value": "necrotic",
+							"mode": "ADD"
+						}
+					],
+					"description": "In your bestial form, you gain the following benefits:"
 				}
 			],
 			"ignoreSrdActivities": true,
