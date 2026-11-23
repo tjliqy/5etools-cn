@@ -270,7 +270,7 @@
 		},
 		{
 			"ENG_name": "Captain A-Hole",
-			"name": "傻叉船长",
+			"name": "混蛋船长",
 			"isNpc": true,
 			"source": "RMBRE",
 			"page": 21,
@@ -303,10 +303,10 @@
 							"type": "attack",
 							"attackType": "RW",
 							"attackEntries": [
-								"命中{@hit +5}，射程30英尺，单一目标。"
+								"{@hit +5}命中，射程30尺，单一目标。"
 							],
 							"hitEntries": [
-								"3点（{@damage 1d6}）钝击伤害。"
+								"3（{@damage 1d6}）点钝击伤害。"
 							]
 						}
 					]
@@ -1406,7 +1406,7 @@
 		},
 		{
 			"ENG_name": "The Head",
-			"name": "头部",
+			"name": "那颗头",
 			"isNpc": true,
 			"source": "RMBRE",
 			"page": 25,

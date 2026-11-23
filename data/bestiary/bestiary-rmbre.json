@@ -15,7 +15,7 @@
 	"monster": [
 		{
 			"ENG_name": "Billy Beaver",
-			"name": "比利海狸",
+			"name": "海狸比利",
 			"type": "construct",
 			"isNpc": true,
 			"isNamedCreature": true,
@@ -78,7 +78,7 @@
 					"ENG_name": "Keen Sight and Smell",
 					"name": "敏锐视嗅觉",
 					"entries": [
-						"Billy Beaver 在依赖视觉或嗅觉的感知（{@skill 察觉}）检定上具有优势。"
+						"海狸比利依赖视觉或嗅觉进行的感知（{@skill 察觉}）检定具有优势。"
 					]
 				}
 			],
@@ -87,7 +87,7 @@
 					"ENG_name": "Beak",
 					"name": "喙啄",
 					"entries": [
-						"{@atk mw} 命中{@hit 7}，触及 5 尺，单一生物。{@h}10 ({@damage 1d10 + 5}) 点穿刺伤害。"
+						"{@atk mw}命中{@hit 7}，触及5尺，单一生物。{@h}10（{@damage 1d10 + 5}）点穿刺伤害。"
 					]
 				}
 			],
@@ -112,7 +112,7 @@
 		},
 		{
 			"ENG_name": "Buster the Bear",
-			"name": "破坏者熊",
+			"name": "小熊巴斯特",
 			"type": "construct",
 			"isNpc": true,
 			"isNamedCreature": true,
@@ -178,16 +178,16 @@
 					"ENG_name": "Surprise Attack",
 					"name": "突袭攻击",
 					"entries": [
-						"如果熊霸斯特在某生物未察觉时发动攻击，并在战斗的第一轮中击中目标，该目标将额外受到7（{@damage 2d6}）点伤害。"
+						"如果小熊巴斯特在战斗的第一轮中偷袭一个生物并命中它，目标将从此次攻击中额外受到7（{@damage 2d6}）点伤害。"
 					]
 				}
 			],
 			"action": [
 				{
 					"ENG_name": "Bashin' Banjo",
-					"name": "狂砸班卓琴",
+					"name": "砸人班卓琴",
 					"entries": [
-						"{@atk mw} {@hit 4} 命中，触及 5 尺，单一目标。{@h}6（{@damage 1d8 + 2}）钝击伤害。"
+						"{@atk mw}命中{@hit 4}，触及5尺，单一目标。{@h}6（{@damage 1d8 + 2}）点钝击伤害。"
 					]
 				}
 			],
@@ -223,7 +223,7 @@
 							"ENG_name": "Multiattack",
 							"name": "多重攻击",
 							"entries": [
-								"变形兽进行三次攻击：两次使用其伪足，一次使用其咬击。"
+								"拟身怪进行三次攻击：两次使用伪足，一次使用啃咬。"
 							]
 						}
 					}
@@ -249,7 +249,7 @@
 		},
 		{
 			"ENG_name": "Layla the Lizard",
-			"name": "莱拉蜥蜴",
+			"name": "蜥蜴莱拉",
 			"type": "construct",
 			"isNpc": true,
 			"isNamedCreature": true,
@@ -305,14 +305,14 @@
 					"ENG_name": "Bite",
 					"name": "啃咬",
 					"entries": [
-						"{@atk mw} 命中{@hit 2}，触及5尺，单一生物。{@h}9 ({@damage 2d6 + 2}) 点穿刺伤害。"
+						"{@atk mw}命中{@hit 2}，触及5尺，单一生物。{@h}9（{@damage 2d6 + 2}）点穿刺伤害。"
 					]
 				},
 				{
 					"ENG_name": "Claws",
 					"name": "爪击",
 					"entries": [
-						"{@atk mw} 命中{@hit 4}，触及5尺，单一目标。{@h}7（{@damage 2d4 + 2}）点挥砍伤害。"
+						"{@atk mw}命中{@hit 4}，触及5尺，单一目标。{@h}7（{@damage 2d4 + 2}）点挥砍伤害。"
 					]
 				}
 			],
@@ -335,7 +335,7 @@
 		},
 		{
 			"ENG_name": "Lycanthropickle",
-			"name": "狼人病",
+			"name": "腌黄瓜狼人",
 			"group": [
 				"兽化人"
 			],
@@ -352,7 +352,7 @@
 					"ENG_name": "False Appearance",
 					"name": "拟形",
 					"entries": [
-						"当狼人泡菜保持静止时，它与普通泡菜无法区分。"
+						"当腌黄瓜狼人保持不动时，它无法与一根腌黄瓜区分开来。"
 					]
 				}
 			],
@@ -362,7 +362,7 @@
 		},
 		{
 			"ENG_name": "Meeseeks",
-			"name": "米斯克斯",
+			"name": "米西克斯",
 			"source": "RMBRE",
 			"page": 16,
 			"_copy": {
@@ -442,16 +442,16 @@
 					"ENG_name": "Aggressive",
 					"name": "好斗",
 					"entries": [
-						"作为一个附赠动作，Piggy Wiggle Butt可以向它能看到的敌对生物移动最多等同于其速度的距离。"
+						"作为一个附赠动作，猪猪扭屁股可以朝它能看见的一个敌对生物移动最多等于其速度的距离。"
 					]
 				}
 			],
 			"action": [
 				{
 					"ENG_name": "Clay Jug",
-					"name": "陶罐",
+					"name": "陶壶",
 					"entries": [
-						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}7（{@damage 1d8 + 3}）点钝击伤害。"
+						"{@atk mw}命中{@hit 5}，触及5尺，单一目标。{@h}7（{@damage 1d8 + 3}）点钝击伤害。"
 					]
 				}
 			],
@@ -535,9 +535,9 @@
 			"action": [
 				{
 					"ENG_name": "Webby Hands",
-					"name": "网状手",
+					"name": "黏黏蹼手",
 					"entries": [
-						"{@atk mw} 命中{@hit 6}，触及5尺，单一目标。{@h}8 ({@damage 1d8 + 4}) 钝击伤害。"
+						"{@atk mw}命中{@hit 6}，触及5尺，单一目标。{@h}8（{@damage 1d8 + 4}）点钝击伤害。"
 					]
 				}
 			],
@@ -559,7 +559,7 @@
 		},
 		{
 			"ENG_name": "Tommy Two-Butts",
-			"name": "汤米·双臀",
+			"name": "双臀汤米",
 			"isNpc": true,
 			"isNamedCreature": true,
 			"source": "RMBRE",
@@ -571,7 +571,7 @@
 				"_mod": {
 					"*": {
 						"mode": "replaceTxt",
-						"replace": "地精强盗",
+						"replace": "熊地精",
 						"with": "汤米",
 						"flags": "i"
 					}
