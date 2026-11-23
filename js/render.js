@@ -10895,7 +10895,7 @@ Renderer.monster = class {
 	/* -------------------------------------------- */
 
 	static getLegendaryActionIntro (mon, {renderer = Renderer.get(), isUseDisplayName = false, styleHint = null} = {}) {
-		return renderer.render(Renderer.monster.getLegendaryActionIntroEntry(mon, {isUseDisplayName}));
+		return renderer.render(Renderer.monster.getLegendaryActionIntroEntry(mon, {isUseDisplayName, styleHint}));
 	}
 
 	static getLegendaryActionIntroEntry (mon, {isUseDisplayName = false, styleHint = null} = {}) {
@@ -10911,18 +10911,20 @@ Renderer.monster = class {
 		const proPossessive = Renderer.monster.getPronounPossessive(mon);
 
 		if (styleHint === "classic") {
+			const legendaryActionsLairCondition = mon.legendaryActionsLairCondition || `在${proPossessive}巢穴内`;
 			return {
 				entries: [
-					`${legendaryNameTitle} 可以执行 ${legendaryActions}个传奇动作${legendaryActionsLair !== legendaryActions ? ` (或在${proPossessive}巢穴内${legendaryActionsLair}个)` : ""}，从以下选项中选择。 每次只能使用一个传奇动作选项，并且只能在另一个生物的回合结束时使用。 ${legendaryNameTitle}在其${proPossessive}回合开始时重获所有传奇动作。`,
+					`${legendaryNameTitle} 可以执行 ${legendaryActions}个传奇动作${legendaryActionsLair !== legendaryActions ? ` (或${legendaryActionsLairCondition}${legendaryActionsLair}个)` : ""}，从以下选项中选择。 每次只能使用一个传奇动作选项，并且只能在另一个生物的回合结束时使用。 ${legendaryNameTitle}在其${proPossessive}回合开始时重获所有传奇动作。`,
 				],
 			};
 		}
 
 		const legendaryNameOther = Renderer.monster.getShortName(mon, {isUseDisplayName});
+		const legendaryActionsLairCondition = mon.legendaryActionsLairCondition || "in Lair";
 		return {
 			entries: [
 				// `${legendaryNameTitle}可以执行 ${legendaryActions} 个传奇动作，从以下选项中选择。 每次只能使用一个传奇动作选项，并且只能在另一个生物的回合结束时使用。${legendaryNameTitle}在其回合开始时重获所有传奇动作。`,
-				`{@note 传奇动作次数: ${legendaryActions}${legendaryActionsLair !== legendaryActions ? ` (巢穴内${legendaryActionsLair})` : ""}。 ${legendaryNameOther}可以在另一生物的回合后立即消耗一次传奇动作来执行以下一道动作。 ${legendaryNameTitle} 在${proPossessive}回合开始时回复所有已消耗的传奇动作次数。`,
+				`{@note 传奇动作次数: ${legendaryActions}${legendaryActionsLair !== legendaryActions ? ` (${legendaryActionsLairCondition}${legendaryActionsLair})` : ""}。 ${legendaryNameOther}可以在另一生物的回合后立即消耗一次传奇动作来执行以下一道动作。 ${legendaryNameTitle} 在${proPossessive}回合开始时回复所有已消耗的传奇动作次数。`,
 			],
 		};
 	}

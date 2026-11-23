@@ -1066,16 +1066,19 @@ export class ConverterCreature extends ConverterBase {
 					return null;
 				}
 
-				const mUses = /^(?:Legendary Action Uses|传奇动作次数)[:：]\s*(?<cnt>\d+)(\s*[(（](?:(?<cntLairEn>\d+) in Lair|在巢穴中则为\s*(?<cntLairCn>\d+))[)）])?/gi.exec(ent.entries[0]);
+				const mUses = /^(?:Legendary Action Uses|传奇动作次数)[:：]\s*(?<cnt>\d+)(\s*[(（](?:(?<cntLairEn>\d+) (?<condition>[^)]+)|在巢穴中则为\s*(?<cntLairCn>\d+))[)）])?/gi.exec(ent.entries[0]);
 				if (!hasName && mUses) {
-					const {cnt, cntLairEn, cntLairCn} = mUses.groups;
+					const {cnt, cntLairEn, cntLairCn, condition} = mUses.groups;
 					const cntLair = cntLairEn || cntLairCn;
 
 					const asNum = Number(cnt);
 					const asNumLair = cntLair ? Number(cntLair) : null;
 
 					if (asNum !== 3) stats.legendaryActions = asNum;
-					if (asNumLair && asNumLair !== asNum) stats.legendaryActionsLair = asNumLair;
+					if (asNumLair && asNumLair !== asNum) {
+						stats.legendaryActionsLair = asNumLair;
+						if (condition.toLowerCase() !== "in lair") stats.legendaryActionsLairCondition = condition;
+					}
 
 					return null;
 				}
