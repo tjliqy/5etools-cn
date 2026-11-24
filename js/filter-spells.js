@@ -496,8 +496,8 @@ class PageFilterSpells extends PageFilterBase {
 		this._affectsCreatureTypeFilter = new Filter({
 			cnHeader: "受术种族",
 			header: "Affects Creature Types",
-			items: Parser.MON_TYPES_STANDARD.map(mon => Parser.MON_TYPE_TO_PLURAL[mon] || mon),
-			displayFn: StrUtil.toTitleCase.bind(StrUtil),
+			items: [...Parser.MON_TYPES_STANDARD],
+			displayFn: Parser.monTypeToPlural,
 		});
 	}
 

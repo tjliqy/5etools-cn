@@ -75,7 +75,7 @@ const searchIndex = elasticlunr(function () {
 	this.addField("sA");
 	this.setRef("id");
 });
-SearchUtil.removeStemmer(searchIndex);
+SearchUtil.initSearchIndex(searchIndex);
 
 docs.forEach(doc => {
 	doc.cf = Parser.pageCategoryToFull(doc.c);
