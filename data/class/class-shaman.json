@@ -26,46 +26,6 @@
 				"source": "XPHB",
 				"translator": "威世智慧汉化组"
 			},
-			"classFeatures": [
-				"狂暴|野蛮人|XPHB|1",
-				"无甲防御|野蛮人|XPHB|1",
-				"武器精通|野蛮人|XPHB|1",
-				"危机感应|野蛮人|XPHB|2",
-				"鲁莽攻击|野蛮人|XPHB|2",
-				{
-					"classFeature": "萨满祭司子职|萨满祭司|WoW|3",
-					"gainSubclassFeature": true
-				},
-				"图腾|萨满祭司|WoW|3",
-				"属性值提升|野蛮人|XPHB|4",
-				"额外攻击|野蛮人|XPHB|5",
-				"快速移动|野蛮人|XPHB|5",
-				{
-					"classFeature": "子职特性|野蛮人|XPHB|6",
-					"gainSubclassFeature": true
-				},
-				"野性直觉|野蛮人|XPHB|7",
-				"莽驰|野蛮人|XPHB|7",
-				"属性值提升|野蛮人|XPHB|8",
-				"凶蛮打击|野蛮人|XPHB|9",
-				{
-					"classFeature": "子职特性|野蛮人|XPHB|10",
-					"gainSubclassFeature": true
-				},
-				"坚韧狂暴|野蛮人|XPHB|11",
-				"属性值提升|野蛮人|XPHB|12",
-				"强化凶蛮打击|野蛮人|XPHB|13",
-				{
-					"classFeature": "子职特性|野蛮人|XPHB|14",
-					"gainSubclassFeature": true
-				},
-				"持久狂暴|野蛮人|XPHB|15",
-				"属性值提升|野蛮人|XPHB|16",
-				"强化凶蛮打击|野蛮人|XPHB|17",
-				"不屈勇武|野蛮人|XPHB|18",
-				"传奇恩惠|野蛮人|XPHB|19",
-				"原初斗士|野蛮人|XPHB|20"
-			],
 			"includeSubclassesFrom": [
 				"野蛮人|XPHB"
 			],
@@ -152,66 +112,6 @@
 				"classSource": "XPHB",
 				"translator": "威世智慧汉化组"
 			},
-			"translator": "Kiwee"
-		}
-	],
-	"classFeature": [
-		{
-			"ENG_name": "Shaman Subclass",
-			"name": "萨满祭司子职",
-			"source": "WoW",
-			"className": "萨满祭司",
-			"classSource": "WoW",
-			"level": 3,
-			"entries": [
-				"你获得一个自选的萨满祭司子职。子职是一种专精方向，在特定萨满祭司等级给予你特性。在余下的生涯中，你获得子职中所有等级不高于你萨满祭司等级的特性。"
-			],
-			"translator": "Kiwee"
-		},
-		{
-			"ENG_name": "Totems",
-			"name": "图腾",
-			"source": "WoW",
-			"className": "萨满祭司",
-			"classSource": "WoW",
-			"level": 3,
-			"entries": [
-				"此特性取代野蛮人的{@classFeature 原初学识|野蛮人|XPHB|3|XPHB}特性。",
-				"你可以将元素之灵凝聚成一座图腾，为你和你的盟友提供帮助。以一个{@variantrule 附赠动作|XPHB}，你可以将下述图腾之一插进你 10 尺内一处你能看见的未被占据空间的地面上。",
-				"图腾是一个小型物体，具有AC 10和1点{@variantrule 生命值|XPHB|生命值}，持续1分钟，直到其生命值降至0点{@variantrule 生命值|XPHB}，或直到你再次使用此特性。在你的每个回合结束时，图腾会脉动元素能量，充满一个30尺的{@variantrule 光环 [效应区域]|XPHB|光环}。",
-				{
-					"ENG_name": "Earthbind Totem",
-					"name": "地缚图腾",
-					"type": "entries",
-					"entries": [
-						"{@variantrule 光环 [效应区域]|XPHB|光环}内的每个敌人，其{@variantrule 速度|XPHB}减少10尺，直到你的下一回合结束。"
-					]
-				},
-				{
-					"ENG_name": "Primal Knowledge Totem",
-					"name": "原初学识图腾",
-					"type": "entries",
-					"entries": [
-						"位于该{@variantrule 光环 [效应区域]|XPHB|光环}内的每个盟友都将获得自然的专注，此效应持续至你的下个回合结束。以此方式获得赋能时，每当该生物使用下列技能之一进行属性检定时，即使该技能通常使用其他属性，该生物也可以将其作为力量检定进行：{@skill 特技|XPHB}、{@skill 威吓|XPHB}、{@skill 察觉|XPHB}、{@skill 隐匿|XPHB}或{@skill 求生|XPHB}。在你竖立此图腾后，直到你完成一次{@variantrule 长休|XPHB}前，你无法再次竖立它。你也可以通过消耗一次你的{@classFeature 狂暴|野蛮人|XPHB|1|XPHB}使用次数来恢复此图腾的使用次数（无需动作）。"
-					]
-				},
-				{
-					"ENG_name": "Tremor Totem",
-					"name": "战栗图腾",
-					"type": "entries",
-					"entries": [
-						"位于{@variantrule 光环 [效应区域]|XPHB|光环}内的每个盟友，直到你的下个回合结束前，对{@condition 魅惑|XPHB}和{@condition 恐慌|XPHB}状态具有{@variantrule 免疫|XPHB}。如果该生物已经处于{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态，这些状态将被抑制，直到它的下个回合结束。"
-					]
-				},
-				{
-					"ENG_name": "Wind Rush Totem",
-					"name": "疾风图腾",
-					"type": "entries",
-					"entries": [
-						"{@variantrule 光环 [效应区域]|XPHB|光环}内的每个盟友，其{@variantrule 速度|XPHB}增加10尺，持续到你的下个回合结束。"
-					]
-				}
-			],
 			"translator": "Kiwee"
 		}
 	]

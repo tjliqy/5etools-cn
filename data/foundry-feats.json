@@ -14,7 +14,7 @@
 						"condition": "在D20检定中掷出1点后立即"
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"target": {
@@ -46,7 +46,7 @@
 					"name": "超感知觉",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -65,13 +65,13 @@
 					"transfer": true,
 					"duration": {
 						"value": 1,
-						"units": "回合",
-						"expiry": "回合开始"
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"stunned"
 					],
-					"description": "直到你的下个回合结束前，你处于&Reference[stunned apply=false]状态。",
+					"description": "直到你的下个回合结束前，你处于&Reference[震慑 apply=false]状态。",
 					"showIcon": 2
 				}
 			],
@@ -193,6 +193,42 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Arathi Heritage",
+			"name": "阿拉希传承",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Lethargy Resilience",
+					"name": "昏睡抗力",
+					"type": "utility",
+					"description": "当你为避免或结束&Reference[昏迷 apply=false]状态而进行的豁免检定失败时，你可以改为成功。一旦你使用了此特性，直到你完成1d4次长休前无法再次使用。",
+					"activation": {
+						"type": "special",
+						"condition": "当你为避免或结束昏迷状态而进行的豁免检定失败时"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "activityUses",
+								"value": "1d4"
+							}
+						]
+					},
+					"uses": {
+						"recovery": [
+							{
+								"period": "lr",
+								"type": "recoverAll"
+							}
+						],
+						"max": "4"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Arcane Artist",
 			"name": "奥法艺术家",
 			"source": "AU",
@@ -237,8 +273,33 @@
 					"name": "巧舌如簧",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
-					}
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "check",
+							"value": "1d4",
+							"conditions": {
+								"o": "且",
+								"v": [
+									{
+										"k": "掷骰.技能",
+										"o": "in",
+										"v": [
+											"决定",
+											"物品",
+											"每"
+										]
+									},
+									{
+										"k": "掷骰.属性",
+										"v": "叉"
+									}
+								]
+							},
+							"mode": "dnd5e.bonus"
+						}
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -285,8 +346,8 @@
 					"name": "躲避",
 					"foundryId": "arcaneInfiltrato",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标开始"
+						"units": "seconds",
+						"expiry": "targetStart"
 					},
 					"statuses": [
 						"dodging"
@@ -367,7 +428,7 @@
 						}
 					},
 					"range": {
-						"units": "任何"
+						"units": "any"
 					},
 					"damage": {
 						"critical": {
@@ -377,19 +438,19 @@
 							{
 								"bonus": "@prof",
 								"types": [
-									"钝击",
-									"穿刺",
-									"挥砍",
-									"强酸",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"毒素",
-									"心灵",
-									"光耀",
-									"雷鸣"
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
 								]
 							}
 						]
@@ -421,7 +482,7 @@
 						}
 					},
 					"range": {
-						"units": "任何"
+						"units": "any"
 					},
 					"healing": {
 						"types": [
@@ -441,7 +502,7 @@
 					"type": "enchantment",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -498,8 +559,46 @@
 					"name": "源死之识",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
-					}
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "check",
+							"value": "1d4",
+							"conditions": {
+								"o": "OR",
+								"v": [
+									{
+										"o": "且",
+										"v": [
+											{
+												"k": "掷骰.属性",
+												"v": "int"
+											},
+											{
+												"k": "掷骰.技能",
+												"v": "他的"
+											}
+										]
+									},
+									{
+										"o": "且",
+										"v": [
+											{
+												"k": "掷骰.属性",
+												"v": "wis"
+											},
+											{
+												"k": "掷骰.技能",
+												"v": "医疗"
+											}
+										]
+									}
+								]
+							},
+							"mode": "dnd5e.bonus"
+						}
+					]
 				}
 			],
 			"migrationVersion": 3
@@ -553,7 +652,7 @@
 			"activities": [
 				{
 					"ENG_name": "Teleport",
-					"name": "传送术",
+					"name": "传送",
 					"type": "utility",
 					"activation": {
 						"type": "",
@@ -659,19 +758,19 @@
 								"denomination": 12,
 								"bonus": "@abilities.con.mod",
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						],
@@ -690,7 +789,7 @@
 			"effects": [
 				{
 					"ENG_name": "Acid: Boon of Energy Resistance",
-					"name": "酸蚀：能量抗性恩赐",
+					"name": "强酸：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyResi",
 					"changes": [
 						{
@@ -702,7 +801,7 @@
 				},
 				{
 					"ENG_name": "Cold: Boon of Energy Resistance",
-					"name": "冷冻: 能量抗性恩惠",
+					"name": "寒冷：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes1",
 					"changes": [
 						{
@@ -714,7 +813,7 @@
 				},
 				{
 					"ENG_name": "Fire: Boon of Energy Resistance",
-					"name": "火焰：能量抗性恩赐",
+					"name": "火焰：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes2",
 					"changes": [
 						{
@@ -726,7 +825,7 @@
 				},
 				{
 					"ENG_name": "Lightning: Boon of Energy Resistance",
-					"name": "闪电：能量抗性恩惠",
+					"name": "闪电：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes3",
 					"changes": [
 						{
@@ -738,7 +837,7 @@
 				},
 				{
 					"ENG_name": "Necrotic: Boon of Energy Resistance",
-					"name": "暗蚀：能量抗性恩惠",
+					"name": "暗蚀：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes4",
 					"changes": [
 						{
@@ -750,7 +849,7 @@
 				},
 				{
 					"ENG_name": "Poison: Boon of Energy Resistance",
-					"name": "毒素：能量抗性恩赐",
+					"name": "毒素：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes5",
 					"changes": [
 						{
@@ -762,7 +861,7 @@
 				},
 				{
 					"ENG_name": "Psychic: Boon of Energy Resistance",
-					"name": "灵能：能量抗性恩惠",
+					"name": "心灵：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes6",
 					"changes": [
 						{
@@ -774,7 +873,7 @@
 				},
 				{
 					"ENG_name": "Radiant: Boon of Energy Resistance",
-					"name": "光辉：能量抗性恩惠",
+					"name": "光耀：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes7",
 					"changes": [
 						{
@@ -786,7 +885,7 @@
 				},
 				{
 					"ENG_name": "Thunder: Boon of Energy Resistance",
-					"name": "雷鸣：能量抗性恩赐",
+					"name": "雷鸣：能量抗性之恩惠",
 					"foundryId": "boonOfEnergyRes8",
 					"changes": [
 						{
@@ -827,7 +926,7 @@
 						}
 					},
 					"range": {
-						"units": "任何"
+						"units": "any"
 					},
 					"effects": [
 						{
@@ -842,7 +941,7 @@
 					"name": "倒地",
 					"foundryId": "boonOfEruptingSp",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"statuses": [
 						"prone"
@@ -914,7 +1013,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"scaling": {
 							"number": 1
@@ -975,7 +1074,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -1015,7 +1114,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -1056,7 +1155,7 @@
 			"activities": [
 				{
 					"ENG_name": "Free Cast Roll",
-					"name": "自由施法骰",
+					"name": "免费施法掷骰",
 					"type": "utility",
 					"activation": {
 						"type": "",
@@ -1199,19 +1298,19 @@
 								"number": 1,
 								"denomination": 8,
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -1248,7 +1347,7 @@
 						"number": 1,
 						"denomination": 8,
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"scaling": {
 							"number": 1
@@ -1264,7 +1363,7 @@
 						"value": 1
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"value": "8"
 					},
 					"consumption": {
@@ -1311,6 +1410,50 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Child of the Sea",
+			"name": "海洋之子",
+			"source": "WoW",
+			"effects": [
+				{
+					"ENG_name": "Ocean Born",
+					"name": "生于大海",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.speeds.swim",
+							"value": "@attributes.movement.speed",
+							"mode": "UPGRADE"
+						}
+					],
+					"description": "你的游泳速度等于你的&Reference[速度]。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Clearcasting",
+			"name": "节能施法",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Clearcasting",
+					"name": "节能施法",
+					"type": "utility",
+					"description": "当你以法术的攻击检定造成重击时，你可以用一个反应动作施放一个施法时间为一个动作的戏法。",
+					"activation": {
+						"type": "reaction",
+						"condition": "当你使用法术的攻击掷骰取得重击时"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Conjuration Adept",
 			"name": "咒法专家",
 			"source": "AU",
@@ -1321,7 +1464,7 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -1337,7 +1480,7 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -1353,7 +1496,7 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -1524,7 +1667,7 @@
 			"activities": [
 				{
 					"ENG_name": "Speedy Recovery (Largest Die)",
-					"name": "快速恢复（最大骰）",
+					"name": "高速恢复（最大骰）",
 					"type": "heal",
 					"activation": {
 						"type": "bonus"
@@ -1534,7 +1677,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最大"
+								"target": "largest"
 							}
 						]
 					},
@@ -1545,7 +1688,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -1558,7 +1701,7 @@
 				},
 				{
 					"ENG_name": "Speedy Recovery (Smallest Die)",
-					"name": "快速恢复（最小骰）",
+					"name": "高速恢复（最小骰）",
 					"type": "heal",
 					"activation": {
 						"type": "bonus"
@@ -1568,7 +1711,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最小"
+								"target": "smallest"
 							}
 						]
 					},
@@ -1579,7 +1722,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -1621,7 +1764,7 @@
 						"condition": "在D20检定中掷出1点后立即"
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"target": {
@@ -1656,8 +1799,8 @@
 					"transfer": true,
 					"duration": {
 						"value": 1,
-						"units": "回合",
-						"expiry": "回合开始"
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"incapacitated"
@@ -1726,7 +1869,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -1734,9 +1877,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -1772,7 +1915,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -1780,9 +1923,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -1818,7 +1961,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -1826,9 +1969,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -1864,7 +2007,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -1872,9 +2015,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -1910,7 +2053,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -1918,9 +2061,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -1959,11 +2102,11 @@
 								"number": 2,
 								"denomination": 4,
 								"types": [
-									"强酸",
-									"寒冷",
-									"火焰",
-									"闪电",
-									"雷鸣"
+									"acid",
+									"cold",
+									"fire",
+									"lightning",
+									"thunder"
 								]
 							}
 						]
@@ -2026,7 +2169,7 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					}
 				},
 				{
@@ -2034,7 +2177,7 @@
 					"name": "强酸抗性",
 					"foundryId": "elementalFamilia",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -2049,7 +2192,7 @@
 					"name": "寒冷抗性",
 					"foundryId": "elementalFamili1",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -2064,7 +2207,7 @@
 					"name": "火焰抗性",
 					"foundryId": "elementalFamili2",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -2079,7 +2222,7 @@
 					"name": "闪电抗性",
 					"foundryId": "elementalFamili3",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -2094,7 +2237,7 @@
 					"name": "雷鸣抗性",
 					"foundryId": "elementalFamili4",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -2109,7 +2252,7 @@
 					"name": "倒地",
 					"foundryId": "elementalFamili5",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"statuses": [
 						"prone"
@@ -2117,6 +2260,30 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Elusive Brawler",
+			"name": "迷离酒仙",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Reactive Dodge",
+					"name": "反应闪避",
+					"type": "utility",
+					"description": "当你受到伤害时，你可以用一个反应动作来执行 &Reference[回避] 动作。",
+					"activation": {
+						"type": "reaction",
+						"condition": "当你受到伤害时"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Elven Accuracy",
@@ -2138,13 +2305,254 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Enveloping Mist",
+			"name": "氤氲之雾",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Enveloping Mist",
+					"name": "氤氲之雾",
+					"type": "enchant",
+					"description": "当你施放一个法术或使用一个特性来为一个生物恢复生命值时，该生物会被包裹在一团治疗之雾中。掷出治疗该生物的特性中的一个骰子，并将该数字记为该生物的生命之茧值。如果该生物在其下一回合开始前被一次攻击命中，你可以用一个反应来减少该攻击对其造成的伤害，减少的数值等于其生命之茧值。随后雾气消散。在该生物下一回合开始时，如果雾气仍然存在，该生物获得等于其生命之茧值的临时生命值。",
+					"activation": {
+						"type": "special",
+						"condition": "当你施放法术或使用特性来恢复一个生物的生命值时"
+					},
+					"duration": {
+						"expiry": "目标结束"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"enchant": {
+						"self": true
+					},
+					"effects": [
+						{
+							"foundryId": "envelopingMist",
+							"riders": {
+								"activity": [
+									{
+										"foundryId": "envelopingMist"
+									},
+									{
+										"foundryId": "envelopingMist1"
+									}
+								]
+							}
+						},
+						{
+							"foundryId": "envelopingMist1",
+							"riders": {
+								"activity": [
+									{
+										"foundryId": "envelopingMist"
+									},
+									{
+										"foundryId": "envelopingMist1"
+									}
+								]
+							}
+						},
+						{
+							"foundryId": "envelopingMist2",
+							"riders": {
+								"activity": [
+									{
+										"foundryId": "envelopingMist"
+									},
+									{
+										"foundryId": "envelopingMist1"
+									}
+								]
+							}
+						},
+						{
+							"foundryId": "envelopingMist3",
+							"riders": {
+								"activity": [
+									{
+										"foundryId": "envelopingMist"
+									},
+									{
+										"foundryId": "envelopingMist1"
+									}
+								]
+							}
+						},
+						{
+							"foundryId": "envelopingMist4",
+							"riders": {
+								"activity": [
+									{
+										"foundryId": "envelopingMist"
+									},
+									{
+										"foundryId": "envelopingMist1"
+									}
+								]
+							}
+						}
+					]
+				},
+				{
+					"ENG_name": "Enveloping Mist: Heal",
+					"name": "氤氲之雾：治疗",
+					"type": "heal",
+					"foundryId": "envelopingMist1",
+					"description": "在生物的下个回合开始时，如果雾气持续存在，该生物获得等同于其生命之茧数值的临时生命值。",
+					"activation": {
+						"type": "",
+						"condition": "在该生物的下个回合开始时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@flags.dnd5e.wow--life-cocoon"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				},
+				{
+					"ENG_name": "Enveloping Mist: Reduce Damage",
+					"name": "氤氲之雾：降低伤害",
+					"type": "utility",
+					"foundryId": "envelopingMist",
+					"activation": {
+						"type": "reaction",
+						"condition": "当该生物在其下一回合开始前被一次攻击掷骰命中时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"roll": {
+						"ENG_name": "Damage Reduction",
+						"name": "伤害减免",
+						"formula": "@flags.dnd5e.wow--life-cocoon"
+					}
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Life Cocoon (d4)",
+					"name": "生命之茧 (d4)",
+					"type": "enchantment",
+					"foundryId": "envelopingMist",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.wow--life-cocoon",
+							"value": "1d4",
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"ENG_name": "Life Coccon (d6)",
+					"name": "生命茧 (d6)",
+					"type": "enchantment",
+					"foundryId": "envelopingMist1",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.wow--life-cocoon",
+							"value": "1d6",
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"ENG_name": "Life Cocoon (d8)",
+					"name": "生命之茧 (d8)",
+					"type": "enchantment",
+					"foundryId": "envelopingMist2",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.wow--life-cocoon",
+							"value": "1d8",
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"ENG_name": "Life Cocoon (d10)",
+					"name": "生命之茧 (d10)",
+					"type": "enchantment",
+					"foundryId": "envelopingMist3",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.wow--life-cocoon",
+							"value": "1d10",
+							"mode": "OVERRIDE"
+						}
+					]
+				},
+				{
+					"ENG_name": "Life Cocoon (d12)",
+					"name": "生命之茧 (d12)",
+					"type": "enchantment",
+					"foundryId": "envelopingMist4",
+					"disabled": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.wow--life-cocoon",
+							"value": "1d12",
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Evocation Adept",
 			"name": "塑能专家",
 			"source": "AU",
 			"activities": [
 				{
 					"ENG_name": "Fueled Evocation (Smallest Hit Die)",
-					"name": "充能塑能（最小生命骰）",
+					"name": "塑能助燃（最小生命骰）",
 					"type": "damage",
 					"activation": {
 						"type": "special",
@@ -2159,7 +2567,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最小",
+								"target": "smallest",
 								"scaling": {
 									"mode": "amount"
 								}
@@ -2182,19 +2590,19 @@
 									"formula": "(@scaling)d(@attributes.hd.smallestFace)"
 								},
 								"types": [
-									"钝击",
-									"穿刺",
-									"挥砍",
-									"强酸",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"毒素",
-									"心灵",
-									"光耀",
-									"雷鸣"
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
 								]
 							}
 						]
@@ -2202,7 +2610,7 @@
 				},
 				{
 					"ENG_name": "Fueled Evocation (Largest Hit Die)",
-					"name": "充能塑能（最大生命骰）",
+					"name": "塑能助燃（最大生命骰）",
 					"type": "damage",
 					"activation": {
 						"type": "special",
@@ -2217,7 +2625,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最大",
+								"target": "largest",
 								"scaling": {
 									"mode": "amount"
 								}
@@ -2240,19 +2648,19 @@
 									"formula": "(@scaling)d(@attributes.hd.largestFace)"
 								},
 								"types": [
-									"钝击",
-									"穿刺",
-									"挥砍",
-									"强酸",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"毒素",
-									"心灵",
-									"光耀",
-									"雷鸣"
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
 								]
 							}
 						]
@@ -2275,7 +2683,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "special",
-						"condition": "当你的魔宠在范围内时，你进行属性检定可加上熟练加值"
+						"condition": "当你进行具有熟练项的属性检定且你的魔宠在范围内时"
 					},
 					"consumption": {
 						"targets": [
@@ -2303,7 +2711,7 @@
 					"type": "enchantment",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -2315,6 +2723,74 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Fingers of Frost",
+			"name": "寒冰指",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Frostbite",
+					"name": "霜噬",
+					"type": "damage",
+					"description": "当你对一个处于&Reference[Restrained apply=false]状态的生物造成寒冷伤害时，该生物会受到额外的寒冷伤害。要确定额外伤害，掷骰数量等同于你熟练加值的d4骰子并将结果相加。",
+					"activation": {
+						"type": "special",
+						"condition": "当你对处于束缚状态的生物造成寒冷伤害时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "处于束缚状态"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(@prof)d4"
+								},
+								"types": [
+									"cold"
+								]
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Cold Mastery",
+					"name": "冰霜精通",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "damage",
+							"value": "cold",
+							"conditions": {
+								"k": "物品等级",
+								"o": "大于等于",
+								"v": 0
+							},
+							"mode": "dnd5e.damage.ignore.resistance"
+						}
+					],
+					"description": "你施放的法术无视寒冷伤害的&Reference[抗力]。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Gathered Whispers",
@@ -2329,7 +2805,7 @@
 						"type": "action"
 					},
 					"spell": {
-						"uuid": "{!@ $.feat[name=Gathered-Whispers;source=RHW].activities[name=Message--Spirit-Whispers].spell.uuid.0}|{!@ $.feat[name=Gathered-Whispers;source=RHW].activities[name=Message--Spirit-Whispers].spell.uuid.1}",
+						"uuid": "@spell[传讯术|xphb]",
 						"properties": [
 							"材质"
 						],
@@ -2361,12 +2837,12 @@
 						"max": "1"
 					},
 					"spell": {
-						"uuid": "{!@ $.feat[name=Gathered-Whispers;source=RHW].activities[name=Augury--Spirit-Whispers].spell.uuid.0}|{!@ $.feat[name=Gathered-Whispers;source=RHW].activities[name=Augury--Spirit-Whispers].spell.uuid.1}",
+						"uuid": "@spell[卜筮术|xphb]",
 						"properties": [
-							"声音",
-							"姿势",
-							"材质",
-							"仪式"
+							"vocal",
+							"somatic",
+							"material",
+							"ritual"
 						],
 						"spellbook": true,
 						"level": 2
@@ -2378,7 +2854,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "reaction",
-						"condition": "当你被一次攻击掷骰命中时"
+						"condition": "当你被一次攻击检定命中时"
 					},
 					"consumption": {
 						"targets": [
@@ -2417,7 +2893,7 @@
 						"condition": "在D20检定中掷出1点后立即"
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"target": {
@@ -2452,8 +2928,8 @@
 					"transfer": true,
 					"duration": {
 						"value": 1,
-						"units": "回合",
-						"expiry": "回合开始"
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"deafened"
@@ -2491,8 +2967,8 @@
 						}
 					],
 					"descriptionEntries": [
-						"当你处于耳聋状态时，你在属性检定和攻击掷骰上具有劣势。",
-						"{@i 攻击掷骰的劣势未被自动化。}"
+						"当你处于耳聋状态时，你在属性检定和攻击检定上具有劣势。",
+						"{@i 攻击检定的劣势未被自动化。}"
 					],
 					"showIcon": 2
 				}
@@ -2524,19 +3000,19 @@
 							{
 								"bonus": "@prof",
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -2565,11 +3041,11 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -2594,13 +3070,13 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"healing": {
 						"number": 1,
 						"denomination": 8,
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -2626,13 +3102,13 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"healing": {
 						"number": 1,
 						"denomination": 10,
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -2658,13 +3134,13 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"healing": {
 						"number": 1,
 						"denomination": 12,
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -2708,6 +3184,68 @@
 			],
 			"migrationVersion": 3,
 			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Hot Streak",
+			"name": "炽热连击",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Ignite",
+					"name": "点燃",
+					"type": "damage",
+					"description": "当你施放的法术对生物造成火焰伤害时，目标开始燃烧。当你对已经燃烧的生物造成火焰伤害时，火焰会变得更加猛烈，使燃烧伤害增加1d4。",
+					"activation": {
+						"type": "special",
+						"condition": "当你施放的法术对生物造成火焰伤害时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 4,
+								"types": [
+									"fire"
+								]
+							}
+						]
+					}
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Fire Mastery",
+					"name": "火元素掌控",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "damage",
+							"value": "fire",
+							"conditions": {
+								"k": "物品等级",
+								"o": "大于等于",
+								"v": 0
+							},
+							"mode": "dnd5e.damage.ignore.resistance"
+						}
+					],
+					"description": "你施放的法术忽略对火焰伤害的&Reference[抗力]。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Inspiring Leader",
@@ -2788,7 +3326,7 @@
 					"type": "heal",
 					"activation": {
 						"type": "reaction",
-						"condition": "当一个你能看到的生物使用攻击掷骰命中你5尺范围内的另一个生物时"
+						"condition": "当一个你能看到的生物使用攻击检定命中你5尺范围内的另一个生物时"
 					},
 					"target": {
 						"affects": {
@@ -2800,7 +3338,7 @@
 						"number": 1,
 						"denomination": 10,
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"scaling": {
 							"number": 1
@@ -2825,11 +3363,11 @@
 						"type": "action"
 					},
 					"spell": {
-						"uuid": "{!@ $.feat[name=Living-Shadow;source=RHW].activities[name=Mage-Hand--Grasping-Shadow].spell.uuid.0}|{!@ $.feat[name=Living-Shadow;source=RHW].activities[name=Mage-Hand--Grasping-Shadow].spell.uuid.1}",
+						"uuid": "@spell[法师之手|xphb]",
 						"properties": [
-							"声音",
-							"姿势",
-							"材质"
+							"vocal",
+							"somatic",
+							"material"
 						],
 						"spellbook": true
 					}
@@ -2874,7 +3412,7 @@
 						"condition": "在D20检定中掷出1点后立即"
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"target": {
@@ -2909,13 +3447,13 @@
 					"transfer": true,
 					"duration": {
 						"value": 1,
-						"units": "回合",
-						"expiry": "回合开始"
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"incapacitated"
 					],
-					"description": "豁免失败时，你将处于失能状态，直到你的下个回合开始。届时，你必须掷骰幽影意志表来决定你在该回合的行动。",
+					"description": "豁免失败时，你将处于失能状态，直到你的下个回合开始。届时，你必须在阴影意志表上掷骰来决定你在该回合的行动。",
 					"showIcon": 2
 				}
 			],
@@ -3096,7 +3634,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "reaction",
-						"condition": "受到伤害或未能通过豁免检定以避开或结束擒抱或束缚状态"
+						"condition": "受到伤害或未能通过豁免检定以避开或结束受擒或束缚状态"
 					},
 					"consumption": {
 						"targets": [
@@ -3184,7 +3722,7 @@
 			"activities": [
 				{
 					"ENG_name": "Life Manipulation (Smallest Hit Die)",
-					"name": "生命操控（最小生命骰）",
+					"name": "操纵生命（最小生命骰）",
 					"type": "heal",
 					"activation": {
 						"type": "special",
@@ -3199,7 +3737,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最小",
+								"target": "smallest",
 								"scaling": {
 									"mode": "amount"
 								}
@@ -3213,7 +3751,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -3226,7 +3764,7 @@
 				},
 				{
 					"ENG_name": "Life Manipulation (Largest Hit Die)",
-					"name": "生命操控（最大生命骰）",
+					"name": "操纵生命（最大生命骰）",
 					"type": "heal",
 					"activation": {
 						"type": "special",
@@ -3241,7 +3779,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最大",
+								"target": "largest",
 								"scaling": {
 									"mode": "amount"
 								}
@@ -3255,7 +3793,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -3343,7 +3881,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3351,9 +3889,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -3379,7 +3917,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3387,9 +3925,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -3415,7 +3953,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3423,9 +3961,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -3451,7 +3989,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3459,9 +3997,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -3487,7 +4025,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3495,9 +4033,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"disposition": true
@@ -3516,7 +4054,7 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					}
 				},
 				{
@@ -3524,7 +4062,7 @@
 					"name": "暗蚀抗性",
 					"foundryId": "otherworldlyFam1",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -3539,7 +4077,7 @@
 					"name": "毒素抗性",
 					"foundryId": "otherworldlyFam2",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -3554,7 +4092,7 @@
 					"name": "心灵抗性",
 					"foundryId": "otherworldlyFam3",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -3569,7 +4107,7 @@
 					"name": "光耀抗性",
 					"foundryId": "otherworldlyFam4",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -3584,7 +4122,7 @@
 					"name": "雷鸣抗性",
 					"foundryId": "otherworldlyFam5",
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -3661,12 +4199,12 @@
 					"name": "毒素豁免（敏捷）",
 					"type": "save",
 					"foundryId": "poisoner",
-					"descriptionChat": "失败时&参考[中毒]",
+					"descriptionChat": "失败时&Reference[中毒]",
 					"activation": {
 						"type": ""
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"consumption": {
@@ -3687,7 +4225,7 @@
 						}
 					},
 					"range": {
-						"units": "任何"
+						"units": "any"
 					},
 					"damage": {
 						"parts": [
@@ -3695,7 +4233,7 @@
 								"number": 2,
 								"denomination": 8,
 								"types": [
-									"毒素"
+									"poison"
 								]
 							}
 						],
@@ -3715,12 +4253,12 @@
 					"name": "毒素豁免（智力）",
 					"type": "save",
 					"foundryId": "poisoner1",
-					"descriptionChat": "失败时&参考[中毒]",
+					"descriptionChat": "失败时&Reference[中毒]",
 					"activation": {
 						"type": ""
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"consumption": {
@@ -3741,7 +4279,7 @@
 						}
 					},
 					"range": {
-						"units": "任何"
+						"units": "any"
 					},
 					"damage": {
 						"parts": [
@@ -3749,7 +4287,7 @@
 								"number": 2,
 								"denomination": 8,
 								"types": [
-									"毒素"
+									"poison"
 								]
 							}
 						],
@@ -3781,7 +4319,7 @@
 							"value": ", Poisoned"
 						}
 					],
-					"description": "当生物因该中毒物品受到伤害时，该生物必须成功通过一次[[/save ability=con]]豁免检定（DC为8加上因该专长提升的能力调整值及你的熟练加值），否则将受到2d8点毒素伤害，并在你的下个回合结束前获得&Reference[Poisoned（中毒）]状态。"
+					"description": "当生物因该中毒物品受到伤害时，该生物必须成功通过一次[[/save ability=con]]豁免检定（DC为8加上因该专长提升的能力调整值及你的熟练加值），否则将受到2d8点毒素伤害，并在你的下个回合结束前获得&Reference[中毒]状态。"
 				},
 				{
 					"ENG_name": "Poisoned (Int)",
@@ -3798,7 +4336,7 @@
 							"value": ", Poisoned"
 						}
 					],
-					"description": "当生物因该中毒物品受到伤害时，该生物必须成功通过一次[[/save ability=con]]豁免检定（DC为8加上因该专长提升的能力调整值及你的熟练加值），否则将受到2d8点毒素伤害，并在你的下个回合结束前获得&Reference[Poisoned（中毒）]状态。"
+					"description": "当生物因该中毒物品受到伤害时，该生物必须成功通过一次[[/save ability=con]]豁免检定（DC为8加上因该专长提升的能力调整值及你的熟练加值），否则将受到2d8点毒素伤害，并在你的下个回合结束前获得&Reference[中毒]状态。"
 				}
 			],
 			"migrationVersion": 3,
@@ -3824,8 +4362,8 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "武器"
+							"value": "melee",
+							"classification": "weapon"
 						}
 					},
 					"damage": {
@@ -3835,7 +4373,7 @@
 								"number": 1,
 								"denomination": 4,
 								"types": [
-									"钝击"
+									"bludgeoning"
 								]
 							}
 						]
@@ -3909,7 +4447,7 @@
 			"activities": [
 				{
 					"ENG_name": "Protect",
-					"name": "保护",
+					"name": "守护",
 					"type": "utility",
 					"activation": {
 						"type": "reaction",
@@ -3931,7 +4469,7 @@
 			"effects": [
 				{
 					"ENG_name": "Protected",
-					"name": "被保护",
+					"name": "被守护",
 					"foundryId": "protection",
 					"duration": {
 						"turns": 1
@@ -3996,12 +4534,12 @@
 						"max": "1"
 					},
 					"spell": {
-						"uuid": "{!@ $.feat[name=Second-Skin;source=RHW].activities[name=Alter-Self--Second-Skin].spell.uuid.0}|{!@ $.feat[name=Second-Skin;source=RHW].activities[name=Alter-Self--Second-Skin].spell.uuid.1}",
+						"uuid": "@spell[变身术|xphb]",
 						"properties": [
-							"声音",
-							"姿势",
-							"材质",
-							"专注"
+							"vocal",
+							"somatic",
+							"material",
+							"concentration"
 						],
 						"spellbook": true,
 						"level": 2
@@ -4013,10 +4551,10 @@
 					"type": "save",
 					"activation": {
 						"type": "special",
-						"condition": "在经历催化剂后的回合开始时"
+						"condition": "在经历变化因素后的回合开始时"
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"target": {
@@ -4029,7 +4567,7 @@
 					},
 					"save": {
 						"ability": [
-							"叉"
+							"cha"
 						],
 						"dc": {
 							"formula": "13 + @prof"
@@ -4051,8 +4589,8 @@
 					"transfer": true,
 					"duration": {
 						"value": 1,
-						"units": "回合",
-						"expiry": "回合开始"
+						"units": "rounds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"stunned"
@@ -4161,7 +4699,7 @@
 			"effects": [
 				{
 					"ENG_name": "Shield Bashed",
-					"name": "盾牌猛击",
+					"name": "被盾击",
 					"foundryId": "shieldMaster",
 					"statuses": [
 						"prone"
@@ -4258,7 +4796,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "special",
-						"condition": "当你对抗法术或魔法效果的豁免检定失败时"
+						"condition": "当你对抗法术或魔法效果的豁免检定将要失败时"
 					},
 					"consumption": {
 						"targets": [
@@ -4329,6 +4867,93 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Stagger and Sway",
+			"name": "醉步摇摆",
+			"source": "WoW",
+			"system": {
+				"uses.max": "10",
+				"uses.spent": 10,
+				"uses.recovery": [
+					{
+						"period": "turnEnd",
+						"type": "loseAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"ENG_name": "Defer Damage",
+					"name": "延后伤害",
+					"type": "utility",
+					"description": "当你受到伤害时，将你受到的伤害减少等同于你的敏捷调整值（至少为1）。然后将一个d6加入你的延后反应池。在你的回合结束时，从你的延后反应池中移除所有骰子并掷出它们。你受到等同于掷出总和的力场伤害。",
+					"activation": {
+						"type": "",
+						"condition": "当你受到伤害时"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "-1"
+							}
+						]
+					},
+					"roll": {
+						"ENG_name": "Damage Reduction",
+						"name": "伤害减免",
+						"formula": "max(1, @abilities.dex.mod)"
+					}
+				},
+				{
+					"ENG_name": "Purify",
+					"name": "净化",
+					"type": "utility",
+					"description": "以一个附赠动作，你可以从你的延迟反应池中移除等同于你感知调整值数量的骰子。",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "min(@abilities.wis.mod, @item.uses.value)"
+							}
+						]
+					}
+				},
+				{
+					"ENG_name": "Deferred Damage",
+					"name": "延迟伤害",
+					"type": "damage",
+					"description": "在你的回合结束时，从你的延迟反应池中移除所有骰子并掷出它们。你受到等于掷出总和的力场伤害。",
+					"activation": {
+						"type": "",
+						"condition": "在你的回合结束时"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"damage": {
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(@item.uses.value)d6"
+								},
+								"types": [
+									"force"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Survivor",
 			"name": "生还者",
 			"source": "RHW",
@@ -4394,7 +5019,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最小"
+								"target": "smallest"
 							},
 							{
 								"type": "itemUses",
@@ -4427,7 +5052,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最大"
+								"target": "largest"
 							},
 							{
 								"type": "itemUses",
@@ -4455,7 +5080,7 @@
 						"condition": "在D20检定中掷出1点后立即"
 					},
 					"duration": {
-						"units": "专长",
+						"units": "spec",
 						"value": "1",
 						"special": "1d12小时"
 					},
@@ -4469,7 +5094,7 @@
 					},
 					"save": {
 						"ability": [
-							"叉"
+							"cha"
 						],
 						"dc": {
 							"formula": "13 + @prof"
@@ -4491,8 +5116,8 @@
 					"transfer": true,
 					"duration": {
 						"value": 43200,
-						"units": "秒",
-						"expiry": "回合开始"
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"charmed"
@@ -4543,8 +5168,8 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "徒手攻击"
+							"value": "melee",
+							"classification": "unarmed"
 						}
 					},
 					"damage": {
@@ -4559,7 +5184,7 @@
 								"denomination": 4,
 								"bonus": "@abilities.str.mod",
 								"types": [
-									"钝击"
+									"bludgeoning"
 								]
 							}
 						]
@@ -4588,7 +5213,7 @@
 			"activities": [
 				{
 					"ENG_name": "Telekinetic Shove: Intelligence",
-					"name": "念动推挤: 智力",
+					"name": "念力推撞：智力",
 					"type": "save",
 					"img": "systems/dnd5e/icons/svg/damage/psychic.svg",
 					"activation": {
@@ -4619,7 +5244,7 @@
 				},
 				{
 					"ENG_name": "Telekinetic Shove: Wisdom",
-					"name": "念动推击：感知",
+					"name": "念力推撞：感知",
 					"type": "save",
 					"img": "systems/dnd5e/icons/svg/damage/psychic.svg",
 					"activation": {
@@ -4650,7 +5275,7 @@
 				},
 				{
 					"ENG_name": "Telekinetic Shove: Charisma",
-					"name": "念力推挤：魅力",
+					"name": "念力推撞：魅力",
 					"type": "save",
 					"img": "systems/dnd5e/icons/svg/damage/psychic.svg",
 					"activation": {
@@ -4720,17 +5345,17 @@
 			"activities": [
 				{
 					"ENG_name": "Chill Touch (Death Touch)",
-					"name": "颤栗之触（触死之亡）",
+					"name": "颤栗之触（死亡之触）",
 					"type": "cast",
 					"activation": {
 						"type": "action"
 					},
 					"spell": {
-						"uuid": "{!@ $.feat[name=Touch-of-Death;source=RHW].activities[name=Chill-Touch--Death-Touch].spell.uuid.0}|{!@ $.feat[name=Touch-of-Death;source=RHW].activities[name=Chill-Touch--Death-Touch].spell.uuid.1}",
+						"uuid": "@spell[颤栗之触|xphb]",
 						"properties": [
-							"声音",
-							"姿势",
-							"材质"
+							"vocal",
+							"somatic",
+							"material"
 						],
 						"spellbook": true
 					}
@@ -4742,7 +5367,7 @@
 					"name": "坟冢之引",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -4833,9 +5458,17 @@
 					"name": "魔法增幅：速度提升",
 					"foundryId": "transmutationAde",
 					"duration": {
-						"units": "秒",
-						"expiry": "回合结束"
+						"units": "seconds",
+						"expiry": "turnEnd"
 					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.walk",
+							"value": "@scaling * 5",
+							"replacement": "起源",
+							"mode": "ADD"
+						}
+					],
 					"description": "在你的回合，当你使用法术位施放一个变化学派的法术时，你的速度会增加，增加的距离（以英尺计）等于所消耗法术位等级的五倍。此增益持续到回合结束。"
 				}
 			],
@@ -4882,7 +5515,7 @@
 					"name": "大步流星",
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -4915,8 +5548,8 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "徒手攻击"
+							"value": "melee",
+							"classification": "unarmed"
 						}
 					},
 					"damage": {
@@ -4927,7 +5560,7 @@
 								"denomination": 6,
 								"bonus": "@abilities.str.mod",
 								"types": [
-									"钝击"
+									"bludgeoning"
 								]
 							}
 						]
@@ -4948,8 +5581,8 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "徒手攻击"
+							"value": "melee",
+							"classification": "unarmed"
 						}
 					},
 					"damage": {
@@ -4960,7 +5593,7 @@
 								"denomination": 8,
 								"bonus": "@abilities.str.mod",
 								"types": [
-									"钝击"
+									"bludgeoning"
 								]
 							}
 						]
@@ -4987,7 +5620,7 @@
 								"number": 1,
 								"denomination": 4,
 								"types": [
-									"钝击"
+									"bludgeoning"
 								]
 							}
 						]
@@ -5046,7 +5679,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "reaction",
-						"condition": "一个距离你的魔宠5尺内的生物被一次攻击掷骰命中"
+						"condition": "一个距离你的魔宠5尺内的生物被一次攻击检定命中"
 					},
 					"target": {
 						"affects": {
@@ -5097,7 +5730,7 @@
 						"condition": "在D20检定中掷出1点后立即"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "1"
 					},
 					"target": {
@@ -5132,8 +5765,8 @@
 					"transfer": true,
 					"duration": {
 						"value": 60,
-						"units": "秒",
-						"expiry": "回合开始"
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{

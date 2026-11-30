@@ -7,7 +7,7 @@
 			"effects": [
 				{
 					"ENG_name": "Bonus Damage",
-					"name": "五命盗贼",
+					"name": "额外伤害",
 					"transfer": true,
 					"changes": [
 						{
@@ -61,7 +61,7 @@
 							"value": "@abilities.cha.mod"
 						}
 					],
-					"description": "选择你已知的一个魔契师戏法中造成伤害的戏法。你可以将你的魅力调整值加到该法术的伤害骰上。"
+					"description": "选择你已知的一个造成伤害的魔契师戏法。你可以将你的魅力调整值加到该法术的伤害掷骰上。"
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -189,7 +189,7 @@
 						"dmg1": "1d8",
 						"dmgType": "O",
 						"entries": [
-							"这些护手是您奥术推进装甲的一部分。每个护手都是一把魔法近战武器，只有在手中没有持有其他物品时才能使用。穿戴者对护手有熟练度。当投掷时，护手会脱离并飞向攻击目标，然后立即返回穿戴者并重新连接。"
+							"这些护手是你的奥能动力甲的一部分。每个护手都是一把魔法近战武器，只有在该手没有持有任何物品时才能持用。穿戴者熟练使用护手。投掷时，护手会脱离并飞向攻击的目标，然后立即返回穿戴者身上并重新连接。"
 						],
 						"foundrySystem": {
 							"equipped": true,
@@ -317,7 +317,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"value": "8"
 					},
 					"target": {
@@ -326,7 +326,7 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"effects": [
 						{
@@ -386,7 +386,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"concentration": true,
 						"value": "10"
 					},
@@ -505,7 +505,7 @@
 			"effects": [
 				{
 					"ENG_name": "Baited AC +1",
-					"name": "诱饵AC +1",
+					"name": "诱饵 AC +1",
 					"foundryId": "baitAndSwitch",
 					"duration": {
 						"rounds": 1
@@ -553,7 +553,7 @@
 				},
 				{
 					"ENG_name": "Baited AC +4",
-					"name": "诱饵护甲等级 +4",
+					"name": "诱饵 AC +4",
 					"foundryId": "baitAndSwitch3",
 					"duration": {
 						"rounds": 1
@@ -569,7 +569,7 @@
 				},
 				{
 					"ENG_name": "Baited AC +5",
-					"name": "诱饵AC +5",
+					"name": "诱饵 AC +5",
 					"foundryId": "baitAndSwitch4",
 					"duration": {
 						"rounds": 1
@@ -601,7 +601,7 @@
 				},
 				{
 					"ENG_name": "Baited AC +7",
-					"name": "诱饵护甲等级 +7",
+					"name": "诱饵 AC +7",
 					"foundryId": "baitAndSwitch6",
 					"duration": {
 						"rounds": 1
@@ -617,7 +617,7 @@
 				},
 				{
 					"ENG_name": "Baited AC +8",
-					"name": "诱饵AC +8",
+					"name": "诱饵 AC +8",
 					"foundryId": "baitAndSwitch7",
 					"duration": {
 						"rounds": 1
@@ -633,7 +633,7 @@
 				},
 				{
 					"ENG_name": "Baited AC +9",
-					"name": "诱饵护甲等级 +9",
+					"name": "诱饵 AC +9",
 					"foundryId": "baitAndSwitch8",
 					"duration": {
 						"rounds": 1
@@ -665,7 +665,7 @@
 				},
 				{
 					"ENG_name": "Baited AC +11",
-					"name": "诱饵AC +11",
+					"name": "诱饵 AC +11",
 					"foundryId": "baitAndSwitch10",
 					"duration": {
 						"rounds": 1
@@ -716,7 +716,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -736,14 +736,14 @@
 									"formula": "@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"心灵"
+									"psychic"
 								]
 							}
 						]
 					},
 					"save": {
 						"ability": [
-							"叉"
+							"cha"
 						],
 						"dc": {
 							"calculation": "int"
@@ -761,8 +761,8 @@
 				{
 					"foundryId": "banishingShot",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标结束"
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
 						"incapacitated"
@@ -778,6 +778,56 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Battle Shout",
+			"name": "战斗怒吼",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Shout",
+					"name": "战吼",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "round",
+						"expiry": "sourceStart",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Superiority Die"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "ally"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"roll": {
+						"ENG_name": "Damage Bonus",
+						"name": "伤害附赠动作",
+						"visible": true,
+						"formula": "@scale.battle-master.superiority.die"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Beast Speech",
@@ -811,7 +861,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -831,7 +881,7 @@
 									"formula": "2@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"心灵"
+									"psychic"
 								]
 							}
 						]
@@ -856,7 +906,7 @@
 				{
 					"foundryId": "beguilingShot",
 					"duration": {
-						"units": "秒",
+						"units": "seconds",
 						"expiry": "sourceStart"
 					},
 					"statuses": [
@@ -986,7 +1036,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -1009,7 +1059,7 @@
 									"formula": "2@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"力场"
+									"force"
 								]
 							}
 						]
@@ -1017,6 +1067,92 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Call of the Void",
+			"name": "虚空召唤",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Quick Attack",
+					"name": "迅捷打击",
+					"type": "utility",
+					"description": "以一个附赠动作，你可以命令魔宠执行&Reference[攻击]动作。",
+					"activation": {
+						"type": "bonus"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "你的魔宠"
+						}
+					},
+					"range": {
+						"units": "any"
+					}
+				},
+				{
+					"ENG_name": "Shadow Shield",
+					"name": "暗影护盾",
+					"type": "utility",
+					"description": "当你的虚空行者魔宠受到伤害时，你可以用一个反应动作使其获得对该伤害的&Reference[抗性]。",
+					"activation": {
+						"type": "reaction",
+						"condition": "当你的虚空行者魔宠受到伤害时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "你的虚空行者魔宠"
+						}
+					},
+					"range": {
+						"units": "any"
+					}
+				},
+				{
+					"ENG_name": "Summon Fel Imp or Voidwalker",
+					"name": "召唤邪能小鬼或虚空行者",
+					"type": "summon",
+					"activation": {
+						"type": "special",
+						"condition": "当你使用军团契约施放寻获魔宠时"
+					},
+					"target": {
+						"affects": {
+							"type": "space",
+							"count": "1",
+							"special": "无人占据"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "10"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[邪能小鬼|wow]"
+						},
+						{
+							"uuid": "@creature[虚空行者|wow]"
+						}
+					],
+					"creatureTypes": [
+						"celestial",
+						"fey",
+						"fiend"
+					],
+					"match": {
+						"attacks": true,
+						"disposition": true,
+						"ability": "叉"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Careful Spell",
@@ -1134,19 +1270,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -1190,6 +1326,104 @@
 			],
 			"migrationVersion": 3,
 			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Curse of Corruption",
+			"name": "腐蚀诅咒",
+			"source": "WoW",
+			"activities": [
+				{
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "当一个敌人开始其回合时，正受到你施放的邪术师法术诅咒"
+					},
+					"target": {
+						"affects": {
+							"type": "enemy",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@abilities.cha.mod"
+								},
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"叉"
+						],
+						"dc": {
+							"calculation": "cha"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Demoralizing Shout",
+			"name": "挫志怒吼",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Shout",
+					"name": "战吼",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "round",
+						"expiry": "sourceEnd",
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Superiority Die"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "enemy"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
+					"roll": {
+						"ENG_name": "Damage Reduction",
+						"name": "伤害减免",
+						"visible": true,
+						"formula": "@scale.battle-master.superiority.die"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Devil's Sight",
@@ -1247,7 +1481,7 @@
 					"type": "save",
 					"activation": {
 						"type": "",
-						"condition": "当你用攻击掷骰命中一个生物时"
+						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -1277,19 +1511,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						],
@@ -1380,19 +1614,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -1484,7 +1718,7 @@
 							{
 								"type": "attribute",
 								"value": "1",
-								"target": "法术.契约.价值"
+								"target": "spells.pact.value"
 							}
 						]
 					},
@@ -1502,7 +1736,7 @@
 									"formula": "(1 + @spells.pact.level)d8"
 								},
 								"types": [
-									"力场"
+									"force"
 								]
 							}
 						]
@@ -1610,7 +1844,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -1630,7 +1864,7 @@
 									"formula": "2@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"暗蚀"
+									"necrotic"
 								]
 							}
 						]
@@ -1679,8 +1913,8 @@
 				{
 					"foundryId": "enfeeblingShot",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标结束"
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
 						"poisoned"
@@ -1712,8 +1946,8 @@
 				{
 					"foundryId": "enfeeblingShot1",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标结束"
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
 						"poisoned"
@@ -1745,8 +1979,8 @@
 				{
 					"foundryId": "enfeeblingShot2",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标结束"
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
 						"poisoned"
@@ -1778,8 +2012,8 @@
 				{
 					"foundryId": "enfeeblingShot3",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标结束"
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
 						"poisoned"
@@ -2094,7 +2328,7 @@
 				},
 				{
 					"ENG_name": "Enhanced Weapon +2",
-					"name": "强化武器 +2",
+					"name": "增强武器 +2",
 					"type": "enchant",
 					"activation": {
 						"type": "special"
@@ -2140,7 +2374,7 @@
 				},
 				{
 					"ENG_name": "Enhanced Weapon +2",
-					"name": "强化武器 +2",
+					"name": "增强武器 +2",
 					"type": "enchantment",
 					"foundryId": "enhancedWeapon2",
 					"changes": [
@@ -2205,6 +2439,44 @@
 			],
 			"migrationVersion": 3,
 			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Expendable Minions",
+			"name": "弃子仆从",
+			"source": "WoW",
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "special",
+						"condition": "当你的魔宠或你控制的一个召唤生物死亡时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@classes.warlock.levels + @abilities.cha.mod"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Extended Spell",
@@ -2282,19 +2554,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -2496,7 +2768,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"value": "24"
 					},
 					"consumption": {
@@ -2547,12 +2819,12 @@
 			"activities": [
 				{
 					"ENG_name": "Protect",
-					"name": "保护",
+					"name": "守护",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/activity/save.svg",
 					"activation": {
 						"type": "",
-						"condition": "当页面上的任何生物的生命值降至0但未被直接杀死时"
+						"condition": "当名字记于此页面上的任何生物生命值降至0但未被直接杀死时"
 					},
 					"consumption": {
 						"targets": [
@@ -2580,7 +2852,7 @@
 				},
 				{
 					"ENG_name": "Write Name",
-					"name": "写入名称",
+					"name": "写下名字",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait.svg",
 					"activation": {
@@ -2597,7 +2869,7 @@
 				},
 				{
 					"ENG_name": "Erase Name",
-					"name": "擦除名称",
+					"name": "抹去名字",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait-languages.svg",
 					"activation": {
@@ -2612,7 +2884,7 @@
 						]
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					}
 				}
 			],
@@ -2628,7 +2900,7 @@
 					"type": "save",
 					"activation": {
 						"type": "",
-						"condition": "当你用攻击掷骰命中一个生物时"
+						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -2658,19 +2930,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						],
@@ -2694,7 +2966,7 @@
 			"effects": [
 				{
 					"ENG_name": "Goaded",
-					"name": "被激怒",
+					"name": "被挑衅",
 					"foundryId": "goadingAttack",
 					"transfer": true,
 					"duration": {
@@ -2723,7 +2995,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -2743,7 +3015,7 @@
 									"formula": "@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"挥砍"
+									"slashing"
 								]
 							}
 						]
@@ -2792,7 +3064,7 @@
 					"foundryId": "graspingShot",
 					"duration": {
 						"value": 1,
-						"units": "分钟"
+						"units": "minutes"
 					},
 					"statuses": [
 						"restrained"
@@ -2801,6 +3073,59 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Health Funnel",
+			"name": "生命通道",
+			"source": "WoW",
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"scaling": {
+							"allowed": true,
+							"max": "@attributes.hd.value"
+						},
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "1",
+								"target": "largest",
+								"scaling": {
+									"mode": "amount"
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "你的魔宠或你命令的另一个邪魔"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"healing": {
+						"types": [
+							"temphp"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "@consumed.hd + (@abilities.cha.mod * @scaling)"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Heightened Spell",
@@ -2911,6 +3236,73 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Heroic Leap",
+			"name": "英勇飞跃",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Leap",
+					"name": "跳跃",
+					"type": "save",
+					"activation": {
+						"type": "bonus"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Superiority Die"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "5"
+						},
+						"affects": {
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "@abilities.str.value"
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.battle-master.superiority.die"
+								},
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Hill Rune",
 			"name": "山丘符文",
 			"source": "TCE",
@@ -2983,7 +3375,7 @@
 			"activities": [
 				{
 					"ENG_name": "Find Familiar with Flight",
-					"name": "寻找飞行魔宠",
+					"name": "寻获魔宠（飞行）",
 					"type": "summon",
 					"activation": {
 						"type": "hour",
@@ -2994,7 +3386,7 @@
 							{
 								"type": "attribute",
 								"value": "1",
-								"target": "法术.契约.价值"
+								"target": "spells.pact.value"
 							}
 						]
 					},
@@ -3014,7 +3406,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3022,9 +3414,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"saves": true
@@ -3037,7 +3429,7 @@
 				},
 				{
 					"ENG_name": "Find Familiar with Swimming",
-					"name": "寻找熟悉游泳的魔宠",
+					"name": "寻获魔宠（游泳）",
 					"type": "summon",
 					"activation": {
 						"type": "hour",
@@ -3048,7 +3440,7 @@
 							{
 								"type": "attribute",
 								"value": "1",
-								"target": "法术.契约.价值"
+								"target": "spells.pact.value"
 							}
 						]
 					},
@@ -3068,7 +3460,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -3076,9 +3468,9 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					],
 					"match": {
 						"saves": true
@@ -3091,7 +3483,7 @@
 				},
 				{
 					"ENG_name": "Invest with Resistance",
-					"name": "抵抗附魔",
+					"name": "注入抗性",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait-damage-resistances.svg",
 					"activation": {
@@ -3173,7 +3565,7 @@
 				},
 				{
 					"ENG_name": "Resist Acid",
-					"name": "抵抗酸性",
+					"name": "强酸抗性",
 					"foundryId": "investmentOfThe1",
 					"duration": {
 						"turns": 1
@@ -3188,7 +3580,7 @@
 				},
 				{
 					"ENG_name": "Resist Bludgeoning",
-					"name": "抵抗钝击",
+					"name": "钝击抗性",
 					"foundryId": "investmentOfThe2",
 					"duration": {
 						"turns": 1
@@ -3203,7 +3595,7 @@
 				},
 				{
 					"ENG_name": "Resist Cold",
-					"name": "抗寒",
+					"name": "寒冷抗性",
 					"foundryId": "investmentOfThe3",
 					"duration": {
 						"turns": 1
@@ -3233,7 +3625,7 @@
 				},
 				{
 					"ENG_name": "Resist Force",
-					"name": "抗力",
+					"name": "力场抗性",
 					"foundryId": "investmentOfThe5",
 					"duration": {
 						"turns": 1
@@ -3263,7 +3655,7 @@
 				},
 				{
 					"ENG_name": "Resist Necrotic",
-					"name": "抵抗死灵",
+					"name": "暗蚀抗性",
 					"foundryId": "investmentOfThe7",
 					"duration": {
 						"turns": 1
@@ -3278,7 +3670,7 @@
 				},
 				{
 					"ENG_name": "Resist Piercing",
-					"name": "抵抗穿刺",
+					"name": "穿刺抗性",
 					"foundryId": "investmentOfThe8",
 					"duration": {
 						"turns": 1
@@ -3293,7 +3685,7 @@
 				},
 				{
 					"ENG_name": "Resist Poison",
-					"name": "抗毒",
+					"name": "毒素抗性",
 					"foundryId": "investmentOfThe9",
 					"duration": {
 						"turns": 1
@@ -3308,7 +3700,7 @@
 				},
 				{
 					"ENG_name": "Resist Psychic",
-					"name": "抵抗心灵伤害",
+					"name": "心灵抗性",
 					"foundryId": "investmentOfTh10",
 					"duration": {
 						"turns": 1
@@ -3323,7 +3715,7 @@
 				},
 				{
 					"ENG_name": "Resist Radiant",
-					"name": "抵抗光耀",
+					"name": "光耀抗性",
 					"foundryId": "investmentOfTh11",
 					"duration": {
 						"turns": 1
@@ -3338,7 +3730,7 @@
 				},
 				{
 					"ENG_name": "Resist Slashing",
-					"name": "抵抗挥砍伤害",
+					"name": "挥砍抗性",
 					"foundryId": "investmentOfTh12",
 					"duration": {
 						"turns": 1
@@ -3353,7 +3745,7 @@
 				},
 				{
 					"ENG_name": "Resist Thunder",
-					"name": "雷电抗性",
+					"name": "雷鸣抗性",
 					"foundryId": "investmentOfTh13",
 					"duration": {
 						"turns": 1
@@ -3369,6 +3761,43 @@
 			],
 			"migrationVersion": 3,
 			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Legion Summoning",
+			"name": "军团召唤",
+			"source": "WoW",
+			"activities": [
+				{
+					"type": "summon",
+					"activation": {
+						"type": "special",
+						"condition": "当你使用此魔能祈唤施放异界誓缚时"
+					},
+					"range": {
+						"units": "ft",
+						"value": "60"
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[恶魔卫士|wow]"
+						},
+						{
+							"uuid": "@creature[地狱猎犬|wow]"
+						},
+						{
+							"uuid": "@creature[梦魔|xmm]"
+						},
+						{
+							"uuid": "@creature[魅魔|xmm]"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Lifedrinker",
@@ -3393,9 +3822,9 @@
 								"number": 1,
 								"denomination": 6,
 								"types": [
-									"暗蚀",
-									"心灵",
-									"光耀"
+									"necrotic",
+									"psychic",
+									"radiant"
 								]
 							}
 						]
@@ -3403,7 +3832,7 @@
 				},
 				{
 					"ENG_name": "Heal (Largest Hit Die)",
-					"name": "治愈术（最大生命骰）",
+					"name": "治疗（最大生命骰）",
 					"type": "heal",
 					"activation": {
 						"type": "",
@@ -3414,7 +3843,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最大"
+								"target": "largest"
 							}
 						]
 					},
@@ -3425,7 +3854,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -3449,7 +3878,7 @@
 							{
 								"type": "hitDice",
 								"value": "1",
-								"target": "最小"
+								"target": "smallest"
 							}
 						]
 					},
@@ -3460,7 +3889,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -3509,19 +3938,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -3542,7 +3971,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "",
-						"condition": "当你用攻击掷骰命中一个生物时"
+						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -3601,7 +4030,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"value": "1"
 					},
 					"target": {
@@ -3661,7 +4090,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"concentration": true,
 						"value": "1"
 					},
@@ -3685,7 +4114,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"concentration": true,
 						"value": "1"
 					},
@@ -3709,7 +4138,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"concentration": true,
 						"value": "1"
 					},
@@ -3737,10 +4166,10 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "徒手攻击"
+							"value": "melee",
+							"classification": "unarmed"
 						},
-						"ability": "施法"
+						"ability": "spellcasting"
 					},
 					"damage": {
 						"includeBase": true,
@@ -3750,7 +4179,7 @@
 								"denomination": 6,
 								"bonus": "@mod",
 								"types": [
-									"挥砍"
+									"slashing"
 								]
 							}
 						]
@@ -3758,7 +4187,7 @@
 				},
 				{
 					"ENG_name": "Attack: Fangs/Horns",
-					"name": "攻击：尖牙/击",
+					"name": "攻击：獠牙/犄角",
 					"type": "attack",
 					"activation": {
 						"type": "action"
@@ -3769,10 +4198,10 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "徒手攻击"
+							"value": "melee",
+							"classification": "unarmed"
 						},
-						"ability": "施法"
+						"ability": "spellcasting"
 					},
 					"damage": {
 						"includeBase": true,
@@ -3782,7 +4211,7 @@
 								"denomination": 6,
 								"bonus": "@mod",
 								"types": [
-									"穿刺"
+									"piercing"
 								]
 							}
 						]
@@ -3801,10 +4230,10 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "徒手攻击"
+							"value": "melee",
+							"classification": "unarmed"
 						},
-						"ability": "施法"
+						"ability": "spellcasting"
 					},
 					"damage": {
 						"includeBase": true,
@@ -3814,7 +4243,7 @@
 								"denomination": 6,
 								"bonus": "@mod",
 								"types": [
-									"钝击"
+									"bludgeoning"
 								]
 							}
 						]
@@ -3870,7 +4299,7 @@
 					"type": "save",
 					"activation": {
 						"type": "",
-						"condition": "当你用攻击掷骰命中一个生物时"
+						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -3900,19 +4329,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						],
@@ -4077,6 +4506,94 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Mortal Strike",
+			"name": "致死打击",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Strike",
+					"name": "打击",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "当你用攻击掷骰命中一个生物时"
+					},
+					"duration": {
+						"value": "1"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Superiority Die"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.battle-master.superiority.die"
+								},
+								"types": [
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
+								]
+							}
+						]
+					},
+					"effects": [
+						{
+							"foundryId": "mortalStrike"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Can't Regain Hit Points",
+					"name": "无法恢复生命值",
+					"foundryId": "mortalStrike",
+					"duration": {
+						"units": "seconds",
+						"expiry": "sourceEnd"
+					},
+					"description": "目标在你的下个回合结束前无法恢复生命值。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "One with Shadows",
 			"name": "融身入影",
 			"source": "XPHB",
@@ -4087,7 +4604,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "小时",
+						"units": "hour",
 						"concentration": true,
 						"value": "1"
 					},
@@ -4097,7 +4614,7 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"effects": [
 						{
@@ -4151,7 +4668,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "1"
 					},
 					"target": {
@@ -4160,7 +4677,7 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"effects": [
 						{
@@ -4217,8 +4734,8 @@
 					"restrictions": {
 						"allowMagical": true,
 						"categories": [
-							"简单M",
-							"武术家"
+							"simpleM",
+							"martialM"
 						],
 						"type": "weapon"
 					},
@@ -4246,10 +4763,10 @@
 					},
 					"attack": {
 						"type": {
-							"value": "近战",
-							"classification": "武器"
+							"value": "melee",
+							"classification": "weapon"
 						},
-						"ability": "施法"
+						"ability": "spellcasting"
 					},
 					"damage": {
 						"includeBase": true
@@ -4347,7 +4864,7 @@
 							"name": "CR 0 野兽",
 							"cr": "0",
 							"types": [
-								"野兽"
+								"beast"
 							]
 						}
 					],
@@ -4355,14 +4872,14 @@
 						"mode": "cr"
 					},
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					]
 				},
 				{
 					"ENG_name": "Find Familiar (Expanded Options)",
-					"name": "寻找魔宠（扩展选项）",
+					"name": "寻获魔宠（扩展选项）",
 					"type": "summon",
 					"activation": {
 						"type": "action",
@@ -4405,9 +4922,9 @@
 						}
 					],
 					"creatureTypes": [
-						"天族",
-						"妖精",
-						"邪魔"
+						"celestial",
+						"fey",
+						"fiend"
 					]
 				}
 			],
@@ -4415,6 +4932,48 @@
 			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Pact of the Legion",
+			"name": "军团契约",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Summon Fel Imp",
+					"name": "召唤邪能小鬼",
+					"type": "summon",
+					"activation": {
+						"type": "special",
+						"condition": "当你使用军团契约施放寻获魔宠时"
+					},
+					"target": {
+						"affects": {
+							"type": "space",
+							"count": "1",
+							"special": "无人占据"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "10"
+					},
+					"profiles": [
+						{
+							"uuid": "@creature[邪能小鬼|wow]"
+						}
+					],
+					"creatureTypes": [
+						"celestial",
+						"fey",
+						"fiend"
+					],
+					"match": {
+						"disposition": true
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Parry",
@@ -4425,7 +4984,7 @@
 					"type": "heal",
 					"activation": {
 						"type": "reaction",
-						"condition": "当另一个生物以近战攻击掷骰对你造成伤害时"
+						"condition": "当另一个生物以近战攻击检定对你造成伤害时"
 					},
 					"consumption": {
 						"targets": [
@@ -4448,7 +5007,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -4480,7 +5039,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -4505,7 +5064,7 @@
 									"formula": "2@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"穿刺"
+									"piercing"
 								]
 							}
 						]
@@ -4541,8 +5100,7 @@
 								"value": "1",
 								"target": {
 									"consumes": {
-										"ENG_name": "Superiority Die",
-										"name": "卓越骰"
+										"name": "Superiority Die"
 									}
 								}
 							}
@@ -4567,7 +5125,7 @@
 					"type": "save",
 					"activation": {
 						"type": "",
-						"condition": "当你用攻击掷骰命中一个生物时"
+						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -4597,19 +5155,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						],
@@ -4876,7 +5434,7 @@
 			"activities": [
 				{
 					"ENG_name": "Make Repelling",
-					"name": "制作排斥",
+					"name": "赋予斥力",
 					"type": "enchant",
 					"activation": {
 						"type": ""
@@ -4904,7 +5462,7 @@
 							"value": ", Repelling"
 						}
 					],
-					"description": "选择一个你所知的需要进行攻击检定的魔契师小法术。当你用该小法术击中一个大型或更小的生物时，你可以将该生物推向远离你直线方向最多10英尺。"
+					"description": "选择一个你所知的需要进行攻击检定的魔契师戏法。当你用该戏法击中一个大型或更小的生物时，你可以将该生物推向远离你直线方向最多10英尺。"
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -4936,7 +5494,7 @@
 			"effects": [
 				{
 					"ENG_name": "Replicated Magic Item",
-					"name": "复制魔法物品",
+					"name": "仿制魔法物品",
 					"type": "enchantment",
 					"foundryId": "replicatedMagicI",
 					"changes": [
@@ -5721,7 +6279,7 @@
 					"type": "damage",
 					"activation": {
 						"type": "reaction",
-						"condition": "当一个生物使用近战攻击掷骰未命中你时"
+						"condition": "当一个生物使用近战攻击检定未命中你时"
 					},
 					"consumption": {
 						"targets": [
@@ -5730,8 +6288,7 @@
 								"value": "1",
 								"target": {
 									"consumes": {
-										"ENG_name": "Superiority Die",
-										"name": "卓越骰"
+										"name": "Superiority Die"
 									}
 								}
 							}
@@ -5751,19 +6308,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -5805,7 +6362,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -5826,7 +6383,7 @@
 									"formula": "2@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"力场"
+									"force"
 								]
 							}
 						]
@@ -5893,7 +6450,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "奥术射击|fighter|XPHB|魔射手|au|3"
+									"uid": "奥术射击|战士|XPHB|魔射手|au|3"
 								}
 							}
 						]
@@ -5913,7 +6470,7 @@
 									"formula": "@scale.arcane-archer.arcane-shot.die"
 								},
 								"types": [
-									"心灵"
+									"psychic"
 								]
 							}
 						]
@@ -5938,8 +6495,8 @@
 				{
 					"foundryId": "shadowShot",
 					"duration": {
-						"units": "秒",
-						"expiry": "目标结束"
+						"units": "seconds",
+						"expiry": "targetEnd"
 					},
 					"statuses": [
 						"blinded"
@@ -6072,7 +6629,7 @@
 				},
 				{
 					"ENG_name": "Judged",
-					"name": "判定",
+					"name": "受审判",
 					"duration": {
 						"seconds": 60
 					},
@@ -6177,19 +6734,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						]
@@ -6260,7 +6817,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "",
-						"condition": "当你施放一个造成酸蚀、冷冻、火焰、闪电、毒素或雷鸣伤害的法术时"
+						"condition": "当你施放一个造成强酸、寒冷、火焰、闪电、毒素或雷鸣伤害的法术时"
 					},
 					"consumption": {
 						"targets": [
@@ -6290,7 +6847,7 @@
 					"type": "save",
 					"activation": {
 						"type": "",
-						"condition": "当你用攻击掷骰命中一个生物时"
+						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -6320,19 +6877,19 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"强酸",
-									"钝击",
-									"寒冷",
-									"火焰",
-									"力场",
-									"闪电",
-									"暗蚀",
-									"穿刺",
-									"毒素",
-									"心灵",
-									"光耀",
-									"挥砍",
-									"雷鸣"
+									"acid",
+									"bludgeoning",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"piercing",
+									"poison",
+									"psychic",
+									"radiant",
+									"slashing",
+									"thunder"
 								]
 							}
 						],
@@ -6363,7 +6920,7 @@
 					"type": "utility",
 					"activation": {
 						"type": "",
-						"condition": "当你施放一个可以升阶以额外指定一个目标的法术时"
+						"condition": "当你施放一个可以通过升环施法额外指定一个生物的法术时"
 					},
 					"consumption": {
 						"targets": [
@@ -6402,6 +6959,52 @@
 			"translator": "不全书"
 		},
 		{
+			"ENG_name": "Warding Maneuver",
+			"name": "守护战技",
+			"source": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Ward",
+					"name": "城区",
+					"type": "utility",
+					"activation": {
+						"type": "reaction",
+						"condition": "当你或一个你5尺内能看见的生物被一次攻击骰命中，且你正持用一件近战武器或一面盾牌时。"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1",
+								"target": {
+									"consumes": {
+										"name": "Superiority Die"
+									}
+								}
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"roll": {
+						"ENG_name": "Armor Class Bonus",
+						"name": "护甲等级加值",
+						"formula": "@scale.battle-master.superiority.die"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Whispers of the Grave",
 			"name": "坟墓低语",
 			"source": "PHB",
@@ -6429,7 +7032,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "10"
 					},
 					"target": {

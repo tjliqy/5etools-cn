@@ -1797,8 +1797,7 @@
 						"flags": "i"
 					},
 					"action": {
-						"mode": "replaceArr",
-						"replace": "掷石",
+						"mode": "appendArr",
 						"items": {
 							"ENG_name": "Hurl Fire",
 							"name": "投掷火焰",
@@ -5940,7 +5939,7 @@
 					"name": "施法",
 					"type": "spellcasting",
 					"headerEntries": [
-						"特罗布里安德是一名18级的施法者。他的施法能力是智力（法术豁免{@dc 20}，法术攻击命中{@hit 12}）。他准备了以下法师法术："
+						"特洛布里安是一名18级的施法者。他的施法能力是智力（法术豁免{@dc 20}，法术攻击命中{@hit 12}）。他准备了以下法师法术："
 					],
 					"spells": {
 						"0": {

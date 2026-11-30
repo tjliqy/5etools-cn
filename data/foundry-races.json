@@ -408,7 +408,7 @@
 			"activities": [
 				{
 					"ENG_name": "Adrenaline Rush: Dash",
-					"name": "肾上腺素爆发：疾冲",
+					"name": "激昂冲锋：疾走",
 					"type": "heal",
 					"activation": {
 						"type": "bonus"
@@ -492,6 +492,184 @@
 			],
 			"migrationVersion": 3,
 			"translator": "不全书"
+		},
+		{
+			"ENG_name": "Azerite Surge",
+			"name": "艾泽里特涌动",
+			"source": "WoW",
+			"raceName": "土灵",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "(@details.tier)d10"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				},
+				{
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "cone",
+							"size": "15"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(@details.tier)d10"
+								},
+								"types": [
+									"radiant"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"dex"
+						],
+						"dc": {
+							"calculation": "con"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Azeroth Elven Lineage (Night Elf)",
+			"name": "艾泽拉斯精灵血系（暗夜精灵）",
+			"source": "WoW",
+			"raceName": "精灵; 暗夜精灵血系",
+			"raceSource": "WoW",
+			"identifier": "night-elf-lineage",
+			"activities": [
+				{
+					"ENG_name": "Hide",
+					"name": "躲藏",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "处于微光光照或黑暗时"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Bloodied Frenzy",
+			"name": "血腥狂怒",
+			"source": "WoW",
+			"raceName": "巨魔",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "attack",
+							"value": 1,
+							"conditions": {
+								"k": "statuses.bloodied",
+								"v": 1
+							},
+							"mode": "dnd5e.advantage"
+						}
+					],
+					"descriptionEntries": [
+						"当你处于&Reference[浴血]状态时，你的攻击检定具有优势。"
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Bouncy",
+			"name": "弹力十足",
+			"source": "WoW",
+			"raceName": "熊猫人",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.traits.dr.value",
+							"mode": "ADD",
+							"value": "falling"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Breath Weapon",
@@ -1340,7 +1518,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"强酸"
+									"acid"
 								]
 							}
 						]
@@ -1404,7 +1582,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"闪电"
+									"lightning"
 								]
 							}
 						]
@@ -1468,7 +1646,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"毒素"
+									"poison"
 								]
 							}
 						]
@@ -1532,7 +1710,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						]
@@ -1596,7 +1774,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"寒冷"
+									"cold"
 								]
 							}
 						]
@@ -1660,7 +1838,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						]
@@ -1724,7 +1902,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"闪电"
+									"lightning"
 								]
 							}
 						]
@@ -1788,7 +1966,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"强酸"
+									"acid"
 								]
 							}
 						]
@@ -1852,7 +2030,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						]
@@ -1916,7 +2094,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"寒冷"
+									"cold"
 								]
 							}
 						]
@@ -1980,7 +2158,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"力场"
+									"force"
 								]
 							}
 						]
@@ -2044,7 +2222,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"光耀"
+									"radiant"
 								]
 							}
 						]
@@ -2108,7 +2286,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"心灵"
+									"psychic"
 								]
 							}
 						]
@@ -2172,7 +2350,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"雷鸣"
+									"thunder"
 								]
 							}
 						]
@@ -2236,7 +2414,7 @@
 									"formula": "(floor((@details.level+1)/6)+1)d10"
 								},
 								"types": [
-									"暗蚀"
+									"necrotic"
 								]
 							}
 						]
@@ -2665,7 +2843,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -2696,7 +2874,7 @@
 									"formula": "@scale.dragonborn-black.breath"
 								},
 								"types": [
-									"强酸"
+									"acid"
 								]
 							}
 						],
@@ -2713,7 +2891,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -2745,7 +2923,7 @@
 									"formula": "@scale.dragonborn-black.breath"
 								},
 								"types": [
-									"强酸"
+									"acid"
 								]
 							}
 						],
@@ -2778,7 +2956,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -2809,7 +2987,7 @@
 									"formula": "@scale.dragonborn-blue.breath"
 								},
 								"types": [
-									"闪电"
+									"lightning"
 								]
 							}
 						],
@@ -2826,7 +3004,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -2858,7 +3036,7 @@
 									"formula": "@scale.dragonborn-blue.breath"
 								},
 								"types": [
-									"闪电"
+									"lightning"
 								]
 							}
 						],
@@ -2891,7 +3069,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -2922,7 +3100,7 @@
 									"formula": "@scale.dragonborn-brass.breath"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						],
@@ -2939,7 +3117,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -2971,7 +3149,7 @@
 									"formula": "@scale.dragonborn-brass.breath"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						],
@@ -3004,7 +3182,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3035,7 +3213,7 @@
 									"formula": "@scale.dragonborn-bronze.breath"
 								},
 								"types": [
-									"闪电"
+									"lightning"
 								]
 							}
 						],
@@ -3052,7 +3230,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3084,7 +3262,7 @@
 									"formula": "@scale.dragonborn-bronze.breath"
 								},
 								"types": [
-									"闪电"
+									"lightning"
 								]
 							}
 						],
@@ -3117,7 +3295,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3148,7 +3326,7 @@
 									"formula": "@scale.dragonborn-copper.breath"
 								},
 								"types": [
-									"强酸"
+									"acid"
 								]
 							}
 						],
@@ -3165,7 +3343,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3197,7 +3375,7 @@
 									"formula": "@scale.dragonborn-copper.breath"
 								},
 								"types": [
-									"强酸"
+									"acid"
 								]
 							}
 						],
@@ -3230,7 +3408,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3261,7 +3439,7 @@
 									"formula": "@scale.dragonborn-gold.breath"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						],
@@ -3278,7 +3456,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3310,7 +3488,7 @@
 									"formula": "@scale.dragonborn-gold.breath"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						],
@@ -3343,7 +3521,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3374,7 +3552,7 @@
 									"formula": "@scale.dragonborn-green.breath"
 								},
 								"types": [
-									"毒素"
+									"poison"
 								]
 							}
 						],
@@ -3391,7 +3569,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3423,7 +3601,7 @@
 									"formula": "@scale.dragonborn-green.breath"
 								},
 								"types": [
-									"毒素"
+									"poison"
 								]
 							}
 						],
@@ -3456,7 +3634,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3487,7 +3665,7 @@
 									"formula": "@scale.dragonborn-red.breath"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						],
@@ -3504,7 +3682,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3536,7 +3714,7 @@
 									"formula": "@scale.dragonborn-red.breath"
 								},
 								"types": [
-									"火焰"
+									"fire"
 								]
 							}
 						],
@@ -3569,7 +3747,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3600,7 +3778,7 @@
 									"formula": "@scale.dragonborn-silver.breath"
 								},
 								"types": [
-									"寒冷"
+									"cold"
 								]
 							}
 						],
@@ -3617,7 +3795,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3649,7 +3827,7 @@
 									"formula": "@scale.dragonborn-silver.breath"
 								},
 								"types": [
-									"寒冷"
+									"cold"
 								]
 							}
 						],
@@ -3682,7 +3860,7 @@
 			"activities": [
 				{
 					"ENG_name": "Breath Weapon (Cone)",
-					"name": "吐息武器（锥形）",
+					"name": "吐息武器（锥状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3713,7 +3891,7 @@
 									"formula": "@scale.dragonborn-white.breath"
 								},
 								"types": [
-									"寒冷"
+									"cold"
 								]
 							}
 						],
@@ -3730,7 +3908,7 @@
 				},
 				{
 					"ENG_name": "Breath Weapon (Line)",
-					"name": "吐息武器（线形）",
+					"name": "吐息武器（线状）",
 					"type": "save",
 					"activation": {
 						"type": "action"
@@ -3762,7 +3940,7 @@
 									"formula": "@scale.dragonborn-white.breath"
 								},
 								"types": [
-									"寒冷"
+									"cold"
 								]
 							}
 						],
@@ -3784,6 +3962,51 @@
 			"translator": "威世智慧汉化组"
 		},
 		{
+			"ENG_name": "Built for Success",
+			"name": "铸订成功",
+			"source": "WoW",
+			"raceName": "机械侏儒",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"type": "utility",
+					"activation": {
+						"type": "special",
+						"condition": "当你进行一次D20检定"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"roll": {
+						"ENG_name": "Test Increase",
+						"name": "检定加值",
+						"formula": "1d4"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Celestial Revelation",
 			"name": "天界启示",
 			"source": "XPHB",
@@ -3799,7 +4022,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "1"
 					},
 					"consumption": {
@@ -3829,7 +4052,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "1"
 					},
 					"consumption": {
@@ -3858,7 +4081,7 @@
 									"formula": "@prof"
 								},
 								"types": [
-									"光耀"
+									"radiant"
 								]
 							}
 						]
@@ -3877,7 +4100,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "1"
 					},
 					"consumption": {
@@ -3956,22 +4179,33 @@
 			"translator": "威世智慧汉化组"
 		},
 		{
-			"ENG_name": "Draconic Flight",
-			"name": "龙族飞翼",
-			"source": "XPHB",
-			"raceName": "龙裔",
-			"raceSource": "XPHB",
+			"ENG_name": "Darkflight",
+			"name": "暗影疾奔",
+			"source": "WoW",
+			"raceName": "狼人",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
 			"activities": [
 				{
-					"ENG_name": "Draconic Flight",
-					"name": "龙族飞翼",
-					"type": "utility",
+					"ENG_name": "Shape-Shift",
+					"name": "变形",
+					"type": "transform",
+					"foundryId": "darkflight",
+					"description": "以一个附赠动作，你可以变形为更接近野兽的形态。此变形持续1分钟，或直到你以一个附赠动作恢复至正常形态。",
 					"activation": {
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
-						"value": "10"
+						"units": "minute",
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -3997,12 +4231,13 @@
 					]
 				},
 				{
-					"name": "Temp HP",
+					"ENG_name": "Temp HP",
+					"name": "临时生命值",
 					"type": "heal",
-					"description": "When you enter your bestial form, you gain Temporary Hit Points equal to 2 times your Proficiency Bonus.",
+					"description": "当你进入野兽形态时，你获得等于你熟练加值2倍的临时生命值。",
 					"activation": {
 						"type": "special",
-						"condition": "When you enter your bestial form"
+						"condition": "当你进入野性形态时"
 					},
 					"target": {
 						"affects": {
@@ -4023,9 +4258,10 @@
 					}
 				},
 				{
-					"name": "Instinctual Shift",
+					"ENG_name": "Instinctual Shift",
+					"name": "本能变形",
 					"type": "forward",
-					"description": "When you roll Initiative while you have one or more uses of your Darkflight species trait remaining, you can immediately use that trait to shape-shift (no action required).",
+					"description": "当你拥有一次或更多次暗影疾奔种族特性使用次数时，若你进行先攻检定，你可以立即使用该特性进行变形（无需动作）。",
 					"activation": {
 						"type": "encounter"
 					},
@@ -4042,12 +4278,13 @@
 					}
 				},
 				{
-					"name": "Reactive Movement",
+					"ENG_name": "Reactive Movement",
+					"name": "反应移动",
 					"type": "utility",
-					"description": "You can take a Reaction to move up to 10 feet when a creature ends its turn within 5 feet of you. This reactive movement doesn't provoke &Reference[Opportunity Attacks].",
+					"description": "当一个生物在你5尺内结束其回合时，你可以使用反应移动最多10尺。此反应移动不会引发&Reference[借机攻击]。",
 					"activation": {
 						"type": "reaction",
-						"condition": "When a creature ends its turn within 5 feet of you"
+						"condition": "当一个生物在你5尺内结束其回合时"
 					},
 					"target": {
 						"affects": {
@@ -4058,8 +4295,9 @@
 			],
 			"effects": [
 				{
+					"ENG_name": "Bestial Form",
+					"name": "野兽形态",
 					"foundryId": "darkflight",
-					"name": "Bestial Form",
 					"duration": {
 						"units": "seconds"
 					},
@@ -4075,7 +4313,124 @@
 							"mode": "ADD"
 						}
 					],
-					"description": "In your bestial form, you gain the following benefits:"
+					"description": "在野性形态下，你获得以下收益："
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Draconic Flight",
+			"name": "龙族飞翼",
+			"source": "WoW",
+			"raceName": "龙希尔",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"ENG_name": "Leap",
+					"name": "跳跃",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "处于自然形态时"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "draconicFlight"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Fly Speed",
+					"name": "飞行速度",
+					"foundryId": "draconicFlight",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": "@attributes.movement.speed",
+							"mode": "UPGRADE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Draconic Flight",
+			"name": "龙族飞翼",
+			"source": "XPHB",
+			"raceName": "龙裔",
+			"raceSource": "XPHB",
+			"activities": [
+				{
+					"ENG_name": "Draconic Flight",
+					"name": "龙族飞翼",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					},
+					"duration": {
+						"units": "minute",
+						"value": "10"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "draconicFlight"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "draconicFlight",
+					"duration": {
+						"seconds": 600
+					}
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -4167,7 +4522,7 @@
 						"type": "action"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "1"
 					},
 					"target": {
@@ -4200,7 +4555,7 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -4233,8 +4588,8 @@
 					"transfer": true,
 					"duration": {
 						"value": 60,
-						"units": "秒",
-						"expiry": "回合开始"
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"incapacitated"
@@ -4243,6 +4598,63 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Emergency Fail-Safe",
+			"name": "紧急保险",
+			"source": "WoW",
+			"raceName": "机械侏儒",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "sr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"type": "heal",
+					"activation": {
+						"type": "reaction",
+						"condition": "当你进入浴血状态"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "hitDice",
+								"value": "1",
+								"target": "largest"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"healing": {
+						"types": [
+							"healing"
+						],
+						"custom": {
+							"enabled": true,
+							"formula": "max(1, @consumed.hd + @abilities.con.mod)"
+						},
+						"scaling": {
+							"number": 1
+						}
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Escaped Death",
@@ -4254,7 +4666,7 @@
 				{
 					"transfer": true,
 					"duration": {
-						"units": "秒"
+						"units": "seconds"
 					},
 					"changes": [
 						{
@@ -4266,6 +4678,129 @@
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Everlasting",
+			"name": "永固不朽",
+			"source": "WoW",
+			"raceName": "被遗忘者",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "dehydration",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "malnutrition",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"value": "suffocation",
+							"mode": "ADD"
+						}
+					],
+					"description": "你不会因脱水、营养不良或窒息而获得&Reference[Exhaustion apply=false]等级。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Fury of the Small",
+			"name": "以小博大",
+			"source": "WoW",
+			"raceName": "地精",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "@prof",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "当你使用攻击或法术对一个生物造成伤害时"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							},
+							{
+								"type": "activityUses",
+								"value": "1"
+							}
+						]
+					},
+					"uses": {
+						"recovery": [
+							{
+								"period": "turn",
+								"type": "recoverAll"
+							}
+						],
+						"max": "1"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1",
+							"special": "生物体型大于你"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@prof"
+								},
+								"types": [
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Gnomish Cunning",
@@ -4300,6 +4835,36 @@
 			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "威世智慧汉化组"
+		},
+		{
+			"ENG_name": "Goring Rush",
+			"name": "猛抵冲撞",
+			"source": "WoW",
+			"raceName": "牛头人",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Unarmed Strike",
+					"name": "徒手打击",
+					"type": "utility",
+					"activation": {
+						"type": "bonus",
+						"condition": "当你在你的回合使用疾走动作并移动至少20尺时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Grit",
@@ -4359,6 +4924,49 @@
 			"migrationVersion": 3
 		},
 		{
+			"ENG_name": "Hammering Horns",
+			"name": "角锤",
+			"source": "WoW",
+			"raceName": "牛头人",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Shove",
+					"name": "推撞",
+					"type": "save",
+					"activation": {
+						"type": "bonus",
+						"condition": "当你在你的回合中作为攻击动作的一部分以近战攻击命中一个生物时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"str",
+							"dex"
+						],
+						"dc": {
+							"calculation": "str"
+						},
+						"visible": true
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Hare-Trigger",
 			"name": "野兔敏锐",
 			"source": "MPMM",
@@ -4367,7 +4975,7 @@
 			"effects": [
 				{
 					"ENG_name": "Bonus Initiative",
-					"name": "额外先攻",
+					"name": "先攻加值",
 					"transfer": true,
 					"changes": [
 						{
@@ -4397,7 +5005,7 @@
 									"formula": "(@attributes.prof)d4"
 								},
 								"types": [
-									"治疗"
+									"healing"
 								]
 							}
 						]
@@ -4423,7 +5031,7 @@
 									"formula": "@details.level"
 								},
 								"types": [
-									"治疗"
+									"healing"
 								]
 							}
 						]
@@ -4459,11 +5067,11 @@
 						}
 					},
 					"range": {
-						"units": "接触"
+						"units": "touch"
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"custom": {
 							"enabled": true,
@@ -4477,6 +5085,24 @@
 			],
 			"migrationVersion": 3,
 			"translator": "威世智慧汉化组"
+		},
+		{
+			"ENG_name": "Heroic Presence",
+			"name": "英姿焕发",
+			"source": "WoW",
+			"raceName": "德莱尼",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "sr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Hooves",
@@ -4496,6 +5122,54 @@
 			"migrationVersion": 3
 		},
 		{
+			"ENG_name": "Horns",
+			"name": "角击",
+			"source": "WoW",
+			"raceName": "牛头人",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Horns Attack",
+					"name": "角击攻击",
+					"type": "attack",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"attack": {
+						"type": {
+							"value": "melee",
+							"classification": "unarmed"
+						}
+					},
+					"damage": {
+						"includeBase": true,
+						"parts": [
+							{
+								"number": 1,
+								"denomination": 6,
+								"bonus": "@mod",
+								"types": [
+									"piercing"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Howl",
 			"name": "尖啸",
 			"source": "RHW",
@@ -4511,7 +5185,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "轮",
+						"units": "round",
 						"value": "1"
 					},
 					"consumption": {
@@ -4559,8 +5233,8 @@
 					"foundryId": "howl",
 					"duration": {
 						"value": 1,
-						"units": "回合",
-						"expiry": "回合开始"
+						"units": "rounds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
@@ -4598,11 +5272,36 @@
 						"",
 						"尖啸",
 						"",
-						"{@i 攻击掷骰的劣势未被自动化。}"
+						"{@i 攻击检定的劣势未被自动化。}"
 					]
 				}
 			],
 			"migrationVersion": 3
+		},
+		{
+			"ENG_name": "Ingest Minerals",
+			"name": "摄取矿物",
+			"source": "WoW",
+			"raceName": "土灵",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"value": "malnutrition",
+							"mode": "ADD"
+						}
+					],
+					"description": "你不会因营养不良而获得&Reference[Exhaustion apply=false]等级。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Integrated Protection",
@@ -4681,7 +5380,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "10"
 					},
 					"consumption": {
@@ -4752,6 +5451,37 @@
 			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "威世智慧汉化组"
+		},
+		{
+			"ENG_name": "Mechanical Nature",
+			"name": "机械本质",
+			"source": "WoW",
+			"raceName": "机械侏儒",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"changes": [
+						{
+							"key": "system.traits.ci.value",
+							"mode": "ADD",
+							"value": "dehydration"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"mode": "ADD",
+							"value": "malnutrition"
+						},
+						{
+							"key": "system.traits.ci.value",
+							"mode": "ADD",
+							"value": "suffocation"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Natural Armor",
@@ -4906,6 +5636,125 @@
 			"migrationVersion": 3
 		},
 		{
+			"ENG_name": "Natural Weaponry",
+			"name": "天生武器",
+			"source": "WoW",
+			"raceName": "龙希尔",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Shove",
+					"name": "推撞",
+					"type": "save",
+					"description": "豁免失败时，选择将目标推开5尺或将其击倒&Reference[倒地 apply=false]。仅当你选择击倒目标时，才应用倒地效果。目标体型不得超过你一级。",
+					"activation": {
+						"type": "bonus",
+						"condition": "处于自然形态时"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "ft",
+						"value": "5"
+					},
+					"damage": {
+						"onSave": "none"
+					},
+					"save": {
+						"ability": [
+							"str",
+							"dex"
+						],
+						"dc": {
+							"formula": "8 + @abilities.str.mod + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "naturalWeaponry"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Prone",
+					"name": "倒地",
+					"foundryId": "naturalWeaponry",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Nimble Escape",
+			"name": "迅捷逃逸",
+			"source": "WoW",
+			"raceName": "地精",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Disengage",
+					"name": "撤离",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					}
+				},
+				{
+					"ENG_name": "Hide",
+					"name": "躲藏",
+					"type": "utility",
+					"activation": {
+						"type": "bonus"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Nose for Trouble",
+			"name": "嗅探危机",
+			"source": "WoW",
+			"raceName": "狐人",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"ENG_name": "Reduce Damage",
+					"name": "减少伤害",
+					"type": "utility",
+					"activation": {
+						"type": "",
+						"condition": "在你掷先攻后首次受到伤害时"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"roll": {
+						"ENG_name": "Damage Reduction",
+						"name": "伤害减免",
+						"formula": "@details.level"
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Powerful Build",
 			"name": "强力构筑",
 			"source": "XPHB",
@@ -4954,7 +5803,7 @@
 			"activities": [
 				{
 					"ENG_name": "Relentlessly Endure",
-					"name": "不屈不挠的忍耐",
+					"name": "坚韧不屈",
 					"type": "heal",
 					"activation": {
 						"type": "",
@@ -4975,7 +5824,7 @@
 					},
 					"healing": {
 						"types": [
-							"治疗"
+							"healing"
 						],
 						"scaling": {
 							"number": 1
@@ -5059,7 +5908,7 @@
 						"type": "bonus"
 					},
 					"duration": {
-						"units": "分钟",
+						"units": "minute",
 						"value": "10"
 					},
 					"consumption": {
@@ -5101,6 +5950,390 @@
 			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "威世智慧汉化组"
+		},
+		{
+			"ENG_name": "Tauren Lineage (Highmountain Tauren)",
+			"name": "牛头人血系（至高岭牛头人）",
+			"source": "WoW",
+			"raceName": "牛头人; 至高岭血系",
+			"raceSource": "WoW",
+			"identifier": "highmountain-tauren-lineage",
+			"activities": [
+				{
+					"ENG_name": "Move",
+					"name": "移动",
+					"type": "save",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"special": "中型或更小"
+						}
+					},
+					"damage": {
+						"onSave": "none",
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@prof + @abilities.str.mod"
+								},
+								"types": [
+									"bludgeoning"
+								]
+							}
+						]
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.str.mod, @abilities.con.mod, @abilities.wis.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "highmountainTaur"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Prone",
+					"name": "倒地",
+					"foundryId": "highmountainTaur",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Tauren Lineage (Mulgore Tauren)",
+			"name": "牛头人血系（莫高雷牛头人）",
+			"source": "WoW",
+			"raceName": "牛头人; 莫高雷血系",
+			"raceSource": "WoW",
+			"identifier": "mulgore-tauren-lineage",
+			"activities": [
+				{
+					"ENG_name": "Stomp",
+					"name": "践踏",
+					"type": "save",
+					"activation": {
+						"type": "special",
+						"condition": "当你在你的回合进行攻击动作时"
+					},
+					"duration": {
+						"expiry": "turnEnd"
+					},
+					"target": {
+						"template": {
+							"units": "ft",
+							"type": "radius",
+							"size": "5"
+						},
+						"affects": {
+							"choice": true,
+							"type": "creature"
+						}
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"con"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.str.mod, @abilities.con.mod, @abilities.wis.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "mulgoreTauren"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Stunned",
+					"name": "震慑",
+					"foundryId": "mulgoreTauren",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"stunned"
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Tauren Lineage (Taunka)",
+			"name": "牛头人血系（牦牛人）",
+			"source": "WoW",
+			"raceName": "牛头人; 牦牛人血系",
+			"raceSource": "WoW",
+			"identifier": "taunka-lineage",
+			"effects": [
+				{
+					"ENG_name": "Taunka Lineage",
+					"name": "牦牛人血系",
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.ac.bonus",
+							"value": 1,
+							"mode": "ADD"
+						}
+					],
+					"description": "你的蓬松毛皮使你的护甲等级获得+1加值。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Touch of the Grave",
+			"name": "墓穴之触",
+			"source": "WoW",
+			"raceName": "被遗忘者",
+			"raceSource": "WoW",
+			"system": {
+				"uses.max": "1",
+				"uses.recovery": [
+					{
+						"period": "lr",
+						"type": "recoverAll"
+					}
+				]
+			},
+			"activities": [
+				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
+					"activation": {
+						"type": "special",
+						"condition": "当你对一个生物造成伤害时"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "itemUses",
+								"value": "1"
+							}
+						]
+					},
+					"target": {
+						"affects": {
+							"type": "creature",
+							"count": "1"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "(@prof)d4"
+								},
+								"types": [
+									"necrotic"
+								]
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Troll Lineage (Amani Troll)",
+			"name": "巨魔血系（阿曼尼巨魔）",
+			"source": "WoW",
+			"raceName": "巨魔; 阿曼尼血系",
+			"raceSource": "WoW",
+			"identifier": "amani-troll-lineage",
+			"activities": [
+				{
+					"ENG_name": "Regain Hit Point Die",
+					"name": "恢复生命值骰",
+					"type": "utility",
+					"activation": {
+						"type": "",
+						"condition": "当你消耗英雄激励时"
+					},
+					"consumption": {
+						"targets": [
+							{
+								"type": "hitDice",
+								"value": "-1",
+								"target": "largest"
+							}
+						]
+					}
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Troll Lineage (Darkspear Troll)",
+			"name": "巨魔血系（暗矛巨魔）",
+			"source": "WoW",
+			"raceName": "巨魔; 暗矛血系",
+			"raceSource": "WoW",
+			"identifier": "darkspear-troll-lineage",
+			"activities": [
+				{
+					"ENG_name": "Dash",
+					"name": "疾走",
+					"type": "utility",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"expiry": "turnEnd"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "darkspearTroll"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"ENG_name": "Ignore Difficult Terrain",
+					"name": "忽视困难地形",
+					"foundryId": "darkspearTroll",
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "ice",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "rocks",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "snow",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.attributes.movement.ignoredDifficultTerrain",
+							"value": "plants",
+							"mode": "ADD"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Visage",
+			"name": "幻容",
+			"source": "WoW",
+			"raceName": "龙希尔",
+			"raceSource": "WoW",
+			"activities": [
+				{
+					"type": "transform",
+					"activation": {
+						"type": "action"
+					},
+					"target": {
+						"affects": {
+							"type": "self"
+						}
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"transform": {
+						"formless": true,
+						"mode": "form"
+					},
+					"effects": [
+						{
+							"foundryId": "visage"
+						}
+					]
+				}
+			],
+			"effects": [
+				{
+					"foundryId": "visage",
+					"duration": {
+						"units": "seconds"
+					},
+					"description": "以一个&Reference[魔法]动作，你可以变形为一种被称为你的幻容的人形形态，或变回你的自然形态。你的幻容具有你在选择此种族时确定的特定外观，包括你的肤色、身高与体重、发长和性别。使用此特性改变形态不会改变你的服装、装备或游戏数据。"
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
+		},
+		{
+			"ENG_name": "Vulpera Nimbleness",
+			"name": "狐人身手",
+			"source": "WoW",
+			"raceName": "狐人",
+			"raceSource": "WoW",
+			"effects": [
+				{
+					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
+					"changes": [
+						{
+							"key": "flags.dnd5e.halflingNimbleness",
+							"value": true,
+							"mode": "OVERRIDE"
+						}
+					]
+				}
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		}
 	]
 }

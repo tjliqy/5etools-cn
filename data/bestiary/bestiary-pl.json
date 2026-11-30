@@ -317,14 +317,15 @@
 			],
 			"reaction": [
 				{
-					"name": "Redirect Attack",
+					"ENG_name": "Redirect Attack",
+					"name": "借力打力",
 					"entries": [
-						"{@actTrigger} A creature Viktra can see makes an attack roll against her. {@actResponse} Viktra chooses a Small or Medium ally within 5 feet of herself. Viktra and that ally swap places, and the ally becomes the target of the attack instead."
+						"{@actTrigger} 维克特拉能看见的一个生物对她进行一次攻击检定。{@actResponse} 维克特拉选择她自身5尺内的一个小型或中型盟友。维克特拉与该盟友交换位置，且该盟友成为攻击的目标。"
 					]
 				}
 			],
 			"legendaryActionsLair": 4,
-			"legendaryActionsLairCondition": "in Domain",
+			"legendaryActionsLairCondition": "在领域内",
 			"legendary": [
 				{
 					"ENG_name": "Shocking Prod",

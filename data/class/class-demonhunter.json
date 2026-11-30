@@ -28,6 +28,18 @@
 				"ENG_name": "Ranger",
 				"name": "游侠",
 				"source": "XPHB",
+				"_mod": {
+					"classTableGroups": {
+						"mode": "replaceTxt",
+						"replace": "class=游侠",
+						"with": "class=恶魔猎手",
+						"flags": "i",
+						"props": [
+							"colLabels"
+						],
+						"tagInsensitive": true
+					}
+				},
 				"translator": "威世智慧汉化组"
 			},
 			"classFeatures": [
@@ -249,7 +261,7 @@
 			"classSource": "WoW",
 			"level": 1,
 			"entries": [
-				"你学会运用自然世界的魔法本源进行施法。施法规则见{@book 第七章|XPHB|7}。下文将详述如何将这些规则应用于游侠法术，游侠法术详见本章后文职业描述中的{@filter 游侠法术列表|spells|class=游侠}。",
+				"你学会运用自然世界的魔法本源进行施法。施法规则见{@book 第七章|XPHB|7}。下文将详述如何将这些规则应用于游侠法术，游侠法术详见本章后文职业描述中的{@filter 游侠法术列表|spells|class=恶魔猎手}。",
 				{
 					"type": "entries",
 					"entries": [
@@ -266,7 +278,7 @@
 							"name": "1环及以上的准备法术",
 							"type": "entries",
 							"entries": [
-								"你准备可供你以此特性施展的一环及更高环阶的法术列表。最初，选择两道{@filter 1环游侠法术|spells|class=游侠|level=1}。推荐选择{@spell 疗伤术|XPHB}和{@spell 诱捕打击|XPHB}。",
+								"你准备可供你以此特性施展的一环及更高环阶的法术列表。最初，选择两道{@filter 1环游侠法术|spells|class=恶魔猎手|level=1}。推荐选择{@spell 疗伤术|XPHB}和{@spell 诱捕打击|XPHB}。",
 								"已准备法术数量会随你游侠等级的提升而增加，如游侠特性表中的准备法术一列所示。每当这一列的数字增加时，从游侠法术列表中选择额外法术准备，直至已准备法术的数量与表格中的数字一致。你所选择法术的环阶必须是你所拥有法术位对应的环阶。例如，如果你是一名5级游侠，则你的准备法术列表能包括六道一环或二环的游侠法术，随意组合。",
 								"如果游侠的其他特性给了你始终准备着的法术，这些法术不计入你以此法准备的法术数量，但这些法术对你而言都视为游侠法术。"
 							]
