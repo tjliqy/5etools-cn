@@ -257,7 +257,7 @@
 					"ENG_name": "Longsword",
 					"name": "长剑",
 					"entries": [
-						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}7 ({@damage 1d8 + 3}) 点挥砍伤害，如果用双手使用，则为8 ({@damage 1d10 + 3}) 点挥砍伤害。"
+						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}7（{@damage 1d8 + 3}）挥砍伤害，或双手使用时8（{@damage 1d10 + 3}）挥砍伤害。"
 					]
 				},
 				{
@@ -1011,7 +1011,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -1175,7 +1175,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -1962,7 +1962,7 @@
 					"ENG_name": "Hooked Dagger",
 					"name": "钩匕",
 					"entries": [
-						"{@atk mw} 命中{@hit 5}，触及 5 尺，单一目标。{@h}5（{@damage 1d4 + 3}）的穿刺伤害。"
+						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}5（{@damage 1d4 + 3}）穿刺伤害。"
 					]
 				},
 				{
@@ -2256,7 +2256,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],

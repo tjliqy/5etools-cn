@@ -220,6 +220,15 @@ class PageFilterEquipment extends PageFilterBase {
 	}
 
 	toDisplay (values, it) {
+		// if (it._fSources == null || (Array.isArray(it._fSources) && it._fSources.some(src => src == null))) {
+		// 	console.warn("Item is missing a source filter value", {
+		// 		name: it.name,
+		// 		source: it.source,
+		// 		_fSources: it._fSources,
+		// 		item: it,
+		// 	});
+		// }
+
 		return this._filterBox.toDisplay(
 			values,
 			it._fSources,

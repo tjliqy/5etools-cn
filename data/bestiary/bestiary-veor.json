@@ -48,7 +48,7 @@
 				15,
 				{
 					"ac": 18,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -2013,7 +2013,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"假巫妖使用法术施放。"
 					]
@@ -3758,7 +3758,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"米斯卡使用施法。"
 					]
@@ -6374,7 +6374,7 @@
 					"ENG_name": "Protection",
 					"name": "守护",
 					"entries": [
-						"当战俑士兵可以看到的一个攻击者对一个战俑士兵5尺范围内的生物进行攻击检定时，战俑士兵可以使该攻击检定具有劣势。"
+						"当一名战俑可见的攻击者对位于战俑5尺内的生物发动一次攻击检定时，战俑可以使那次攻击检定具有劣势。"
 					]
 				}
 			],
@@ -6724,7 +6724,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"风降使用法术施放。"
 					]

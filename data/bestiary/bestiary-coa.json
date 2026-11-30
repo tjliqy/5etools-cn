@@ -5726,7 +5726,7 @@
 					"ac": 17,
 					"from": [
 						"{@item 胸甲|PHB}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -8563,7 +8563,7 @@
 				13,
 				{
 					"ac": 16,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -9833,7 +9833,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],

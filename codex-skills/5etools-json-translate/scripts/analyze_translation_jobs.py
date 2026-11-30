@@ -812,6 +812,12 @@ def main() -> int:
     for ref in source_meta_json.get("_test", {}).get("references", []):
         if isinstance(ref, str):
             source_codes.add(ref.lower())
+    # _test.additionalImageSources values are source codes of other files whose
+    # art this book reuses (MG24 lists the 2014 "GHMG"); they are machine
+    # routing identifiers exactly like _test.references and must stay English.
+    for ref in source_meta_json.get("_test", {}).get("additionalImageSources", []):
+        if isinstance(ref, str):
+            source_codes.add(ref.lower())
 
     # Entity tags routing to a source outside this file's own _meta.sources
     # name entities the renderer must resolve from that other file. When the

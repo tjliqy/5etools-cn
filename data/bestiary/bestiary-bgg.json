@@ -2336,7 +2336,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -3216,7 +3216,7 @@
 					"ac": 16,
 					"from": [
 						"{@item 兽皮甲|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -4112,7 +4112,7 @@
 					"ENG_name": "Siege Monster",
 					"name": "攻城怪物",
 					"entries": [
-						"巨像对物件和建筑物造成双倍伤害。"
+						"巨像对物件和建筑造成双倍伤害。"
 					]
 				}
 			],
@@ -4330,7 +4330,7 @@
 				14,
 				{
 					"ac": 17,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -5986,7 +5986,7 @@
 					"ac": 18,
 					"from": [
 						"{@item 半身板甲|PHB|半身板甲}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -7157,7 +7157,7 @@
 					"ENG_name": "Siege Monster",
 					"name": "攻城怪物",
 					"entries": [
-						"巨像对物件和建筑物造成双倍伤害。"
+						"巨像对物件和建筑造成双倍伤害。"
 					]
 				}
 			],

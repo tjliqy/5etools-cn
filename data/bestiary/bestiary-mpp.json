@@ -2889,7 +2889,7 @@
 				13,
 				{
 					"ac": 16,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -3206,7 +3206,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -3917,7 +3917,7 @@
 					"ac": 20,
 					"from": [
 						"{@item 板甲|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -4113,7 +4113,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -5440,7 +5440,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],

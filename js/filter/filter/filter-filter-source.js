@@ -636,6 +636,9 @@ export class SourceFilter extends Filter {
 
 	_toDisplay_getMappedEntryVal (entryVal) {
 		entryVal = super._toDisplay_getMappedEntryVal(entryVal);
+		// Some entities (e.g. incomplete/homebrew data) can have no source value.
+		// Ignore those values here so source filtering does not dereference `undefined`.
+		// entryVal = entryVal.filter(Boolean);
 		if (!this._meta.isIncludeReferenceSources) entryVal = entryVal.filter(it => !it.isReferenceSource);
 		return entryVal;
 	}

@@ -383,7 +383,7 @@
 					"ac": 18,
 					"from": [
 						"{@item 胸甲|PHB}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -532,7 +532,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"阿斯忒瑞亚使用施法特性。"
 					]
@@ -744,7 +744,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"奥诺茨使用施法特性。"
 					]
@@ -2754,7 +2754,7 @@
 				14,
 				{
 					"ac": 17,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -2897,7 +2897,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"该大君使用施法特性。"
 					]
@@ -5139,7 +5139,7 @@
 				},
 				{
 					"ENG_name": "Cast a Spell (Costs 2 Actions)",
-					"name": "施法（花费2个动作）",
+					"name": "施展法术（消耗2动作）",
 					"entries": [
 						"帕兹萝丁使用施法特性。"
 					]
@@ -5633,7 +5633,7 @@
 					"ac": 20,
 					"from": [
 						"{@item 板甲|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -5742,7 +5742,7 @@
 					"ac": 20,
 					"from": [
 						"{@item 板甲|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],

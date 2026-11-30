@@ -1695,7 +1695,7 @@
 					"ENG_name": "Fey Blade",
 					"name": "妖精之剑",
 					"entries": [
-						"{@atkr m} {@hitYourSpellAttack 加值等于你的法术攻击加值}, 触及5尺 {@h}{@damage 2d6 + 3 + 召唤法术等级} 力场伤害。"
+						"{@atkr m} {@hitYourSpellAttack 加值等于你的法术攻击加值}, 触及5尺 {@h}{@damage 2d6 + 3 + summonSpellLevel} 力场伤害。"
 					]
 				}
 			],
@@ -1904,14 +1904,14 @@
 					"ENG_name": "Bite (Demon Only)",
 					"name": "啃咬（仅恶魔）",
 					"entries": [
-						"{@atkr m} {@hitYourSpellAttack 加值等于你的法术攻击加值}, 触及 5 尺。{@h}{@damage 1d12 + 3 + 召唤法术等级} 暗蚀伤害。"
+						"{@atkr m} {@hitYourSpellAttack 加值等于你的法术攻击加值}, 触及 5 尺。{@h}{@damage 1d12 + 3 + summonSpellLevel} 暗蚀伤害。"
 					]
 				},
 				{
 					"ENG_name": "Claws (Yugoloth Only)",
 					"name": "爪击（仅尤格罗斯魔）",
 					"entries": [
-						"{@atkr m} {@hitYourSpellAttack 加值等于你的法术攻击加值}, 触及 5 尺。 {@h}{@damage 1d8 + 3 + 召唤法术等级} 挥砍伤害。无论是否命中，攻击后灵魄可以立即传送至多30尺至一处其可见的未占据空间。"
+						"{@atkr m} {@hitYourSpellAttack 加值等于你的法术攻击加值}, 触及 5 尺。 {@h}{@damage 1d8 + 3 + summonSpellLevel} 挥砍伤害。无论是否命中，攻击后灵魄可以立即传送至多30尺至一处其可见的未占据空间。"
 					]
 				},
 				{

@@ -4032,7 +4032,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -4356,7 +4356,7 @@
 				13,
 				{
 					"ac": 16,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -4730,7 +4730,7 @@
 				12,
 				{
 					"ac": 15,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -6072,7 +6072,7 @@
 				15,
 				{
 					"ac": 18,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -7699,7 +7699,7 @@
 					"ac": 16,
 					"from": [
 						"{@item 鳞甲|PHB}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -8305,7 +8305,7 @@
 					"ac": 18,
 					"from": [
 						"{@item 链甲|PHB}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -8450,7 +8450,7 @@
 					"ac": 20,
 					"from": [
 						"{@item 板甲|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -11614,7 +11614,7 @@
 				14,
 				{
 					"ac": 17,
-					"condition": "{@spell 法师护甲}时",
+					"condition": "有{@spell 法师护甲}时",
 					"braces": true
 				}
 			],
@@ -15917,7 +15917,7 @@
 					"ac": 20,
 					"from": [
 						"{@item 板甲|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -21474,7 +21474,7 @@
 					"ac": 18,
 					"from": [
 						"{@item 胸甲|PHB}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -21551,7 +21551,7 @@
 					"ENG_name": "Longsword",
 					"name": "长剑",
 					"entries": [
-						"{@atk mw} 命中{@hit 7}，触及 5 尺，单一目标。{@h}8（{@damage 1d8 + 4}）点挥砍伤害，或双手使用时为9（{@damage 1d10 + 4}）点挥砍伤害。"
+						"{@atk mw} 命中{@hit 7}，触及5尺，单一目标。{@h}8（{@damage 1d8 + 4}）点挥砍伤害，或双手使用时为9（{@damage 1d10 + 4}）点挥砍伤害。"
 					]
 				},
 				{
@@ -21634,7 +21634,7 @@
 					"ac": 16,
 					"from": [
 						"{@item 链甲衫|phb}",
-						"{@item 盾牌|PHB}"
+						"{@item 盾牌|phb}"
 					]
 				}
 			],
@@ -24516,7 +24516,7 @@
 					"ENG_name": "Stab",
 					"name": "猛刺",
 					"entries": [
-						"{@atk mw} 命中{@hit 5}，触及 5 尺，单一目标。{@h}5（{@damage 1d4 + 3}）的穿刺伤害。"
+						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}5（{@damage 1d4 + 3}）穿刺伤害。"
 					]
 				}
 			],

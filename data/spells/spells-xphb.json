@@ -246,7 +246,7 @@
 				},
 				{
 					"ENG_name": "Change Appearance",
-					"name": "改变面容",
+					"name": "改头换面",
 					"type": "entries",
 					"entries": [
 						"你改变了自己的外貌。你可以自行设定自己的外观：包括身高、体重、面部细节、声线、头发长短、肤色以及（可能具有的）独特外貌特征。你可以让自己的外观形似其他种族的一员而你的任何数据都不会变化。你无法变为一个体型不同的生物，并且你的基础身体轮廓不会变化。例如，如果你两足行动，就不能变为四足生物。你可以在持续时间内以一个{@action 魔法|XPHB}动作改变这些外貌细节。"
@@ -327,7 +327,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"野兽"
+				"beast"
 			],
 			"miscTags": [
 				"SCT",
@@ -395,7 +395,7 @@
 				"charisma"
 			],
 			"affectsCreatureType": [
-				"野兽"
+				"beast"
 			],
 			"miscTags": [
 				"SGT"
@@ -506,7 +506,7 @@
 				}
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"PRM",
@@ -625,18 +625,18 @@
 				"若你移动时迫使受影响生物进入护罩内，则法术随之终止。"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"野兽",
-				"天族",
-				"龙",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"巨人",
-				"类人生物",
-				"怪兽",
-				"泥怪",
-				"植物"
+				"aberration",
+				"beast",
+				"celestial",
+				"dragon",
+				"elemental",
+				"fey",
+				"fiend",
+				"giant",
+				"humanoid",
+				"monstrosity",
+				"ooze",
+				"plant"
 			],
 			"areaTags": [
 				"S"
@@ -1399,8 +1399,8 @@
 				"charmed"
 			],
 			"affectsCreatureType": [
-				"野兽",
-				"植物"
+				"beast",
+				"plant"
 			],
 			"miscTags": [
 				"PRM"
@@ -2567,7 +2567,7 @@
 				"charisma"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"areaTags": [
 				"S"
@@ -2755,7 +2755,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"SCT",
@@ -5009,7 +5009,7 @@
 				}
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"PRM",
@@ -5146,7 +5146,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"SGT"
@@ -5705,12 +5705,12 @@
 				"此法术会被 1 尺厚的岩石、泥土或木头，1 寸厚的金属，或薄薄一层铅阻隔。"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"亡灵"
+				"aberration",
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend",
+				"undead"
 			],
 			"translator": "不全书"
 		},
@@ -6093,11 +6093,11 @@
 				"charisma"
 			],
 			"affectsCreatureType": [
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"亡灵"
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend",
+				"undead"
 			],
 			"miscTags": [
 				"SGT",
@@ -6497,7 +6497,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"野兽"
+				"beast"
 			],
 			"miscTags": [
 				"SGT"
@@ -6630,7 +6630,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"SGT"
@@ -8996,12 +8996,12 @@
 				"radiant"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"亡灵"
+				"aberration",
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend",
+				"undead"
 			],
 			"miscTags": [
 				"PIR",
@@ -9276,7 +9276,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"areaTags": [
 				"ST"
@@ -10581,12 +10581,12 @@
 				"thunder"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"亡灵"
+				"aberration",
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend",
+				"undead"
 			],
 			"miscTags": [
 				"LGT",
@@ -11288,7 +11288,7 @@
 				"wisdom"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"SCT",
@@ -12741,8 +12741,8 @@
 				"你点名或描述一种特定的野兽生物、植物 生物或非魔法植物。如果 5 里内存在该类生物或植物，你将知晓其中最近的个体与你的相对方位和距离。"
 			],
 			"affectsCreatureType": [
-				"野兽",
-				"植物"
+				"beast",
+				"plant"
 			],
 			"translator": "不全书"
 		},
@@ -13066,11 +13066,11 @@
 				"charisma"
 			],
 			"affectsCreatureType": [
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"亡灵"
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend",
+				"undead"
 			],
 			"miscTags": [
 				"SGT"
@@ -13130,7 +13130,7 @@
 				"charisma"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"SGT",
@@ -15383,10 +15383,10 @@
 				"charisma"
 			],
 			"affectsCreatureType": [
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔"
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend"
 			],
 			"miscTags": [
 				"SMN"
@@ -16442,12 +16442,12 @@
 				"法术结束前，你使触碰的一名自愿生物获得针对下述生物类型的防护：异怪、天族、元素、妖精、邪魔、亡灵。此防护提供下述几种增益。上述生物类型的生物对目标的攻击检定具有{@variantrule 劣势|XPHB}。目标不能被其附身，也不会因其陷入{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态。如果目标已经被具有上述生物类型的生物附身，或其{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态影响，目标后续进行的相关效应的豁免检定也将具有{@variantrule 优势|XPHB}。"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"天族",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"亡灵"
+				"aberration",
+				"celestial",
+				"elemental",
+				"fey",
+				"fiend",
+				"undead"
 			],
 			"miscTags": [
 				"ADV",
@@ -16593,19 +16593,19 @@
 				"死而复生是一个痛苦的体验。目标进行{@variantrule D20 检定|XPHB|D20 检定}时具有 -4 减值。目标每完成一次{@variantrule 长休|XPHB}，其减值就减少 1，直至减值变为 0。"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"野兽",
-				"天族",
-				"构装",
-				"龙",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"巨人",
-				"类人生物",
-				"怪兽",
-				"泥怪",
-				"植物"
+				"aberration",
+				"beast",
+				"celestial",
+				"construct",
+				"dragon",
+				"elemental",
+				"fey",
+				"fiend",
+				"giant",
+				"humanoid",
+				"monstrosity",
+				"ooze",
+				"plant"
 			],
 			"miscTags": [
 				"HL"
@@ -16982,7 +16982,7 @@
 				"若种族描述中提供了可选选项，则由被转生的生物做出选择，且其保留其前生记忆。目标保留原形的一切能力，不过其种族特质将以新种族的相应特质做更替。"
 			],
 			"affectsCreatureType": [
-				"类人生物"
+				"humanoid"
 			],
 			"miscTags": [
 				"HL",
@@ -17119,19 +17119,19 @@
 				"使用该法术复活一名已死去 365 日或更久的生物会使你耗费大量精力。在你完成一次{@variantrule 长休|XPHB}前，你将无法再施展任何法术，且此时你进行的一切{@variantrule D20 检定|XPHB|D20 检定}具有{@variantrule 劣势|XPHB}。"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"野兽",
-				"天族",
-				"构装",
-				"龙",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"巨人",
-				"类人生物",
-				"怪兽",
-				"泥怪",
-				"植物"
+				"aberration",
+				"beast",
+				"celestial",
+				"construct",
+				"dragon",
+				"elemental",
+				"fey",
+				"fiend",
+				"giant",
+				"humanoid",
+				"monstrosity",
+				"ooze",
+				"plant"
 			],
 			"miscTags": [
 				"HL"
@@ -18368,8 +18368,8 @@
 				"拟像会一直持续到其{@variantrule 生命值|XPHB}降至0为止，在生命值降至0时它会变回冰雪并立刻融化。再次施展此法术时，任何你已用此法术创造出来的拟像都会立刻被摧毁。"
 			],
 			"affectsCreatureType": [
-				"野兽",
-				"类人生物"
+				"beast",
+				"humanoid"
 			],
 			"areaTags": [
 				"ST"
@@ -18715,7 +18715,7 @@
 				"大多数野兽在谈及和生存与伙伴无关的话题时能说的很少，但至少，一只野兽能够给你提供周遭的地点和怪物的情报，包括任何它们近一日内察觉到过的东西。"
 			],
 			"affectsCreatureType": [
-				"野兽"
+				"beast"
 			],
 			"hasFluffImages": true,
 			"translator": "不全书"
@@ -18767,19 +18767,19 @@
 				"在法术终止前，你可以向尸体提出最多五个问题。尸体的知识和它讲述的语言仅限于其生前所知。回答通常是简短，含糊或重复的语句，而且如果你对尸体抱有敌意或者尸体认为你是其敌人，它也不是一定要给你正确的答复。该法术并不能让该生物的灵魂返回其身体中，只是活化了其精神。因此，该尸体不能认知新的信息，不能理解它死后发生的任何事情，也不能对未来的事件作出猜测。"
 			],
 			"affectsCreatureType": [
-				"异怪",
-				"野兽",
-				"天族",
-				"构装",
-				"龙",
-				"元素生物",
-				"妖精",
-				"邪魔",
-				"巨人",
-				"类人生物",
-				"怪兽",
-				"泥怪",
-				"植物"
+				"aberration",
+				"beast",
+				"celestial",
+				"construct",
+				"dragon",
+				"elemental",
+				"fey",
+				"fiend",
+				"giant",
+				"humanoid",
+				"monstrosity",
+				"ooze",
+				"plant"
 			],
 			"translator": "不全书"
 		},
@@ -18825,7 +18825,7 @@
 				"如果法术区域内有一个植物生物，你可以如同有共同语言一般与其交流。"
 			],
 			"affectsCreatureType": [
-				"植物"
+				"plant"
 			],
 			"miscTags": [
 				"DFT"
