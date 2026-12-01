@@ -20,6 +20,7 @@
 				"圣武士"
 			],
 			"source": "WoW",
+			"page": 11,
 			"reskinOf": [
 				"圣武士|XPHB"
 			],
@@ -35,7 +36,7 @@
 						"with": "class=死亡骑士",
 						"flags": "i",
 						"props": [
-							"列标签"
+							"colLabels"
 						],
 						"tagInsensitive": true
 					}
@@ -116,6 +117,7 @@
 			"source": "WoW",
 			"className": "死亡骑士",
 			"classSource": "WoW",
+			"page": 12,
 			"edition": "one",
 			"additionalSpells": [
 				{
@@ -214,6 +216,7 @@
 			"ENG_name": "Death Coil",
 			"name": "死亡缠绕",
 			"source": "WoW",
+			"page": 12,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"level": 1,
@@ -229,6 +232,7 @@
 			"ENG_name": "Runic Smite",
 			"name": "符文圣击",
 			"source": "WoW",
+			"page": 12,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"level": 2,
@@ -242,6 +246,7 @@
 			"ENG_name": "Death Knight Subclass",
 			"name": "死亡骑士子职",
 			"source": "WoW",
+			"page": 12,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"level": 3,
@@ -254,6 +259,7 @@
 			"ENG_name": "Faithful Steed",
 			"name": "信实坐骑",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"level": 5,
@@ -276,6 +282,7 @@
 			"ENG_name": "Runic Strikes",
 			"name": "符文之击",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"level": 11,
@@ -289,6 +296,7 @@
 			"ENG_name": "Improved Death Coil",
 			"name": "强化死亡缠绕",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"level": 14,
@@ -304,6 +312,7 @@
 			"ENG_name": "Oath of the Ebon Blade",
 			"name": "黑锋之誓",
 			"source": "WoW",
+			"page": 12,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",
@@ -331,6 +340,7 @@
 			"ENG_name": "Oath of the Ebon Blade Spells",
 			"name": "黑锋之誓法术",
 			"source": "WoW",
+			"page": 12,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",
@@ -358,23 +368,23 @@
 					"rows": [
 						[
 							"3",
-							"{@spell 死亡之握|WoW|死亡之握}",
-							"{@spell 吸血鬼之血|WoW|吸血鬼之血}",
-							"{@spell 寒冰锁链|WoW|寒冰锁链}",
-							"{@spell 天灾打击|WoW|天灾打击}"
+							"{@spell 死亡之握|WoW}",
+							"{@spell 吸血鬼之血|WoW}",
+							"{@spell 寒冰锁链|WoW}",
+							"{@spell 天灾打击|WoW}"
 						],
 						[
 							"5",
-							"{@spell 枯萎凋零|WoW|枯萎凋零}",
+							"{@spell 枯萎凋零|WoW}",
 							"{@spell 灵体武器|XPHB}",
-							"{@spell 冰霜之镰|WoW|冰霜之镰}",
+							"{@spell 冰霜之镰|WoW}",
 							"{@spell 衰弱射线|XPHB}"
 						],
 						[
 							"9",
 							"{@spell 亡灵召唤术|XPHB}",
-							"{@spell 吸血打击|WoW|吸血打击}",
-							"{@spell 冷酷严冬|WoW|冷酷严冬}",
+							"{@spell 吸血打击|WoW}",
+							"{@spell 冷酷严冬|WoW}",
 							"{@spell 降咒|XPHB}"
 						],
 						[
@@ -387,7 +397,7 @@
 						[
 							"17",
 							"{@spell 原力法阵|XPHB}",
-							"{@spell 白骨风暴|WoW|白骨风暴}",
+							"{@spell 白骨风暴|WoW}",
 							"{@spell 寒冰锥|XPHB}",
 							"{@spell 疫病术|XPHB}"
 						]
@@ -400,6 +410,7 @@
 			"ENG_name": "Runeforging",
 			"name": "符文熔铸",
 			"source": "WoW",
+			"page": 12,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",
@@ -438,6 +449,7 @@
 			"ENG_name": "Runic Power",
 			"name": "符文能量",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",
@@ -480,6 +492,7 @@
 			"ENG_name": "Aura of Deathly Endurance",
 			"name": "死寂坚忍灵光",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",
@@ -495,6 +508,7 @@
 			"ENG_name": "Runic Mastery",
 			"name": "符文精通",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",
@@ -534,6 +548,7 @@
 			"ENG_name": "Aspect of the Horsemen",
 			"name": "四骑士之相",
 			"source": "WoW",
+			"page": 13,
 			"className": "死亡骑士",
 			"classSource": "WoW",
 			"subclassShortName": "黑锋",

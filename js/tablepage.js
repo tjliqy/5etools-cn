@@ -163,7 +163,7 @@ export class TableListPage extends ListPage {
 			const hash = UrlUtil.autoEncodeHash(ent);
 			const ENG_hash = UrlUtil.autoEncodeEngHash(data);
 
-			const ele = veT`<div class="ve-lst__row ve-flex-col">
+			const fnGetEle = () => veT`<div class="ve-lst__row ve-flex-col">
 				<a href="#${hash}" class="ve-lst__row-border ve-lst__row-inner">${displayName}</a>
 			</div>`
 				.vee.onn("contextmenu", evt => this._openContextMenu(evt, this._listMetas[headerId].list, listItem))
@@ -171,7 +171,7 @@ export class TableListPage extends ListPage {
 
 			const listItem = new ListItem({
 				id: i,
-				ele,
+				fnGetEle,
 				name: displayName,
 				values: {},
 				data: {
@@ -256,7 +256,7 @@ export class TableListPage extends ListPage {
 
 		const entry = row.resultAttitude
 			.replace(/{@dice (?<text>[^}]+)}/g, (...m) => {
-				const [rollText, displayText] = Renderer.splitTagByPipe(m.last().text);
+				const [rollText, displayText] = Renderer.splitTagByPipe(m.at(-1).text);
 				diceTagMetas.push({rollText, displayText});
 
 				const res = doRoll(rollText);

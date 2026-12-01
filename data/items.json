@@ -342,7 +342,7 @@
 		},
 		{
 			"ENG_name": "+1 Wraps of Unarmed Power",
-			"name": "+1 神功绑带",
+			"name": "+1 神威绑带",
 			"source": "XDMG",
 			"page": 325,
 			"rarity": "uncommon",
@@ -362,11 +362,11 @@
 		},
 		{
 			"ENG_name": "+1 Wraps of Unarmed Prowess",
-			"name": "+1 神功绑带",
+			"name": "+1 神威绑带",
 			"source": "BMT",
 			"page": 69,
 			"reprintedAs": [
-				"+1 神功绑带|XDMG"
+				"+1 神威绑带|XDMG"
 			],
 			"rarity": "uncommon",
 			"wondrous": true,
@@ -706,7 +706,7 @@
 		},
 		{
 			"ENG_name": "+2 Wraps of Unarmed Power",
-			"name": "+2 神功绑带",
+			"name": "+2 神威绑带",
 			"source": "XDMG",
 			"page": 325,
 			"rarity": "rare",
@@ -726,11 +726,11 @@
 		},
 		{
 			"ENG_name": "+2 Wraps of Unarmed Prowess",
-			"name": "+2 神功绑带",
+			"name": "+2 神威绑带",
 			"source": "BMT",
 			"page": 69,
 			"reprintedAs": [
-				"+2 神功绑带|XDMG"
+				"+2 神威绑带|XDMG"
 			],
 			"rarity": "rare",
 			"wondrous": true,
@@ -1063,7 +1063,7 @@
 		},
 		{
 			"ENG_name": "+3 Wraps of Unarmed Power",
-			"name": "+3 神功绑带",
+			"name": "+3 神威绑带",
 			"source": "XDMG",
 			"page": 325,
 			"rarity": "very rare",
@@ -1080,11 +1080,11 @@
 		},
 		{
 			"ENG_name": "+3 Wraps of Unarmed Prowess",
-			"name": "+3 神功绑带",
+			"name": "+3 神威绑带",
 			"source": "BMT",
 			"page": 69,
 			"reprintedAs": [
-				"+3 神功绑带|XDMG"
+				"+3 神威绑带|XDMG"
 			],
 			"rarity": "very rare",
 			"wondrous": true,
@@ -2267,6 +2267,10 @@
 			"name": "外表护符",
 			"source": "CoA",
 			"page": 267,
+			"conditionImmune": [
+				"frightened",
+				"poisoned"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -2560,6 +2564,9 @@
 			"name": "炼狱护符",
 			"source": "CoA",
 			"page": 273,
+			"resist": [
+				"cold"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -3390,6 +3397,16 @@
 			"srd52": true,
 			"basicRules2024": true,
 			"baseItem": "板甲|xphb",
+			"immune": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
+			"resist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
 			"rarity": "legendary",
 			"reqAttune": true,
 			"weight": 65,
@@ -6174,6 +6191,9 @@
 			"name": "战争符文之旗",
 			"source": "SKT",
 			"page": 233,
+			"conditionImmune": [
+				"frightened"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -8048,6 +8068,10 @@
 			"type": "G",
 			"source": "EGW",
 			"page": 152,
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "none",
 			"value": 30000,
 			"entries": [
@@ -8125,6 +8149,10 @@
 				"黑刃|XDMG"
 			],
 			"baseItem": "巨剑|phb",
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "legendary",
 			"reqAttune": "需非守序阵营",
 			"reqAttuneTags": [
@@ -8208,6 +8236,10 @@
 			"source": "XDMG",
 			"page": 236,
 			"baseItem": "巨剑|xphb",
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"sentient": true,
@@ -8721,6 +8753,10 @@
 			"source": "WDMM",
 			"page": 310,
 			"scfType": "arcane",
+			"resist": [
+				"fire",
+				"lightning"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"focus": [
@@ -8816,6 +8852,12 @@
 			"type": "G",
 			"source": "EGW",
 			"page": 152,
+			"vulnerable": [
+				"psychic"
+			],
+			"conditionImmune": [
+				"frightened"
+			],
 			"rarity": "none",
 			"value": 20000,
 			"entries": [
@@ -9600,6 +9642,13 @@
 			"name": "崇善之书",
 			"source": "XDMG",
 			"page": 237,
+			"resist": [
+				"psychic"
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -9626,7 +9675,7 @@
 					"name": "神圣感知",
 					"type": "entries",
 					"entries": [
-						"在你花费了必要的时间阅读和研究这本书之后，你的力量值增加了2点，最高不超过24点。你不能从这本书中获得超过一次的好处。"
+						"在你花费了必要的时间阅读和研究这本书之后，你的感知值增加2点，最高不超过24点。你不能从这本书中获得超过一次的好处。"
 					]
 				},
 				{
@@ -9802,6 +9851,9 @@
 			"name": "秽暗之书",
 			"source": "XDMG",
 			"page": 238,
+			"conditionImmune": [
+				"exhaustion"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -9973,6 +10025,10 @@
 					}
 				}
 			},
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"hasFluffImages": true
 		},
 		{
@@ -10639,6 +10695,9 @@
 				"TftYP-ToH",
 				"TftYP-TSC",
 				"TftYP-WPM"
+			],
+			"conditionImmune": [
+				"petrified"
 			],
 			"rarity": "very rare",
 			"reqAttune": true,
@@ -11912,7 +11971,8 @@
 			"basicRules2024": true,
 			"otherSources": [
 				{
-					"source": "WoW"
+					"source": "WoW",
+					"page": 104
 				}
 			],
 			"rarity": "none",
@@ -12253,6 +12313,9 @@
 			"source": "CoA",
 			"page": 267,
 			"baseItem": "三叉戟|PHB",
+			"vulnerable": [
+				"radiant"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"curse": true,
@@ -13073,6 +13136,7 @@
 			"name": "塞纳里奥作战角鹰兽",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 127,
 			"rarity": "none",
 			"value": 200000,
 			"entries": [
@@ -15779,6 +15843,9 @@
 			"name": "角之王冠",
 			"source": "FRAiF",
 			"page": 243,
+			"immune": [
+				"necrotic"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -22293,6 +22360,7 @@
 			"name": "恐狼",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 75000,
 			"carryingCapacity": 510,
@@ -22967,7 +23035,8 @@
 			"basicRules2024": true,
 			"otherSources": [
 				{
-					"source": "WoW"
+					"source": "WoW",
+					"page": 104
 				}
 			],
 			"rarity": "none",
@@ -23353,6 +23422,9 @@
 			"type": "OTH",
 			"source": "ERLW",
 			"page": 244,
+			"conditionImmune": [
+				"frightened"
+			],
 			"rarity": "none",
 			"entries": [
 				"梦百合精华是一种具有精神活性的液体，闻起来和尝起来都像你最喜欢的饮料；它是一种产自萨洛纳的鸦片。最初在终末战争期间进口来帮助控制疼痛，它现在是萨恩最常见的滥用物质。虽然梦百合用于医疗目的并不违法，但它被课以重税，因此大多数梦百合被走私进来并在黑市上出售。梦百合毒窟在下层区中随处可见。食用梦百合会导致迷惘的欣快感，并带来对疼痛的显著抵抗。受到梦百合影响的生物{@condition 中毒}1小时。当以这种方式{@condition 中毒}时，该生物对恐惧免疫，当它的生命值第一次降为0而没有被直接杀死时，它的生命值反而降为1。一剂梦百合的价格约为1 gp，如果通过合法渠道购买，价格可高达该价格的10倍。然而，这种药物有许多品种，其持续时间或价格可能会相应地有所不同。"
@@ -24590,6 +24662,7 @@
 			"name": "雷象",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 40000,
 			"carryingCapacity": 510,
@@ -24691,6 +24764,21 @@
 			"type": "SCF",
 			"source": "TCE",
 			"page": 127,
+			"resist": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"rarity": "rare",
 			"reqAttune": "由术士",
 			"reqAttuneTags": [
@@ -27751,7 +27839,7 @@
 		},
 		{
 			"ENG_name": "Figurine of Wondrous Power (Jeweled Panther)",
-			"name": "奇妙雕像（镶宝石黑豹）",
+			"name": "异能塑像（镶宝石黑豹）",
 			"source": "WoW",
 			"page": 108,
 			"rarity": "rare",
@@ -28988,6 +29076,7 @@
 			"name": "飞行器",
 			"type": "AIR|XPHB",
 			"source": "WoW",
+			"page": 105,
 			"rarity": "none",
 			"crew": 1,
 			"vehAc": 19,
@@ -29515,6 +29604,7 @@
 			"name": "燃料",
 			"type": "G|XPHB",
 			"source": "WoW",
+			"page": 103,
 			"rarity": "none",
 			"weight": 10,
 			"value": 100,
@@ -29831,6 +29921,10 @@
 			"name": "狂暴护手",
 			"source": "CoA",
 			"page": 268,
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "rare",
 			"reqAttune": "由吟游诗人、术士、魔契师或法师",
 			"reqAttuneTags": [
@@ -30131,6 +30225,11 @@
 			"name": "鬼步刺青",
 			"source": "TCE",
 			"page": 128,
+			"resist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
 			"conditionImmune": [
 				"grappled",
 				"restrained"
@@ -30176,6 +30275,7 @@
 			"name": "巨山羊",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 40000,
 			"carryingCapacity": 510,
@@ -30190,12 +30290,13 @@
 			"name": "巨鬣狗",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 75000,
 			"carryingCapacity": 480,
 			"entries": [
 				"使用{@creature 巨鬣狗|XMM}的数据卡。",
-				"{@b 先决条件：}在{@book 热砂财团|WoW|4|Steamwheedle Cartel}声望 10+。"
+				"{@b 先决条件：}在{@book Steamwheedle Cartel|WoW|4|Steamwheedle Cartel}声望 10+。"
 			],
 			"translator": "Kiwee"
 		},
@@ -30204,6 +30305,7 @@
 			"name": "巨海马",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 100000,
 			"carryingCapacity": 450,
@@ -30562,6 +30664,9 @@
 			"name": "荧光符文颜料",
 			"source": "BGG",
 			"page": 112,
+			"conditionImmune": [
+				"prone"
+			],
 			"rarity": "rare",
 			"wondrous": true,
 			"entries": [
@@ -30635,6 +30740,7 @@
 			"ENG_name": "Gnomeregan Engineering Device",
 			"name": "诺莫瑞根工程装置",
 			"source": "WoW",
+			"page": 119,
 			"_copy": {
 				"ENG_name": "Wand of Wonder",
 				"name": "惊异魔杖",
@@ -30698,6 +30804,7 @@
 			"name": "地精三轮摩托",
 			"type": "VEH|XPHB",
 			"source": "WoW",
+			"page": 105,
 			"rarity": "none",
 			"value": 40000,
 			"crew": 1,
@@ -32074,6 +32181,7 @@
 			"name": "狮鹫",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 200000,
 			"carryingCapacity": 540,
@@ -33272,6 +33380,7 @@
 			"name": "陆行鸟",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 15000,
 			"carryingCapacity": 420,
@@ -36835,6 +36944,13 @@
 			"source": "CoA",
 			"page": 268,
 			"baseItem": "板甲|PHB",
+			"vulnerable": [
+				"force",
+				"lightning",
+				"psychic",
+				"radiant",
+				"thunder"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"curse": true,
@@ -38317,7 +38433,7 @@
 			"hasRefs": true,
 			"entries": [
 				"{#itemEntry 艾恩石|XDMG}",
-				"在这颗具有红蓝双色大理石花纹的球形艾恩石环绕在你头顶期间，你的智力属性增加2，至多为20。"
+				"在这颗具有红蓝双色大理石花纹的球形艾恩石环绕在你头顶期间，你的智力属性增加2，最多增加至20。"
 			],
 			"lootTables": [
 				"奥秘 - 极珍稀|XDMG"
@@ -40707,6 +40823,7 @@
 			"name": "科多兽",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 10000,
 			"carryingCapacity": 450,
@@ -43163,6 +43280,9 @@
 				},
 				"translator": "皮卡丘等"
 			},
+			"resist": [
+				"poison"
+			],
 			"bonusWeapon": "+2",
 			"hasFluffImages": true,
 			"translator": "皮卡丘等"
@@ -43174,10 +43294,6 @@
 			"source": "EGW",
 			"page": 276,
 			"baseItem": "硬头锤|PHB",
-			"resist": [
-				"fire",
-				"poison"
-			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"sentient": true,
@@ -43280,6 +43396,10 @@
 				},
 				"translator": "皮卡丘等"
 			},
+			"resist": [
+				"fire",
+				"poison"
+			],
 			"bonusWeapon": "+3",
 			"hasFluffImages": true,
 			"translator": "皮卡丘等"
@@ -43311,6 +43431,21 @@
 			"type": "OTH",
 			"source": "WDMM",
 			"page": 103,
+			"immune": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"rarity": "very rare",
 			"reqAttune": "由类人生物",
 			"reqAttuneTags": [
@@ -44555,6 +44690,7 @@
 			"name": "机械路霸",
 			"type": "VEH|XPHB",
 			"source": "WoW",
+			"page": 105,
 			"rarity": "none",
 			"value": 400000,
 			"crew": 1,
@@ -44576,6 +44712,7 @@
 			"name": "机械陆行鸟",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 45000,
 			"carryingCapacity": 420,
@@ -44748,6 +44885,7 @@
 			"name": "机械师的摩托车",
 			"type": "VEH|XPHB",
 			"source": "WoW",
+			"page": 105,
 			"rarity": "none",
 			"value": 400000,
 			"crew": 1,
@@ -45738,7 +45876,6 @@
 			"page": 14,
 			"resist": [
 				"bludgeoning",
-				"force",
 				"piercing",
 				"slashing"
 			],
@@ -47399,6 +47536,7 @@
 			"name": "夜刃豹",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 75000,
 			"carryingCapacity": 510,
@@ -47490,6 +47628,11 @@
 			"name": "雨云宝冠",
 			"source": "BGG",
 			"page": 114,
+			"resist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -47742,6 +47885,9 @@
 			"source": "BGDIA",
 			"page": 224,
 			"baseItem": "板甲|phb",
+			"resist": [
+				"poison"
+			],
 			"rarity": "legendary",
 			"weight": 65,
 			"ac": 18,
@@ -49110,8 +49256,7 @@
 			"page": 224,
 			"baseItem": "巨斧|phb",
 			"conditionImmune": [
-				"frightened",
-				"incapacitated"
+				"frightened"
 			],
 			"rarity": "legendary",
 			"reqAttune": "由善良阵营的矮人、战士或圣武士",
@@ -49762,6 +49907,7 @@
 			"name": "熊猫人龙龟",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 50000,
 			"carryingCapacity": 480,
@@ -50254,6 +50400,9 @@
 			"reprintedAs": [
 				"保健护符|XDMG"
 			],
+			"conditionImmune": [
+				"disease"
+			],
 			"tier": "次要",
 			"rarity": "uncommon",
 			"wondrous": true,
@@ -50333,6 +50482,9 @@
 			"basicRules2024": true,
 			"immune": [
 				"poison"
+			],
+			"conditionImmune": [
+				"poisoned"
 			],
 			"rarity": "rare",
 			"reqAttune": true,
@@ -50924,6 +51076,9 @@
 			"name": "火焰抗性魔篷",
 			"source": "OotA",
 			"page": 222,
+			"resist": [
+				"fire"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -51233,6 +51388,9 @@
 			"name": "铂金围巾",
 			"source": "FTD",
 			"page": 24,
+			"immune": [
+				"radiant"
+			],
 			"rarity": "legendary",
 			"reqAttune": true,
 			"wondrous": true,
@@ -56870,6 +57028,7 @@
 			"name": "迅猛龙",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 100000,
 			"carryingCapacity": 570,
@@ -57404,7 +57563,8 @@
 			"basicRules2024": true,
 			"otherSources": [
 				{
-					"source": "WoW"
+					"source": "WoW",
+					"page": 104
 				}
 			],
 			"rarity": "none",
@@ -58054,9 +58214,6 @@
 			"srd52": true,
 			"basicRules2024": true,
 			"immune": [
-				"fire"
-			],
-			"resist": [
 				"fire"
 			],
 			"rarity": "legendary",
@@ -59843,9 +60000,6 @@
 			"page": 296,
 			"srd52": true,
 			"basicRules2024": true,
-			"resist": [
-				"cold"
-			],
 			"rarity": "uncommon",
 			"reqAttune": true,
 			"entries": [
@@ -63539,6 +63693,10 @@
 			"source": "CoA",
 			"page": 275,
 			"baseItem": "鞭子|PHB",
+			"resist": [
+				"necrotic",
+				"radiant"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"weight": 3,
@@ -65991,6 +66149,9 @@
 			"type": "S",
 			"source": "BGDIA",
 			"page": 225,
+			"resist": [
+				"fire"
+			],
 			"rarity": "legendary",
 			"reqAttune": true,
 			"sentient": true,
@@ -71047,6 +71208,10 @@
 			"type": "M|XPHB",
 			"source": "WoW",
 			"page": 112,
+			"resist": [
+				"necrotic",
+				"radiant"
+			],
 			"rarity": "legendary",
 			"reqAttune": "由牧师",
 			"reqAttuneTags": [
@@ -72487,7 +72652,9 @@
 			"source": "AUD",
 			"page": 120,
 			"resist": [
-				"necrotic"
+				"cold",
+				"necrotic",
+				"psychic"
 			],
 			"rarity": "legendary",
 			"reqAttune": true,
@@ -73163,6 +73330,7 @@
 			"ENG_name": "Steamwheedle Apparatus",
 			"name": "热砂港器械",
 			"source": "WoW",
+			"page": 131,
 			"_copy": {
 				"ENG_name": "Apparatus of Kwalish",
 				"name": "夸力许装置",
@@ -73858,6 +74026,10 @@
 			"name": "风暴腰带（休眠）",
 			"source": "EGW",
 			"page": 273,
+			"immune": [
+				"lightning",
+				"thunder"
+			],
 			"resist": [
 				"lightning",
 				"thunder"
@@ -74965,6 +75137,9 @@
 			"source": "XDMG",
 			"page": 313,
 			"baseItem": "长剑|xphb",
+			"resist": [
+				"necrotic"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"sentient": true,
@@ -75483,6 +75658,7 @@
 			"name": "塔布羊",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 15000,
 			"carryingCapacity": 480,
@@ -75982,6 +76158,13 @@
 			"name": "达夫纳之牙",
 			"source": "TCE",
 			"page": 135,
+			"immune": [
+				"fire",
+				"lightning"
+			],
+			"vulnerable": [
+				"thunder"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -76605,6 +76788,21 @@
 			"name": "疯卢姆的地狱机器",
 			"source": "IMR",
 			"page": 96,
+			"immune": [
+				"poison"
+			],
+			"resist": [
+				"fire",
+				"necrotic"
+			],
+			"vulnerable": [
+				"radiant"
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened",
+				"poisoned"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -82804,7 +83002,7 @@
 				},
 				{
 					"ENG_name": "Call Undead",
-					"name": "唤起不死生物",
+					"name": "唤起亡灵",
 					"type": "entries",
 					"entries": [
 						"持握此魔杖期间，你可以用一个动作来召唤{@creature 骷髅||骷髅们}和{@creature 丧尸||丧尸们}，召唤数量由你能分配的500点生命值决定，每个亡灵拥有平均生命值。这些亡灵会从地面魔法般地升起，或以其他方式在你周围300尺内的无人空间形成，并服从你的命令直到被摧毁或次日黎明，届时它们会坍塌成无生命的骸骨和腐烂尸体堆。一旦你使用了魔杖的这一属性，直到次日黎明前都无法再次使用。",
@@ -82967,7 +83165,7 @@
 				"奥喀斯与受其祝福的追随者与魔杖维持同调期间，他们施展以上每个法术的充能消耗降低2（最低为0）。",
 				{
 					"ENG_name": "Call Undead",
-					"name": "唤起不死生物",
+					"name": "唤起亡灵",
 					"type": "entries",
 					"entries": [
 						"持握魔杖期间，你能够以{@action 魔法|XPHB}动作咒唤15只{@creature 丧尸|XMM|丧尸们}和15具{@creature 骷髅|XMM|骷髅们} ，这些亡灵将魔法的自地面中升起或在你300尺内的未占据空间中生成，它们将服从你的命令，它们被摧毁或次日黎明时，它们会倒塌为一堆无生命的骨头和腐尸。该词条一经使用，直至次日黎明你都无法再次使用。",
@@ -83955,6 +84153,7 @@
 			"name": "战马",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 40000,
 			"carryingCapacity": 540,
@@ -83983,6 +84182,7 @@
 			"name": "骷髅战马",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 50000,
 			"carryingCapacity": 540,
@@ -85370,6 +85570,7 @@
 			"name": "双足飞龙",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 200000,
 			"carryingCapacity": 450,
@@ -85657,6 +85858,15 @@
 			"page": 27,
 			"baseItem": "硬头锤|phb",
 			"typeAlt": "M",
+			"vulnerable": [
+				"lightning"
+			],
+			"conditionImmune": [
+				"blinded",
+				"deafened",
+				"petrified",
+				"stunned"
+			],
 			"rarity": "legendary",
 			"reqAttune": "由神秘人物光先生或他亲自挑选的继任者",
 			"sentient": true,
@@ -86138,6 +86348,13 @@
 			"name": "灭龙拳",
 			"source": "BGG",
 			"page": 117,
+			"resist": [
+				"acid",
+				"cold",
+				"fire",
+				"lightning",
+				"poison"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -86552,6 +86769,7 @@
 			"name": "斑马兽",
 			"type": "MNT|XPHB",
 			"source": "WoW",
+			"page": 104,
 			"rarity": "none",
 			"value": 20000,
 			"carryingCapacity": 480,
@@ -91713,16 +91931,16 @@
 			"rarity": "varies",
 			"wondrous": true,
 			"items": [
-				"+1 神功绑带|XDMG",
-				"+2 神功绑带|XDMG",
-				"+3 神功绑带|XDMG"
+				"+1 神威绑带|XDMG",
+				"+2 神威绑带|XDMG",
+				"+3 神威绑带|XDMG"
 			],
 			"hasFluffImages": true,
 			"translator": "Amethyst Dragonlord（可以这很方）等"
 		},
 		{
 			"ENG_name": "Wraps of Unarmed Prowess",
-			"name": "神功绑带",
+			"name": "神威绑带",
 			"source": "BMT",
 			"page": 69,
 			"reprintedAs": [
@@ -91731,9 +91949,9 @@
 			"rarity": "uncommon",
 			"wondrous": true,
 			"items": [
-				"+1 神功绑带|BMT",
-				"+2 神功绑带|BMT",
-				"+3 神功绑带|BMT"
+				"+1 神威绑带|BMT",
+				"+2 神威绑带|BMT",
+				"+3 神威绑带|BMT"
 			]
 		},
 		{

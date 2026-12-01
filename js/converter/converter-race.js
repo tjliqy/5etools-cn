@@ -91,7 +91,7 @@ export class ConverterRace extends ConverterFeatureBase {
 		const nextLineMeta = state.getNextLineMeta();
 
 		if (
-			new RegExp(`^${name.escapeRegexp()} (?:Traits|特[质性])$`).test(nextLineMeta.nxtLine.trim())
+			new RegExp(`^${RegExp.escape(name)} (?:Traits|特[质性])$`).test(nextLineMeta.nxtLine.trim())
 		) {
 			state.ixToConvert = nextLineMeta.ixToConvertNext;
 		}
@@ -175,11 +175,11 @@ export class ConverterRace extends ConverterFeatureBase {
 		}
 
 		if (ConverterUtilsMarkdown.isListItem(state.curLine)) {
-			if (state.stack.last()?.type !== "list") {
+			if (state.stack.at(-1)?.type !== "list") {
 				const lst = {type: "list", items: []};
 
 				if (state.stack.length) {
-					state.stack.last().entries.push(lst);
+					state.stack.at(-1).entries.push(lst);
 					state.stack.push(lst);
 				} else {
 					state.entity.entries.push(lst);
@@ -190,26 +190,26 @@ export class ConverterRace extends ConverterFeatureBase {
 			state.curLine = ConverterUtilsMarkdown.getNoLeadingListSymbol(state.curLine);
 
 			if (ConverterUtilsMarkdown.isInlineHeader(state.curLine)) {
-				state.stack.last().style = "list-hang-notitle";
+				state.stack.at(-1).style = "list-hang-notitle";
 
 				const nxt = {type: "item", name: "", entry: ""};
 
-				state.stack.last().items.push(nxt);
+				state.stack.at(-1).items.push(nxt);
 
 				const [name, text] = ConverterUtilsMarkdown.getCleanTraitText(state.curLine);
 				nxt.name = name;
 				nxt.entry = ConverterUtilsMarkdown.getNoLeadingSymbols(text);
 			} else {
-				state.stack.last().items.push(ConverterUtilsMarkdown.getNoLeadingSymbols(state.curLine));
+				state.stack.at(-1).items.push(ConverterUtilsMarkdown.getNoLeadingSymbols(state.curLine));
 			}
 
 			return;
 		}
 
-		while (state.stack.length && state.stack.last().type === "list") state.stack.pop();
+		while (state.stack.length && state.stack.at(-1).type === "list") state.stack.pop();
 
 		if (state.stack.length) {
-			state.stack.last().entries.push(ConverterUtilsMarkdown.getNoLeadingSymbols(state.curLine));
+			state.stack.at(-1).entries.push(ConverterUtilsMarkdown.getNoLeadingSymbols(state.curLine));
 			return;
 		}
 
@@ -515,17 +515,17 @@ export class ConverterRace extends ConverterFeatureBase {
 			})
 			.trim()
 			.replace(this._RE_CREATURE_TYPES, (...m) => {
-				types.push(m.last().type.toLowerCase());
+				types.push(m.at(-1).type.toLowerCase());
 				return "";
 			})
 			.trim()
 			.replace(/You are also considered an? (?<tag>[-a-z]+) for any prerequisite or effect that requires you to be an? \k<tag>\./, (...m) => {
-				race.creatureTypeTags = [m.last().tag.toLowerCase()];
+				race.creatureTypeTags = [m.at(-1).tag.toLowerCase()];
 				isSimple = false;
 				return "";
 			})
 			.replace(/如果有任何[前提|先决条件]或效[果应]需要你作为(?:一个)?(?<tag>.+)[,，]你也被视[作为]\k<tag>[.。]/, (...m) => {
-				race.creatureTypeTags = [m.last().tag.toLowerCase()];
+				race.creatureTypeTags = [m.at(-1).tag.toLowerCase()];
 				isSimple = false;
 				return "";
 			})

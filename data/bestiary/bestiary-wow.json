@@ -1,5 +1,8 @@
 {
 	"_meta": {
+		"internalCopies": [
+			"monster"
+		],
 		"otherSources": {
 			"monster": {
 				"XMM": "WoW",
@@ -1721,6 +1724,7 @@
 				"typeHidden": true
 			},
 			"source": "WoW",
+			"page": 24,
 			"size": [
 				"L"
 			],
@@ -3475,6 +3479,7 @@
 				"typeHidden": true
 			},
 			"source": "WoW",
+			"page": 24,
 			"size": [
 				"M"
 			],
@@ -4140,6 +4145,7 @@
 				]
 			},
 			"source": "WoW",
+			"page": 227,
 			"size": [
 				"T"
 			],
@@ -4389,6 +4395,7 @@
 				]
 			},
 			"source": "WoW",
+			"page": 228,
 			"size": [
 				"M"
 			],
@@ -6955,6 +6962,7 @@
 			"name": "地狱火",
 			"type": "construct",
 			"source": "WoW",
+			"page": 233,
 			"size": [
 				"H"
 			],
@@ -10087,6 +10095,56 @@
 			"translator": "Kiwee"
 		},
 		{
+			"ENG_name": "Onyxia",
+			"name": "奥妮克希亚",
+			"isNpc": true,
+			"isNamedCreature": true,
+			"source": "WoW",
+			"page": 196,
+			"_copy": {
+				"ENG_name": "Black Dragonflight Dragon",
+				"name": "黑龙军团巨龙",
+				"source": "WoW",
+				"_mod": {
+					"*": {
+						"mode": "replaceTxt",
+						"replace": "龙",
+						"with": "奥妮克希亚",
+						"flags": "i"
+					},
+					"trait": {
+						"mode": "replaceArr",
+						"replace": "传奇抗性（4/日）",
+						"items": {
+							"ENG_name": "Legendary Resistance (4/Day, or 5/Day in Lair)",
+							"name": "传奇抗性（4/日，或巢穴内5/日）",
+							"entries": [
+								"如果奥妮克希亚豁免失败，她可以选择改为成功。"
+							]
+						}
+					},
+					"legendary": {
+						"mode": "replaceArr",
+						"replace": "猛扑",
+						"items": {
+							"ENG_name": "Tail Swipe",
+							"name": "摆尾",
+							"entries": [
+								"{@atkr m} 命中{@hit 16}，触及 20 尺。{@h}36 ({@damage 6d8 + 9}) 钝击伤害，并且目标被直线推离奥妮克希亚 60 尺。"
+							]
+						}
+					}
+				},
+				"translator": "Kiwee"
+			},
+			"cr": {
+				"cr": "22",
+				"xpLair": 50000
+			},
+			"legendaryActionsLair": 4,
+			"translator": "Kiwee"
+		},
+		{
 			"ENG_name": "Pandarian Dragon Turtle",
 			"name": "熊猫人龙龟",
 			"type": "beast",
@@ -10164,6 +10222,9 @@
 					"恶魔"
 				]
 			},
+			"alias": [
+				"安尼希兰"
+			],
 			"source": "WoW",
 			"page": 246,
 			"size": [
@@ -11844,6 +11905,7 @@
 			"name": "潜行萨特",
 			"type": "fiend",
 			"source": "WoW",
+			"page": 252,
 			"size": [
 				"M"
 			],

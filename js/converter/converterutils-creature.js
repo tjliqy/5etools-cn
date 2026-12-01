@@ -76,9 +76,9 @@ export class AcConvert {
 			//   - `medium armor; includes shield`
 			fromClean = fromClean
 				.replace(/^(?<from>.+); (?:(?<nxtCond>includes .*?))$/i, (...m) => {
-					cur.condition = `(${m.last().nxtCond})`;
+					cur.condition = `(${m.at(-1).nxtCond})`;
 					cur.braces = true;
-					return m.last().from;
+					return m.at(-1).from;
 				});
 			// endregion
 
@@ -86,10 +86,10 @@ export class AcConvert {
 			fromClean = fromClean
 				// FIXME(Future) Find an example of a creature with this AC form to check accuracy of this parse
 				.replace(/(?<nxtVal>\d+)? \((?<nxtCond>in .*? form)\)$/i, (...m) => {
-					if (m.last().nxtVal) {
+					if (m.at(-1).nxtVal) {
 						nuAcTail.push({
-							ac: Number(m.last().nxtVal),
-							condition: m.last().nxtCond,
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
 							braces: true,
 						});
 						return "";
@@ -101,10 +101,10 @@ export class AcConvert {
 				})
 				.trim()
 				.replace(/(?<nxtVal>\d+)? (?<nxtCond>in .*? form)$/i, (...m) => {
-					if (m.last().nxtVal) {
+					if (m.at(-1).nxtVal) {
 						nuAcTail.push({
-							ac: Number(m.last().nxtVal),
-							condition: m.last().nxtCond,
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
 							braces: true,
 						});
 						return "";
@@ -120,10 +120,10 @@ export class AcConvert {
 			// region Handle "在...形态下" parts
 			fromClean = fromClean
 				.replace(/(?<nxtVal>\d+)? ?[(（](?<nxtCond>在?.*?形态下?)[)）]$/i, (...m) => {
-					if (m.last().nxtVal) {
+					if (m.at(-1).nxtVal) {
 						nuAcTail.push({
-							ac: Number(m.last().nxtVal),
-							condition: m.last().nxtCond,
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
 							braces: true,
 						});
 						return "";
@@ -135,10 +135,44 @@ export class AcConvert {
 				})
 				.trim()
 				.replace(/(?<nxtCond>在?.*?形态下?) ?(?<nxtVal>\d+)?$/i, (...m) => {
-					if (m.last().nxtVal) {
+					if (m.at(-1).nxtVal) {
 						nuAcTail.push({
-							ac: Number(m.last().nxtVal),
-							condition: m.last().nxtCond,
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
+							braces: true,
+						});
+						return "";
+					}
+
+					if (cur.condition) throw new Error(`Multiple AC conditions! "${cur.condition}" and "${m[0]}"`);
+					cur.condition = m[0].trim().toLowerCase();
+					return "";
+				})
+				.trim();
+			// endregion
+
+			// region Handle "在...形态下" parts
+			fromClean = fromClean
+				.replace(/(?<nxtVal>\d+)? ?[(（](?<nxtCond>在?.*?形态下?)[)）]$/i, (...m) => {
+					if (m.at(-1).nxtVal) {
+						nuAcTail.push({
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
+							braces: true,
+						});
+						return "";
+					}
+
+					if (cur.condition) throw new Error(`Multiple AC conditions! "${cur.condition}" and "${m[0]}"`);
+					cur.condition = m[0].trim().toLowerCase();
+					return "";
+				})
+				.trim()
+				.replace(/(?<nxtCond>在?.*?形态下?) ?(?<nxtVal>\d+)?$/i, (...m) => {
+					if (m.at(-1).nxtVal) {
+						nuAcTail.push({
+							ac: Number(m.at(-1).nxtVal),
+							condition: m.at(-1).nxtCond,
 							braces: true,
 						});
 						return "";
@@ -1222,11 +1256,11 @@ export class SenseFilterTag {
 			if (!m.senses.length) delete m.senses;
 			else {
 				const senseTags = new Set();
-				m.senses.map(it => it.trim().toLowerCase())
+				m.senses.map(it => Renderer.stripTags(it).trim().toLowerCase())
 					.forEach(s => {
 						Object.entries(SenseFilterTag.TAGS).forEach(([k, v]) => {
 							if (s.includes(k)) {
-								if (v === "D" && /\d\d\d(?: ft| ?英尺)/.exec(s)) senseTags.add("SD");
+								if (v === "D" && /\b\d{3,}(?: ft| feet| ?英?尺)\b/.test(s)) senseTags.add("SD");
 								else senseTags.add(v);
 							}
 						});
@@ -1537,15 +1571,15 @@ export class MiscTag {
 
 		this._MELEE_WEAPON_MATCHERS = weaponsBase
 			.filter(it => it.type && DataUtil.itemType.unpackUid(it.type).abbreviation === Parser.ITM_TYP_ABV__MELEE_WEAPON)
-			.map(it => new RegExp(`(^|\\W)(${it.name.escapeRegexp()})(\\W|$)`, "gi"));
+			.map(it => new RegExp(`(^|\\W)(${RegExp.escape(it.name)})(\\W|$)`, "gi"));
 
 		this._RANGED_WEAPON_MATCHERS = weaponsBase
 			.filter(it => it.type && DataUtil.itemType.unpackUid(it.type).abbreviation === Parser.ITM_TYP_ABV__RANGED_WEAPON)
-			.map(it => new RegExp(`(^|\\W)(${it.name.escapeRegexp()})(\\W|$)`, "gi"));
+			.map(it => new RegExp(`(^|\\W)(${RegExp.escape(it.name)})(\\W|$)`, "gi"));
 
 		this._THROWN_WEAPON_MATCHERS = weaponsBase
 			.filter(it => (it.property || []).some(property => DataUtil.itemProperty.unpackUid(property?.uid || property).abbreviation === Parser.ITM_PROP_ABV__THROWN))
-			.map(it => new RegExp(`(^|\\W)(${it.name.escapeRegexp()})(\\W|$)`, "gi"));
+			.map(it => new RegExp(`(^|\\W)(${RegExp.escape(it.name)})(\\W|$)`, "gi"));
 	}
 
 	/* -------------------------------------------- */
@@ -1605,8 +1639,8 @@ export class MiscTag {
 						});
 
 					// - reach
-					str
-						.replace(/reach (\d+) ft\./g, (...m) => {
+					Renderer.stripTags(str)
+						.replace(/\breach (\d+) (?:ft|feet)\b/g, (...m) => {
 							if (Number(m[1]) > 5) this._addTag({tagSet, allowlistTags, tag: "RCH"});
 						})
 						.replace(/触及 ?(\d+) ?英?尺/g, (...m) => {
@@ -2635,7 +2669,7 @@ export class DetectNamedCreature {
 			if (!prop) return;
 			if (typeof it[prop][0] !== "string") return;
 
-			const namePart = (mon.name.split(/[ ,:.!;，、；。！；]/g)[0] || "").trim().escapeRegexp();
+			const namePart = RegExp.escape((mon.name.split(/[ ,:.!;，、；。！；]/g)[0] || "").trim());
 
 			const isNotNamedCreature = new RegExp(`^The ${namePart}`).test(it[prop][0]);
 			const isNamedCreature = new RegExp(`^${namePart}`).test(it[prop][0]);
@@ -2701,10 +2735,10 @@ export class DragonAgeTag {
 		if (type !== "dragon") return;
 
 		mon.name.replace(/\b(?<age>young|adult|wyrmling|greatwyrm|ancient|aspect)\b/i, (...m) => {
-			mon.dragonAge = m.last().age.toLowerCase();
+			mon.dragonAge = m.at(-1).age.toLowerCase();
 		});
 		mon.name.replace(/(?<age>青年|成年|雏龙|太古|远古|化身)/i, (...m) => {
-			mon.dragonAge = m.last().age.toLowerCase();
+			mon.dragonAge = m.at(-1).age.toLowerCase();
 		});
 	}
 }
@@ -2824,14 +2858,14 @@ export class CreatureSavingThrowTagger extends _PrimaryLegendarySpellsTaggerBase
 	static _handleString ({m = null, str, outSet}) {
 		str
 			.replace(/{@dc (?<save>[^|}]+)(?:\|[^}]+)?}\s+(?<abil>Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma) saving throw/i, (...m) => {
-				outSet.add(m.last().abil.toLowerCase());
+				outSet.add(m.at(-1).abil.toLowerCase());
 				return "";
 			})
 			.replace(/{@actSave (?<abil>str|dex|con|int|wis|cha)}/g, (...m) => {
 				outSet.add(Parser.attAbvToFull(m.at(-1).abil.toLowerCase()).toLowerCase());
 			})
 			.replace(/{@dc (?<save>[^|}]+)(?:\|[^}]+)?}\s?的?(?<abil>力量|敏捷|体质|智力|感知|魅力)豁免/i, (...m) => {
-				outSet.add(m.last().abil);
+				outSet.add(m.at(-1).abil);
 				return "";
 			})
 		;

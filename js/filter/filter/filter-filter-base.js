@@ -11,6 +11,7 @@ export class FilterBase extends BaseComponent {
 	/**
 	 * @param opts
 	 * @param opts.header Filter header (name)
+	 * @param opts.cnHeader Filter cnHeader (name)
 	 * @param [opts.headerDisplayName] Filter display name
 	 * @param [opts.headerHelp] Filter header help text (tooltip)
 	 */
@@ -177,7 +178,7 @@ export class FilterBase extends BaseComponent {
 		let keys = Object.keys(defaultMeta);
 
 		// Pop keys from the end if they match the default value
-		while (keys.length && defaultMeta[keys.last()] === this._meta[keys.last()]) keys.pop();
+		while (keys.length && defaultMeta[keys.at(-1)] === this._meta[keys.at(-1)]) keys.pop();
 
 		return keys.map(k => UrlUtil.mini.compress(this._meta[k] === undefined ? defaultMeta[k] : this._meta[k]));
 	}

@@ -5095,6 +5095,21 @@
 					]
 				}
 			],
+			"damageVulnerable": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"conditionInflict": [
 				"blinded",
 				"stunned",
@@ -12051,6 +12066,10 @@
 				"radiant",
 				"thunder"
 			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"savingThrow": [
 				"charisma"
 			],
@@ -14911,6 +14930,10 @@
 						"使用四环或更高法术位施展该法术时，你使用的法术位每比三环高一环，法术持续时间就增加 1 小时。"
 					]
 				}
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
 			],
 			"savingThrow": [
 				"charisma"
@@ -18743,6 +18766,10 @@
 			"entries": [
 				"在法术终止前，你触碰的一个自愿生物获得针对以下这些类型生物的防护：异怪、天界生物、元素生物、精类生物、邪魔和不死生物。",
 				"该防护提供以下增益：该类生物对目标生物进行的攻击检定具有劣势；目标不会被该类生物{@condition 魅惑}、{@condition 恐慌}或附身；如果目标已被该类生物影响而陷入{@condition 魅惑}、{@condition 恐慌}，或被附身，则目标之后进行对抗相关效应的豁免检定时具有优势。"
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
 			],
 			"affectsCreatureType": [
 				"aberration",
@@ -24308,6 +24335,21 @@
 				"由力场构成的隐形力墙出现在施法距离内你指定的一点上。这面力墙的方向由你决定：你可以使力墙成为水平或垂直的结界，亦可以使它形成一定倾角。它可以浮在空中，也可以立于地上。你可以将它塑成半球状或球状（半径最长 10 尺），也可以塑成一个由十个 10 尺×10 尺的方板块构成的平面，而每块板块都必须要和至少一块其他板块相连。不管形状如何，力墙的厚度总是 1/4 寸。力场墙将持续存在至法术终止。如果力墙形成时穿过了某个生物所占据的空间，则该生物会被推到力墙的一侧（由你决定推到哪一侧）。",
 				"没有任何事物可以通过物理方式穿过力墙。力墙免疫所有伤害，也不能被{@spell 解除魔法}所解除，但法术{@spell 解离术}可以使其立即摧毁。力墙能够延伸进以太位面，因此可以阻断进入以太位面穿过墙壁旅行。"
 			],
+			"damageImmune": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"areaTags": [
 				"W"
 			],
@@ -24371,6 +24413,9 @@
 						"使用七环或更高法术位施展该法术时，你使用的法术位每比六环高一环，冰墙出现时造成的伤害就增加 {@scaledamage 10d6|6-9|2d6}，并且通过寒气时受到的伤害也增加 {@scaledamage 5d6|6-9|1d6}。"
 					]
 				}
+			],
+			"damageVulnerable": [
+				"fire"
 			],
 			"damageInflict": [
 				"cold"
@@ -24571,6 +24616,21 @@
 			"entries": [
 				"你触碰一个自愿的生物，并让该法术的魔力保护它。该法术在你和目标之间建立一种神秘的连接，并一直持续至法术终止。目标位于你身边 60 尺内时，其 AC 和豁免检定具有+1 加值，且对所有伤害具有抗性。此外，每当目标受到伤害时，你也会受到同样的伤害。",
 				"如果你的生命值降至 0，或你与目标距离超过 60 尺，则该法术终止。如果该法术被再次施放于两个已被连接生物中的任意一方，则原法术即时终止。你还可以用一个动作主动解除该法术。"
+			],
+			"damageResist": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
 			],
 			"miscTags": [
 				"MAC",

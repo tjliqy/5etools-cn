@@ -200,6 +200,8 @@ class SpellPageBookView extends ListPageBookView {
 }
 
 class SpellsPage extends ListPageMultiSource {
+	_cacheClassFilterItems = null;
+
 	constructor () {
 		const pFnGetFluff = Renderer.spell.pGetFluff.bind(Renderer.spell);
 
@@ -275,7 +277,6 @@ class SpellsPage extends ListPageMultiSource {
 			compSettings: new SpellsPageSettingsManager(),
 		});
 
-		this._lastFilterValues = null;
 		this._subclassLookup = {};
 		this._bookViewLastOrder = null;
 	}
@@ -305,23 +306,26 @@ class SpellsPage extends ListPageMultiSource {
 		};
 	}
 
-	getListItem (spell, spI) {
-		const hash = UrlUtil.autoEncodeHash(spell);
+	_addData (data) {
+		this._cacheClassFilterItems = {};
+		try {
+			super._addData(data);
+		} finally {
+			this._cacheClassFilterItems = null;
+		}
+	}
+
+	getListItem (spell, spI, isExcluded, hash) {
 		if (this._seenHashes.has(hash)) return null;
 		this._seenHashes.add(hash);
 
-		const isExcluded = ExcludeUtil.isExcluded(hash, "spell", spell.source);
-
-		this._pageFilter.mutateAndAddToFilters(spell, isExcluded);
+		this._pageFilter.mutateAndAddToFilters(spell, isExcluded, {cacheClassFilterItems: this._cacheClassFilterItems});
 
 		const source = Parser.sourceJsonToAbv(spell.source);
 		const time = PageFilterSpells.getTblTimeStr(spell.time[0]);
-		const school = Parser.spSchoolAndSubschoolsAbvsShort(spell.school, spell.subschools);
-		const schoolClassName = Parser.spSchoolAbvToStyleClass(spell.school);
 		const concentration = spell._isConc ? "×" : "";
-		const range = Parser.spRangeToFull(spell.range, {isDisplaySelfArea: true});
 
-		const eleLi = veE({
+		const fnGetEle = () => veE({
 			tag: "div",
 			clazz: `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`,
 			click: (evt) => this._list.doSelect(listItem, evt),
@@ -330,16 +334,16 @@ class SpellsPage extends ListPageMultiSource {
 				<span class="ve-bold ve-col-2-9 ve-pl-0 ve-pr-1">${spell.name.qq()}</span>
 				<span class="ve-col-1-5 ve-px-1 ve-text-center">${PageFilterSpells.getTblLevelStr(spell).qq()}</span>
 				<span class="ve-col-1-7 ve-px-1 ve-text-center">${time.qq()}</span>
-				<span class="ve-col-1-2 ve-px-1 ${schoolClassName.qq()} ve-text-center" title="${Parser.spSchoolAndSubschoolsAbvsToFull(spell.school, spell.subschools).qq()}" ${Parser.spSchoolAbvToStyle(spell.school) || ""}>${school.qq()}</span>
+				<span class="ve-col-1-2 ve-px-1 ${Parser.spSchoolAbvToStyleClass(spell.school).qq()} ve-text-center" title="${Parser.spSchoolAndSubschoolsAbvsToFull(spell.school, spell.subschools).qq()}" ${Parser.spSchoolAbvToStyle(spell.school) || ""}>${Parser.spSchoolAndSubschoolsAbvsShort(spell.school, spell.subschools).qq()}</span>
 				<span class="ve-col-0-6 ve-px-1 ve-text-center" title="专注">${concentration}</span>
-				<span class="ve-col-2-4 ve-px-1 ve-text-right">${range.qq()}</span>
+				<span class="ve-col-2-4 ve-px-1 ve-text-right">${Parser.spRangeToFull(spell.range, {isDisplaySelfArea: true}).qq()}</span>
 				<span class="ve-col-1-7 ve-text-center ${Parser.sourceJsonToSourceClassname(spell.source).qq()} ve-pl-1 ve-pr-0" title="${`${Parser.sourceJsonToFull(spell.source)}${Renderer.utils.getSourceSubText(spell)}`.qq()}">${source.qq()}</span>
 			</a>`,
 		});
 
 		const listItem = new ListItem({
 			id: spI,
-			ele: eleLi,
+			fnGetEle,
 			name: spell.name,
 			values: {
 				source,

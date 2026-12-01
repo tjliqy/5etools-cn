@@ -744,8 +744,8 @@ globalThis.Renderer = class {
 			entry.maxWidth ? `max-width: min(100%, ${entry.maxWidth}${entry.maxWidthUnits || "px"})` : "",
 			// Allow specific images to opt out of the global 60vh max-height.
 			entry.isNoMaxHeight ? "max-height: none" : "",
-			// Clamp the max height at 60vh, as per the renderer styling
-			!entry.isNoMaxHeight && entry.maxHeight ? `max-height: min(60vh, ${entry.maxHeight}${entry.maxHeightUnits || "px"})` : "",
+			// Clamp the max height at 60dvh, as per the renderer styling
+			!entry.isNoMaxHeight && entry.maxHeight ? `max-height: min(60dvh, ${entry.maxHeight}${entry.maxHeightUnits || "px"})` : "",
 		].filter(Boolean).join("; ");
 		return styles ? `style="${styles}"` : "";
 	}
@@ -2840,7 +2840,7 @@ Renderer.attackTagToFull = function (tagStr, {isRoll = false} = {}) {
 
 	const tagGroups = tagStr.toLowerCase().split(",").map(it => it.trim()).filter(it => it).map(it => it.split(""));
 	if (tagGroups.length > 1) {
-		const seen = new Set(tagGroups.last());
+		const seen = new Set(tagGroups.at(-1));
 		for (let i = tagGroups.length - 2; i >= 0; --i) {
 			tagGroups[i] = tagGroups[i].filter(it => {
 				const out = !seen.has(it);
@@ -3906,7 +3906,7 @@ Renderer.utils = class {
 		if (ixMetaHigher != null) return (tabButtons.find(it => it.label === ixMetaHigher.label) || tabButtons[0]).fnActivateTab();
 
 		// Otherwise, click the highest tab
-		const ixMetaMax = ixsAvailableMetas.last();
+		const ixMetaMax = ixsAvailableMetas.at(-1);
 		(tabButtons.find(it => it.label === ixMetaMax.label) || tabButtons[0]).fnActivateTab();
 	}
 
@@ -4137,7 +4137,7 @@ Renderer.utils = class {
 	}
 
 	static getFluffTabContent ({entity, fluff, isImageTab = false}) {
-		Renderer.get().setFirstSection(true);
+		Renderer.get().setFirstSection(true).resetHeaderIndex();
 
 		return (fluff[isImageTab ? "images" : "entries"] || [])
 			.map((fluffEntry, ix) => {
@@ -4865,10 +4865,10 @@ Renderer.utils = class {
 					seenNames.add(it.name.toLowerCase());
 					return true;
 				})
-				.forEach(it => it._re = new RegExp(`\\b(?<sense>${it.name.escapeRegexp()})\\b`, "gi"));
+				.forEach(it => it._re = new RegExp(`\\b(?<sense>${RegExp.escape(it.name)})\\b`, "gi"));
 			Renderer.utils._FN_TAG_SENSES = str => {
 				Renderer.utils._SENSE_TAG_METAS
-					.forEach(({name, source, _re}) => str = str.replace(_re, (...m) => `{@sense ${m.last().sense[isTitleCase ? "toTitleCase" : "toString"]()}|${source}}`));
+					.forEach(({name, source, _re}) => str = str.replace(_re, (...m) => `{@sense ${m.at(-1).sense[isTitleCase ? "toTitleCase" : "toString"]()}|${source}}`));
 				return str;
 			};
 		}
@@ -5459,7 +5459,7 @@ Renderer.utils = class {
 
 					isPopDepth = true;
 
-					const curDepth = depthStack.length ? depthStack.last() : 0;
+					const curDepth = depthStack.length ? depthStack.at(-1) : 0;
 					const nxtDepth = meta.depth ? meta.depth : meta.depthIncrement ? curDepth + meta.depthIncrement : curDepth;
 
 					depthStack.push(
@@ -5774,13 +5774,13 @@ Renderer.tag = class {
 
 		get tag () { return `@${this.tagName}`; }
 
-		getStripped (tag, text) {
+		getStripped (tag, text, opts) {
 			text = DataUtil.generic.variableResolver.getHumanReadableString(text); // replace any variables
-			return this._getStripped(tag, text) || "";
+			return this._getStripped(tag, text, opts) || "";
 		}
 
 		/** @abstract */
-		_getStripped (tag, text) { throw new Error("Unimplemented!"); }
+		_getStripped (tag, text, opts) { throw new Error("Unimplemented!"); }
 
 		getMeta (tag, text) { return this._getMeta(tag, text); }
 		_getMeta (tag, text) { throw new Error("Unimplemented!"); }
@@ -8276,6 +8276,10 @@ Renderer.spell = class {
 	static _SpellSourceManager = class {
 		_cache = null;
 
+		isPopulated () { return !!this._cache?._isAnyPopulated; }
+
+		/* -------------------------------------------- */
+
 		populate ({brew, isForce = false}) {
 			if (this._cache?._isAnyPopulated && !isForce) return;
 
@@ -8703,6 +8707,10 @@ Renderer.spell = class {
 		if (sp._tmpSourcesInit) return;
 		sp._tmpSourcesInit = true;
 
+		const isPrereleasePopulated = Renderer.spell._spellSourceManagerPrerelease.isPopulated();
+		const isBrewPopulated = Renderer.spell._spellSourceManagerBrew.isPopulated();
+		if (!isPrereleasePopulated && !isBrewPopulated) return;
+
 		sp._tmpClasses = {};
 		sp._tmpRaces = [];
 		sp._tmpBackgrounds = [];
@@ -8713,48 +8721,57 @@ Renderer.spell = class {
 		const lowName = sp.name.toLowerCase();
 		const lowSource = sp.source.toLowerCase();
 
-		for (const manager of [Renderer.spell._spellSourceManagerPrerelease, Renderer.spell._spellSourceManagerBrew]) {
-			manager.mutateSpell({spell: sp, lowName, lowSource});
-		}
+		if (isPrereleasePopulated) Renderer.spell._spellSourceManagerPrerelease.mutateSpell({spell: sp, lowName, lowSource});
+		if (isBrewPopulated) Renderer.spell._spellSourceManagerBrew.mutateSpell({spell: sp, lowName, lowSource});
 	}
 
 	static getCombinedClasses (sp, prop) {
-		return [
-			...((sp.classes || {})[prop] || []),
-			...((sp._tmpClasses || {})[prop] || []),
-		]
-			.filter(it => {
-				if (!ExcludeUtil.isInitialised) return true;
+		const fromBase = sp.classes?.[prop] || [];
+		const fromTmp = sp._tmpClasses?.[prop];
+		const out = fromTmp?.length ? [...fromBase, ...fromTmp] : [...fromBase];
 
-				switch (prop) {
-					case "fromClassList":
-					case "fromClassListVariant": {
-						const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CLASSES](it);
-						if (ExcludeUtil.isExcluded(hash, "class", it.source, {isNoCount: true})) return false;
+		if (!out.length || !ExcludeUtil.isInitialised) return out;
 
-						if (prop !== "fromClassListVariant") return true;
-						if (it.definedInSource) return !ExcludeUtil.isExcluded("*", "classFeature", it.definedInSource, {isNoCount: true});
+		const isAnyExcludes = ExcludeUtil.isAnyExcludes();
+		switch (prop) {
+			case "fromClassList":
+			case "fromClassListVariant": {
+				if (!isAnyExcludes) return out;
 
-						return true;
-					}
-					case "fromSubclass":
-					case "fromSubclassVariant": {
+				return out
+					.filter(info => {
+						const hash = UrlUtil.URL_TO_HASH_BUILDER[UrlUtil.PG_CLASSES](info);
+						if (ExcludeUtil.isExcluded(hash, "class", info.source, {isNoCount: true})) return false;
+						if (prop !== "fromClassListVariant" || !info.definedInSource) return true;
+						return !ExcludeUtil.isExcluded("*", "classFeature", info.definedInSource, {isNoCount: true});
+					});
+			}
+			case "fromSubclass": {
+				if (!isAnyExcludes) return out;
+
+				return out
+					.filter(info => {
 						const hash = UrlUtil.URL_TO_HASH_BUILDER["subclass"]({
-							name: it.subclass.name,
-							shortName: it.subclass.shortName,
-							source: it.subclass.source,
-							className: it.class.name,
-							classSource: it.class.source,
+							name: info.subclass.name,
+							shortName: info.subclass.shortName,
+							source: info.subclass.source,
+							className: info.class.name,
+							classSource: info.class.source,
 						});
+						return !ExcludeUtil.isExcluded(hash, "subclass", info.subclass.source, {isNoCount: true});
+					});
+			}
+			case "fromSubclassVariant": {
+				if (!isAnyExcludes) return out;
 
-						if (prop !== "fromSubclassVariant") return !ExcludeUtil.isExcluded(hash, "subclass", it.subclass.source, {isNoCount: true});
-						if (it.class.definedInSource) return !Renderer.spell.isExcludedSubclassVariantSource({classDefinedInSource: it.class.definedInSource});
-
-						return true;
-					}
-					default: throw new Error(`Unhandled prop "${prop}"`);
-				}
-			});
+				return out
+					.filter(info => {
+						if (!info.class.definedInSource) return true;
+						return !Renderer.spell.isExcludedSubclassVariantSource({classDefinedInSource: info.class.definedInSource});
+					});
+			}
+			default: throw new Error(`Unhandled prop "${prop}"`);
+		}
 	}
 
 	static isExcludedSubclassVariantSource ({classDefinedInSource, subclassDefinedInSource}) {
@@ -8763,15 +8780,18 @@ Renderer.spell = class {
 	}
 
 	static getCombinedGeneric (sp, {propSpell, prop = null}) {
-		const propSpellTmp = `_tmp${propSpell.uppercaseFirst()}`;
+		const fromBase = sp[propSpell];
+		const fromTmp = sp[`_tmp${propSpell.uppercaseFirst()}`];
+		if (!fromBase?.length && !fromTmp?.length) return [];
+
 		return [
-			...(sp[propSpell] || []),
-			...(sp[propSpellTmp] || []),
+			...(fromBase || []),
+			...(fromTmp || []),
 		]
-			.filter(it => {
+			.filter(info => {
 				if (!ExcludeUtil.isInitialised || !prop) return true;
-				const hash = UrlUtil.URL_TO_HASH_BUILDER[prop](it);
-				return !ExcludeUtil.isExcluded(hash, prop, it.source, {isNoCount: true});
+				const hash = UrlUtil.URL_TO_HASH_BUILDER[prop](info);
+				return !ExcludeUtil.isExcluded(hash, prop, info.source, {isNoCount: true});
 			})
 			.sort(SortUtil.ascSortGenericEntity.bind(SortUtil));
 	}
@@ -8977,7 +8997,7 @@ Renderer.optionalfeature = class {
 			.map(it => it.trim())
 			.filter(Boolean);
 		const amtMax = ent.consumes.amountMax ?? ent.consumes.amount;
-		tksUnit.last(tksUnit.last()[amtMax != null && amtMax !== 1 ? "toPlural" : "toString"]());
+		tksUnit.setLast(tksUnit.at(-1)[amtMax != null && amtMax !== 1 ? "toPlural" : "toString"]());
 		const ptUnit = ` ${tksUnit.join(" ")}`;
 
 		if (ent.consumes?.amountMin != null && ent.consumes?.amountMax != null) return `{@i ${ptPrefix}${ent.consumes.amountMin}\u2013${ent.consumes.amountMax}${ptUnit}}`;
@@ -9154,13 +9174,14 @@ Renderer.race = class {
 		const cellHeightMod = !isStatic
 			? `+<span data-race-heightmod="true">${race.heightAndWeight.heightMod}</span>`
 			: `+${race.heightAndWeight.heightMod}`;
+		const ptWeightUnit = " lb.";
 		const cellWeightMod = !isStatic
-			? `× <span data-race-weightmod="true">${race.heightAndWeight.weightMod || "1"}</span> lb.`
-			: `× ${race.heightAndWeight.weightMod || "1"} lb.`;
+			? `× <span data-race-weightmod="true">${race.heightAndWeight.weightMod || "1"}</span>${ptWeightUnit}`
+			: `× ${race.heightAndWeight.weightMod || "1"}${ptWeightUnit}`;
 
 		const row = [
 			Renderer.race.getRenderedHeight(race.heightAndWeight.baseHeight),
-			`${race.heightAndWeight.baseWeight} lb.`,
+			`${race.heightAndWeight.baseWeight}${ptWeightUnit}`,
 			cellHeightMod,
 			cellWeightMod,
 		];
@@ -9174,7 +9195,6 @@ Renderer.race = class {
 					<div class="race__disp-result-height"></div>
 					<div class="ve-mr-2">; </div>
 					<div class="race__disp-result-weight ve-mr-1"></div>
-					<div class="ve-small">lb.</div>
 				</div>
 				<button class="ve-btn ve-btn-default ve-btn-xs my-1 race__btn-roll-height-weight">掷骰</button>
 			</div>`);
@@ -9196,6 +9216,10 @@ Renderer.race = class {
 		const heightFeet = Number(Math.floor(height / 12).toFixed(3));
 		const heightInches = Number((height % 12).toFixed(3));
 		return `${heightFeet ? `${heightFeet}'` : ""}${heightInches ? `${heightInches}"` : ""}`;
+	}
+
+	static getRenderedWeight (weight) {
+		return `${Number(weight.toFixed(3))} lb.`;
 	}
 
 	/**
@@ -9584,9 +9608,9 @@ Renderer.race = class {
 
 		const updateDisplay = () => {
 			const renderedHeight = Renderer.race.getRenderedHeight(race.heightAndWeight.baseHeight + resultHeight);
-			const totalWeight = race.heightAndWeight.baseWeight + (resultWeightMod * resultHeight);
+			const renderedWeight = Renderer.race.getRenderedWeight(race.heightAndWeight.baseWeight + (resultWeightMod * resultHeight));
 			dispHeight.vee.txt(renderedHeight);
-			dispWeight.vee.txt(Number(totalWeight.toFixed(3)));
+			dispWeight.vee.txt(renderedWeight);
 		};
 
 		const pDoFullRoll = async isPreLocked => {
@@ -12045,8 +12069,9 @@ Renderer.monster = class {
 	static initParsed (mon) {
 		mon._pTypes = mon._pTypes || Parser.monTypeToFullObj(mon.type); // store the parsed type
 		if (!mon._pCr) {
-			if (Parser.crToNumber(mon.cr) === VeCt.CR_CUSTOM) mon._pCr = "特殊条件";
-			else if (Parser.crToNumber(mon.cr) === VeCt.CR_UNKNOWN) mon._pCr = "未知条件";
+			const crNumber = Parser.crToNumber(mon.cr);
+			if (crNumber === VeCt.CR_CUSTOM) mon._pCr = "特殊条件";
+			else if (crNumber === VeCt.CR_UNKNOWN) mon._pCr = "未知条件";
 			else mon._pCr = mon.cr == null ? "\u2014" : (mon.cr.cr || mon.cr);
 		}
 		if (!mon._fCr) {
@@ -13388,7 +13413,7 @@ Renderer.item = class {
 						break;
 					}
 					case "nameRemove": {
-						specificVariant.name = specificVariant.name.replace(new RegExp(val.escapeRegexp(), "g"), "");
+						specificVariant.name = specificVariant.name.replace(new RegExp(RegExp.escape(val), "g"), "");
 
 						break;
 					}
@@ -15148,7 +15173,7 @@ Renderer.adventureBook = class {
 					.forEach(meta => {
 						if (obj.type !== meta.type) return;
 
-						const curDepth = depthStack.length ? depthStack.last() : 0;
+						const curDepth = depthStack.length ? depthStack.at(-1) : 0;
 						const nxtDepth = meta.depth ? meta.depth : meta.depthIncrement ? curDepth + meta.depthIncrement : curDepth;
 
 						depthStack.push(
@@ -15173,7 +15198,7 @@ Renderer.adventureBook = class {
 				out[obj.id] = {
 					chapter: chapIx,
 					entry: obj,
-					depth: depthStack.last(),
+					depth: depthStack.at(-1),
 				};
 
 				if (obj.name) {
@@ -15535,8 +15560,8 @@ Renderer.recipe = class {
 	static _getSingularizedUnits (str) {
 		if (!Renderer.recipe._FNS_PLURAL_TO_SINGLE.length) {
 			Renderer.recipe._FNS_PLURAL_TO_SINGLE = [
-				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_S.map(word => str => str.replace(new RegExp(`\\b${word.escapeRegexp()}s\\b`, "gi"), (...m) => m[0].slice(0, -1))),
-				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_ES.map(word => str => str.replace(new RegExp(`\\b${word.escapeRegexp()}es\\b`, "gi"), (...m) => m[0].slice(0, -2))),
+				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_S.map(word => str => str.replace(new RegExp(`\\b${RegExp.escape(word)}s\\b`, "gi"), (...m) => m[0].slice(0, -1))),
+				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_ES.map(word => str => str.replace(new RegExp(`\\b${RegExp.escape(word)}es\\b`, "gi"), (...m) => m[0].slice(0, -2))),
 			];
 		}
 
@@ -15548,8 +15573,8 @@ Renderer.recipe = class {
 	static _getPluralizedUnits (str) {
 		if (!Renderer.recipe._FNS_SINGLE_TO_PLURAL.length) {
 			Renderer.recipe._FNS_SINGLE_TO_PLURAL = [
-				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_S.map(word => str => str.replace(new RegExp(`\\b${word.escapeRegexp()}\\b`, "gi"), (...m) => `${m[0]}s`)),
-				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_ES.map(word => str => str.replace(new RegExp(`\\b${word.escapeRegexp()}\\b`, "gi"), (...m) => `${m[0]}es`)),
+				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_S.map(word => str => str.replace(new RegExp(`\\b${RegExp.escape(word)}\\b`, "gi"), (...m) => `${m[0]}s`)),
+				...Renderer.recipe._UNITS_SINGLE_TO_PLURAL_ES.map(word => str => str.replace(new RegExp(`\\b${RegExp.escape(word)}\\b`, "gi"), (...m) => `${m[0]}es`)),
 			];
 		}
 
@@ -15593,8 +15618,8 @@ Renderer.recipe = class {
 				const ixStart = m.slice(-3, -2)[0];
 				if (ixStart !== 0 || m[0].length !== pt.length) return m[0];
 
-				const originalValue = Renderer.applyProperties(m.last().tagAmount, objOriginal);
-				return `{@help ${m.last().tagAmount}|原配方中的用量：${originalValue}}`;
+				const originalValue = Renderer.applyProperties(m.at(-1).tagAmount, objOriginal);
+				return `{@help ${m.at(-1).tagAmount}|原配方中的用量：${originalValue}}`;
 			}))
 			.join("");
 	}
@@ -15784,7 +15809,7 @@ Renderer.card = class {
 		return `
 			${Renderer.utils.getNameTr(ent)}
 			<tr><td colspan="6" class="ve-pb-2">
-			${Renderer.get().setFirstSection(true).render({...ent.face, maxHeight: 40, maxHeightUnits: "vh"})}
+			${Renderer.get().setFirstSection(true).render({...ent.face, maxHeight: 40, maxHeightUnits: "dvh"})}
 			${fullEntries?.length ? `<hr class="ve-hr-3">
 			${Renderer.get().setFirstSection(true).render({type: "entries", entries: fullEntries}, 1)}` : ""}
 			</td></tr>
@@ -18019,7 +18044,7 @@ Renderer.hover = class {
 			}
 		}
 
-		while (parts.length && !parts.last()?.length) parts.pop();
+		while (parts.length && !parts.at(-1)?.length) parts.pop();
 
 		return Renderer.get().render(`{@${Parser.getPropTag(prop || ent.__prop)} ${parts.join("|")}}`);
 	}
@@ -18224,7 +18249,7 @@ Renderer.hover = class {
 			// Add the first image at the top
 			if (hasText) toRender.entries.unshift({type: "hr"});
 			cachedImages[0].maxHeight = 33;
-			cachedImages[0].maxHeightUnits = "vh";
+			cachedImages[0].maxHeightUnits = "dvh";
 			toRender.entries.unshift(cachedImages[0]);
 
 			// Add any other images at the bottom

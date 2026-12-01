@@ -145,8 +145,8 @@
 			"effects": [
 				{
 					"ENG_name": "Apotheosis Benefits",
-					"foundryId": "apotheosis",
 					"name": "神圣化身增益",
+					"foundryId": "apotheosis",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -259,8 +259,8 @@
 			"effects": [
 				{
 					"ENG_name": "Reduce Speed -10 Ft.",
-					"foundryId": "arcanePulse",
 					"name": "速度 -10 尺",
+					"foundryId": "arcanePulse",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceEnd"
@@ -803,8 +803,8 @@
 			"effects": [
 				{
 					"ENG_name": "Speed -10 Ft.",
-					"foundryId": "azureStrike",
 					"name": "速度 -10 尺",
+					"foundryId": "azureStrike",
 					"duration": {
 						"units": "seconds",
 						"expiry": "targetEnd"
@@ -867,8 +867,8 @@
 			"effects": [
 				{
 					"ENG_name": "Speed -20 Feet",
-					"foundryId": "azureSweep",
 					"name": "速度 -20尺",
+					"foundryId": "azureSweep",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -1037,7 +1037,7 @@
 					},
 					"roll": {
 						"ENG_name": "Attack Penalty",
-						"name": "攻击减值",
+						"name": "攻击减益",
 						"visible": true,
 						"formula": "1d4"
 					}
@@ -1364,8 +1364,8 @@
 			"effects": [
 				{
 					"ENG_name": "Fly Speed 60 Ft.",
-					"foundryId": "breathOfEons",
 					"name": "飞行速度 60 尺",
+					"foundryId": "breathOfEons",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -2490,8 +2490,8 @@
 			"effects": [
 				{
 					"ENG_name": "+2 AC",
-					"foundryId": "demonSpikes",
 					"name": "+2 AC",
+					"foundryId": "demonSpikes",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -2834,8 +2834,8 @@
 			"effects": [
 				{
 					"ENG_name": "Immunity: All Damage",
-					"foundryId": "divineShield",
 					"name": "免疫：所有伤害",
+					"foundryId": "divineShield",
 					"duration": {
 						"units": "seconds",
 						"expiry": "targetStart"
@@ -2930,8 +2930,8 @@
 			"effects": [
 				{
 					"ENG_name": "Fly Speed 60 Ft.",
-					"foundryId": "dreamFlight",
 					"name": "飞行速度 60 尺",
+					"foundryId": "dreamFlight",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -3017,8 +3017,8 @@
 			"effects": [
 				{
 					"ENG_name": "Damage Bonuses",
-					"foundryId": "ebonMight",
 					"name": "伤害加值",
+					"foundryId": "ebonMight",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceEnd"
@@ -3805,8 +3805,8 @@
 			"effects": [
 				{
 					"ENG_name": "Emberstorm Burning",
-					"foundryId": "emberstorm",
 					"name": "余烬风暴燃烧",
+					"foundryId": "emberstorm",
 					"duration": {
 						"units": "seconds"
 					},
@@ -4440,8 +4440,8 @@
 			"effects": [
 				{
 					"ENG_name": "Speed +30 Ft.",
-					"foundryId": "felRush",
 					"name": "速度+30尺",
+					"foundryId": "felRush",
 					"duration": {
 						"units": "seconds"
 					},
@@ -5191,8 +5191,8 @@
 			"effects": [
 				{
 					"ENG_name": "Speed Reduced 10 Ft.",
-					"foundryId": "frostscythe",
 					"name": "速度降低10尺",
+					"foundryId": "frostscythe",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -5828,8 +5828,8 @@
 			"effects": [
 				{
 					"ENG_name": "Landing Burst",
-					"foundryId": "infernalStrike",
 					"name": "落地爆发",
+					"foundryId": "infernalStrike",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceStart"
@@ -7611,8 +7611,8 @@
 			"effects": [
 				{
 					"ENG_name": "Speed 10 Ft.",
-					"foundryId": "remorselessWinte",
 					"name": "速度 10 尺",
+					"foundryId": "remorselessWinte",
 					"duration": {
 						"units": "seconds",
 						"expiry": "targetEnd"
@@ -8122,8 +8122,8 @@
 			"effects": [
 				{
 					"ENG_name": "-2 AC  Penalty",
-					"foundryId": "shatteringStar",
 					"name": "AC -2 减值",
+					"foundryId": "shatteringStar",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceStart"
@@ -8190,8 +8190,8 @@
 			"effects": [
 				{
 					"ENG_name": "Restrained (Save Failure)",
-					"foundryId": "sigilOfChains",
 					"name": "束缚（豁免失败）",
+					"foundryId": "sigilOfChains",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceEnd"
@@ -8203,8 +8203,8 @@
 				},
 				{
 					"ENG_name": "Speed -10 Ft. (Save Success)",
-					"foundryId": "sigilOfChains1",
 					"name": "速度 -10 尺（豁免成功）",
+					"foundryId": "sigilOfChains1",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceEnd"
@@ -8318,8 +8318,8 @@
 			"effects": [
 				{
 					"ENG_name": "Sigil of Flame Marker",
-					"foundryId": "sigilOfFlame",
 					"name": "烈焰咒符标记",
+					"foundryId": "sigilOfFlame",
 					"duration": {
 						"units": "seconds",
 						"expiry": "targetEnd"
@@ -8582,7 +8582,7 @@
 						{
 							"ENG_name": "Reaper Spirit",
 							"name": "收割者灵魄",
-							"uuid": "@creature[收割者灵魄|bmt]"
+							"uuid": "@creature[收割者灵魄|BMT]"
 						}
 					]
 				}
@@ -9990,8 +9990,8 @@
 					},
 					"roll": {
 						"ENG_name": "Hit Point Loss",
-						"visible": true,
 						"name": "生命值损失",
+						"visible": true,
 						"formula": "1d8"
 					}
 				}
@@ -10139,8 +10139,8 @@
 			"effects": [
 				{
 					"ENG_name": "Physical Damage Resistances",
-					"foundryId": "tranquility",
 					"name": "物理伤害抗性",
+					"foundryId": "tranquility",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -10404,8 +10404,8 @@
 				},
 				{
 					"ENG_name": "+2 AC Bonus",
-					"foundryId": "treeOfLife1",
 					"name": "+2 AC 加值",
+					"foundryId": "treeOfLife1",
 					"duration": {
 						"value": 1,
 						"units": "minutes"
@@ -11157,8 +11157,8 @@
 			"effects": [
 				{
 					"ENG_name": "Speed Reduced 10 Ft.",
-					"foundryId": "wrath",
 					"name": "速度降低10尺",
+					"foundryId": "wrath",
 					"duration": {
 						"units": "seconds",
 						"expiry": "sourceEnd"

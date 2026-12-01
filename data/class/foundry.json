@@ -3125,7 +3125,7 @@
 							"value": 1
 						}
 					],
-					"description": "你在敏捷豁免上具有优势，除非你处于&Reference[Incapacitated]状态。"
+					"description": "你在敏捷豁免上具有优势，除非你处于&Reference[失能]状态。"
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -3398,7 +3398,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Rage|Barbarian|XPHB|1"
+									"uid": "狂暴|野蛮人|XPHB|1"
 								}
 							}
 						]
@@ -6560,7 +6560,7 @@
 						"max": "1"
 					},
 					"spell": {
-						"uuid": "@spell[至圣斩|xphb]"
+						"uuid": "@spell[至圣斩|XPHB]"
 					}
 				}
 			],
@@ -6909,7 +6909,7 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[猎人印记|xphb]",
+						"uuid": "@spell[猎人印记|XPHB]",
 						"spellbook": true,
 						"level": 1
 					}
@@ -9184,7 +9184,7 @@
 						"max": "1"
 					},
 					"spell": {
-						"uuid": "@spell[死者复活|xphb]",
+						"uuid": "@spell[死者复活|XPHB]",
 						"properties": [
 							"material"
 						],
@@ -14161,7 +14161,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Paladin|XPHB|3"
+									"uid": "引导神力|圣武士|XPHB|3"
 								}
 							}
 						]
@@ -14200,7 +14200,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Paladin|XPHB|3"
+									"uid": "引导神力|圣武士|XPHB|3"
 								}
 							}
 						]
@@ -14252,7 +14252,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Paladin|XPHB|3"
+									"uid": "引导神力|圣武士|XPHB|3"
 								}
 							}
 						]
@@ -14568,7 +14568,7 @@
 								"value": "-1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "Runic Mastery|Death Knight|WoW|Ebon Blade|WoW|15"
+									"uid": "符文精通|死亡骑士|WoW|黑锋|WoW|15"
 								}
 							},
 							{
@@ -14624,7 +14624,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "soul fragments|demon hunter|wow|demon hunter|wow|3"
+									"uid": "灵魂碎片|恶魔猎手|wow|恶魔猎手|wow|3"
 								}
 							}
 						]
@@ -14649,7 +14649,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "soul fragments|demon hunter|wow|demon hunter|wow|3"
+									"uid": "灵魂碎片|恶魔猎手|wow|恶魔猎手|wow|3"
 								}
 							}
 						]
@@ -14690,7 +14690,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "soul fragments|demon hunter|wow|demon hunter|wow|3"
+									"uid": "灵魂碎片|恶魔猎手|wow|恶魔猎手|wow|3"
 								}
 							}
 						]
@@ -14777,7 +14777,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "soul fragments|demon hunter|wow|demon hunter|wow|3"
+									"uid": "灵魂碎片|恶魔猎手|wow|恶魔猎手|wow|3"
 								}
 							}
 						]
@@ -14843,8 +14843,6 @@
 					}
 				]
 			},
-			"migrationVersion": 3,
-			"translator": "Kiwee",
 			"activities": [
 				{
 					"ENG_name": "Regain Soul Fragment",
@@ -14873,7 +14871,9 @@
 						"value": "30"
 					}
 				}
-			]
+			],
+			"migrationVersion": 3,
+			"translator": "Kiwee"
 		},
 		{
 			"ENG_name": "Spectral Sight",
@@ -15005,7 +15005,7 @@
 								"value": "2",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "soul fragments|demon hunter|wow|demon hunter|wow|3"
+									"uid": "灵魂碎片|恶魔猎手|wow|恶魔猎手|wow|3"
 								}
 							}
 						]
@@ -15051,7 +15051,7 @@
 								"value": "1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "Soul Fragments|Demon Hunter|WoW|Demon Hunter|WoW|3"
+									"uid": "灵魂碎片|恶魔猎手|WoW|恶魔猎手|WoW|3"
 								}
 							}
 						]
@@ -15096,7 +15096,7 @@
 								"value": "-1",
 								"target": {
 									"prop": "subclassFeature",
-									"uid": "Soul Fragments|Demon Hunter|WoW|Demon Hunter|WoW|3"
+									"uid": "灵魂碎片|恶魔猎手|WoW|恶魔猎手|WoW|3"
 								}
 							}
 						]
@@ -15373,7 +15373,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Rage|Barbarian|XPHB|1"
+									"uid": "狂暴|野蛮人|XPHB|1"
 								}
 							}
 						]
@@ -15397,7 +15397,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Rage|Barbarian|XPHB|1"
+									"uid": "狂暴|野蛮人|XPHB|1"
 								}
 							}
 						]
@@ -15421,7 +15421,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Rage|Barbarian|XPHB|1"
+									"uid": "狂暴|野蛮人|XPHB|1"
 								}
 							}
 						]
@@ -16868,7 +16868,7 @@
 						"value": "60"
 					},
 					"spell": {
-						"uuid": "@spell[神导术|xphb]",
+						"uuid": "@spell[神导术|XPHB]",
 						"spellbook": true
 					}
 				}
@@ -17819,7 +17819,7 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[解除魔法|xphb]",
+						"uuid": "@spell[解除魔法|XPHB]",
 						"level": 3
 					}
 				},
@@ -17904,7 +17904,7 @@
 						"type": "bonus"
 					},
 					"spell": {
-						"uuid": "@spell[维生术|xphb]",
+						"uuid": "@spell[维生术|XPHB]",
 						"spellbook": true
 					}
 				}
@@ -18342,7 +18342,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Cleric|XPHB|2"
+									"uid": "引导神力|牧师|XPHB|2"
 								}
 							}
 						]
@@ -18430,7 +18430,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Cleric|XPHB|2"
+									"uid": "引导神力|牧师|XPHB|2"
 								}
 							},
 							{
@@ -18535,7 +18535,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Cleric|XPHB|2"
+									"uid": "引导神力|牧师|XPHB|2"
 								}
 							}
 						]
@@ -18704,7 +18704,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Cleric|XPHB|2"
+									"uid": "引导神力|牧师|XPHB|2"
 								}
 							}
 						]
@@ -22729,7 +22729,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Monk's Focus|Monk|XPHB|2"
+									"uid": "武僧武功|武僧|XPHB|2"
 								}
 							}
 						]
@@ -22749,7 +22749,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Monk's Focus|Monk|XPHB|2"
+									"uid": "武僧武功|武僧|XPHB|2"
 								}
 							}
 						]
@@ -22815,7 +22815,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Monk's Focus|Monk|XPHB|2"
+									"uid": "武僧武功|武僧|XPHB|2"
 								}
 							}
 						]
@@ -23940,7 +23940,7 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[黑暗术|xphb]",
+						"uuid": "@spell[黑暗术|XPHB]",
 						"properties": [
 							"vocal",
 							"somatic",
@@ -24150,7 +24150,7 @@
 								"value": "1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Channel Divinity|Paladin|XPHB|3"
+									"uid": "引导神力|圣武士|XPHB|3"
 								}
 							}
 						]
@@ -24259,7 +24259,7 @@
 								"value": "-1",
 								"target": {
 									"prop": "classFeature",
-									"uid": "Lay on Hands|Paladin|XPHB|1"
+									"uid": "圣疗|圣武士|XPHB|1"
 								},
 								"scaling": {
 									"mode": "amount"
@@ -25798,17 +25798,17 @@
 						{
 							"ENG_name": "Beast of the Land",
 							"name": "大地野兽",
-							"uuid": "@creature[大地野兽|xphb]"
+							"uuid": "@creature[大地野兽|XPHB]"
 						},
 						{
 							"ENG_name": "Beast of the Sea",
 							"name": "海洋野兽",
-							"uuid": "@creature[海洋野兽|xphb]"
+							"uuid": "@creature[海洋野兽|XPHB]"
 						},
 						{
 							"ENG_name": "Beast of the Sky",
 							"name": "天空野兽",
-							"uuid": "@creature[天空野兽|xphb]"
+							"uuid": "@creature[天空野兽|XPHB]"
 						}
 					],
 					"bonuses": {
@@ -25860,17 +25860,17 @@
 						{
 							"ENG_name": "Beast of the Land",
 							"name": "大地野兽",
-							"uuid": "@creature[大地野兽|xphb]"
+							"uuid": "@creature[大地野兽|XPHB]"
 						},
 						{
 							"ENG_name": "Beast of the Sea",
 							"name": "海洋野兽",
-							"uuid": "@creature[海洋野兽|xphb]"
+							"uuid": "@creature[海洋野兽|XPHB]"
 						},
 						{
 							"ENG_name": "Beast of the Sky",
 							"name": "天空野兽",
-							"uuid": "@creature[天空野兽|xphb]"
+							"uuid": "@creature[天空野兽|XPHB]"
 						}
 					],
 					"bonuses": {
@@ -26945,7 +26945,7 @@
 						}
 					},
 					"spell": {
-						"uuid": "@spell[死者交谈|xphb]",
+						"uuid": "@spell[死者交谈|XPHB]",
 						"properties": [
 							"vocal",
 							"somatic",
@@ -27437,7 +27437,7 @@
 						"type": "bonus"
 					},
 					"spell": {
-						"uuid": "@spell[法师之手|xphb]"
+						"uuid": "@spell[法师之手|XPHB]"
 					}
 				}
 			],
@@ -27812,7 +27812,7 @@
 			"activities": [
 				{
 					"ENG_name": "Psychic Whispers (Free)",
-					"name": "心灵低语（无需功力）",
+					"name": "心灵低语（免费）",
 					"type": "utility",
 					"activation": {
 						"type": "action"
@@ -28017,7 +28017,7 @@
 			"activities": [
 				{
 					"ENG_name": "Psychic Veil (Free)",
-					"name": "灵能面纱（无需功力）",
+					"name": "灵能面纱（免费）",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/statuses/invisible.svg",
 					"activation": {
@@ -28112,7 +28112,7 @@
 			"activities": [
 				{
 					"ENG_name": "Rend Mind (Free)",
-					"name": "撕裂心智（无需功力）",
+					"name": "撕裂心智（免费）",
 					"type": "save",
 					"activation": {
 						"type": "",
@@ -28425,7 +28425,7 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[野兽召唤术|xphb]",
+						"uuid": "@spell[野兽召唤术|XPHB]",
 						"properties": [
 							"material"
 						],
@@ -28458,7 +28458,7 @@
 						]
 					},
 					"spell": {
-						"uuid": "@spell[野兽召唤术|xphb]",
+						"uuid": "@spell[野兽召唤术|XPHB]",
 						"properties": [
 							"material",
 							"concentration"
@@ -29738,10 +29738,10 @@
 					},
 					"profiles": [
 						{
-							"uuid": "@creature[天界灵魄（守护圣灵）|xphb]"
+							"uuid": "@creature[天界灵魄（守护圣灵）|XPHB]"
 						},
 						{
-							"uuid": "@creature[天界灵魄（复仇圣灵）|xphb]"
+							"uuid": "@creature[天界灵魄（复仇圣灵）|XPHB]"
 						}
 					],
 					"bonuses": {
@@ -29775,17 +29775,17 @@
 						{
 							"ENG_name": "Demon",
 							"name": "恶魔",
-							"uuid": "@creature[邪魔灵魄（恶魔）|xphb]"
+							"uuid": "@creature[邪魔灵魄（恶魔）|XPHB]"
 						},
 						{
 							"ENG_name": "Devil",
 							"name": "魔鬼",
-							"uuid": "@creature[邪魔灵魄（魔鬼）|xphb]"
+							"uuid": "@creature[邪魔灵魄（魔鬼）|XPHB]"
 						},
 						{
 							"ENG_name": "Yugoloth",
 							"name": "尤格罗斯魔",
-							"uuid": "@creature[邪魔灵魄（尤格罗斯魔）|xphb]"
+							"uuid": "@creature[邪魔灵魄（尤格罗斯魔）|XPHB]"
 						}
 					],
 					"bonuses": {
@@ -29819,13 +29819,13 @@
 					},
 					"profiles": [
 						{
-							"uuid": "@creature[亡灵灵魄（幽体）|xphb]"
+							"uuid": "@creature[亡灵灵魄（幽体）|XPHB]"
 						},
 						{
-							"uuid": "@creature[亡灵灵魄（骷髅）|xphb]"
+							"uuid": "@creature[亡灵灵魄（骷髅）|XPHB]"
 						},
 						{
-							"uuid": "@creature[亡灵灵魄（腐尸）|xphb]"
+							"uuid": "@creature[亡灵灵魄（腐尸）|XPHB]"
 						}
 					],
 					"bonuses": {
@@ -30238,7 +30238,7 @@
 						"max": "max(1,@abilities.cha.mod)"
 					},
 					"spell": {
-						"uuid": "@spell[迷踪步|xphb]",
+						"uuid": "@spell[迷踪步|XPHB]",
 						"level": 2,
 						"properties": [
 							"vocal",
@@ -30339,7 +30339,7 @@
 						"condition": "受到伤害后"
 					},
 					"spell": {
-						"uuid": "@spell[迷踪步|xphb]",
+						"uuid": "@spell[迷踪步|XPHB]",
 						"level": 2,
 						"properties": [
 							"vocal",
@@ -31150,7 +31150,7 @@
 			"activities": [
 				{
 					"ENG_name": "Hex Damage",
-					"name": "脆弱诅咒伤害",
+					"name": "诅咒伤害",
 					"type": "damage",
 					"activation": {
 						"type": "",
@@ -31373,7 +31373,6 @@
 					"duration": {
 						"units": "seconds"
 					},
-					"description": "当该生物拥有临时生命值时，它对除力场、暗蚀、心灵和光耀之外的所有伤害类型具有抗性。",
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
@@ -31465,7 +31464,8 @@
 							},
 							"mode": "ADD"
 						}
-					]
+					],
+					"description": "当该生物拥有临时生命值时，它对除力场、暗蚀、心灵和光耀之外的所有伤害类型具有抗性。"
 				}
 			],
 			"migrationVersion": 3
@@ -33126,7 +33126,7 @@
 						"type": "action"
 					},
 					"spell": {
-						"uuid": "@spell[死者复活|xphb]",
+						"uuid": "@spell[死者复活|XPHB]",
 						"properties": [
 							"material"
 						],
@@ -33736,17 +33736,17 @@
 						{
 							"ENG_name": "Air",
 							"name": "天空",
-							"uuid": "@creature[野兽灵魄（天空）|xphb]"
+							"uuid": "@creature[野兽灵魄（天空）|XPHB]"
 						},
 						{
 							"ENG_name": "Land",
 							"name": "大地",
-							"uuid": "@creature[野兽灵魄（大地）|xphb]"
+							"uuid": "@creature[野兽灵魄（大地）|XPHB]"
 						},
 						{
 							"ENG_name": "Water",
 							"name": "海洋",
-							"uuid": "@creature[野兽灵魄（海洋）|xphb]"
+							"uuid": "@creature[野兽灵魄（海洋）|XPHB]"
 						}
 					],
 					"bonuses": {
@@ -33793,17 +33793,17 @@
 						{
 							"ENG_name": "Fuming",
 							"name": "愤怒",
-							"uuid": "@creature[妖精灵魄（愤怒）|xphb]"
+							"uuid": "@creature[妖精灵魄（愤怒）|XPHB]"
 						},
 						{
 							"ENG_name": "Mirthful",
 							"name": "欢欣",
-							"uuid": "@creature[妖精灵魄（欢欣）|xphb]"
+							"uuid": "@creature[妖精灵魄（欢欣）|XPHB]"
 						},
 						{
 							"ENG_name": "Tricksy",
 							"name": "诡诈",
-							"uuid": "@creature[妖精灵魄（诡诈）|xphb]"
+							"uuid": "@creature[妖精灵魄（诡诈）|XPHB]"
 						}
 					],
 					"bonuses": {

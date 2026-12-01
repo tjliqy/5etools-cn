@@ -1514,6 +1514,9 @@
 			"conditionInflict": [
 				"incapacitated"
 			],
+			"savingThrow": [
+				"charisma"
+			],
 			"miscTags": [
 				"AAD"
 			],
@@ -2563,6 +2566,10 @@
 					]
 				}
 			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"savingThrow": [
 				"charisma"
 			],
@@ -3453,11 +3460,7 @@
 			},
 			"duration": [
 				{
-					"type": "timed",
-					"duration": {
-						"type": "minute",
-						"amount": 1
-					}
+					"type": "instant"
 				}
 			],
 			"meta": {
@@ -6775,10 +6778,7 @@
 				}
 			],
 			"range": {
-				"type": "point",
-				"distance": {
-					"type": "self"
-				}
+				"type": "special"
 			},
 			"components": {
 				"v": true,
@@ -7504,7 +7504,8 @@
 					"type": "timed",
 					"duration": {
 						"type": "hour",
-						"amount": 8
+						"amount": 8,
+						"upTo": true
 					}
 				}
 			],
@@ -9334,6 +9335,11 @@
 					]
 				}
 			],
+			"damageResist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
 			"conditionImmune": [
 				"prone"
 			],
@@ -10558,27 +10564,37 @@
 			],
 			"damageResist": [
 				"acid",
+				"bludgeoning",
 				"cold",
 				"fire",
 				"force",
 				"lightning",
 				"necrotic",
+				"piercing",
 				"poison",
 				"psychic",
 				"radiant",
+				"slashing",
 				"thunder"
 			],
 			"damageVulnerable": [
 				"acid",
+				"bludgeoning",
 				"cold",
 				"fire",
 				"force",
 				"lightning",
 				"necrotic",
+				"piercing",
 				"poison",
 				"psychic",
 				"radiant",
+				"slashing",
 				"thunder"
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
 			],
 			"affectsCreatureType": [
 				"aberration",
@@ -11020,7 +11036,7 @@
 				"你咒唤一场盛宴出现在你周围地面上未被占据的 10 尺{@variantrule 立方 [效应区域]|XPHB|立方}空间。盛宴需要 1 小时来享用，并会在这段时间结束后消失不见，而且下述增益效应在这 1 小时结束前不会生效。你可以让至多十二个生物一同分享盛宴。",
 				"所有享用了大餐的生物都会获得几种增益，且这些增益将持续 24 小时。该生物具有对毒素伤害的{@variantrule 抗性|XPHB}，并对{@condition 恐慌|XPHB}和{@condition 中毒|XPHB}状态具有{@variantrule 免疫|XPHB}。其{@variantrule 生命值|XPHB|生命值}上限也将提高{@dice 2d10}点，并获得等量的 {@variantrule 生命值|XPHB}。"
 			],
-			"damageImmune": [
+			"damageResist": [
 				"poison"
 			],
 			"conditionImmune": [
@@ -13062,6 +13078,10 @@
 					]
 				}
 			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"savingThrow": [
 				"charisma"
 			],
@@ -13958,7 +13978,11 @@
 			},
 			"duration": [
 				{
-					"type": "instant"
+					"type": "timed",
+					"duration": {
+						"type": "round",
+						"amount": 1
+					}
 				}
 			],
 			"entries": [
@@ -15888,7 +15912,8 @@
 					"type": "timed",
 					"duration": {
 						"type": "hour",
-						"amount": 1
+						"amount": 1,
+						"upTo": true
 					}
 				}
 			],
@@ -16440,6 +16465,10 @@
 			],
 			"entries": [
 				"法术结束前，你使触碰的一名自愿生物获得针对下述生物类型的防护：异怪、天族、元素、妖精、邪魔、亡灵。此防护提供下述几种增益。上述生物类型的生物对目标的攻击检定具有{@variantrule 劣势|XPHB}。目标不能被其附身，也不会因其陷入{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态。如果目标已经被具有上述生物类型的生物附身，或其{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态影响，目标后续进行的相关效应的豁免检定也将具有{@variantrule 优势|XPHB}。"
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened"
 			],
 			"affectsCreatureType": [
 				"aberration",
@@ -20964,7 +20993,8 @@
 					"type": "timed",
 					"duration": {
 						"type": "minute",
-						"amount": 1
+						"amount": 1,
+						"upTo": true
 					}
 				}
 			],
@@ -22175,6 +22205,21 @@
 				"一道{@condition 隐形|XPHB}的力场墙出现在施法距离内你指定的一点上。这面力场墙的朝向由你决定：你可以使力场墙成为水平或垂直的结界，亦可以使它形成一定倾角。它可以浮在空中，也可以立于某个坚固表面其上。你可以将它塑成半球状或球状（半径最长 10 尺），也可以塑成一个由十个 10 尺 × 10 尺的方板块构成的平面，而每块板块都必须要和至少一块其他板块相连。不管形状如何，力场墙的厚度总是 1/4 寸。力场墙将持续存在至法术终止。如果力场墙形成时穿过了某个生物所占据的空间，则该生物会被推到力场墙的一侧（由你来决定是哪一侧）。",
 				"没有任何事物可以通过物理方式穿过力场墙。力场墙免疫所有伤害，也不能被{@spell 解除魔法|XPHB}所解除，但法术{@spell 解离术|XPHB}可以使其立即摧毁。力场墙能够延伸进以太位面，因此可以阻断进入以太位面穿过墙壁旅行。"
 			],
+			"damageImmune": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"areaTags": [
 				"W"
 			],
@@ -22233,6 +22278,14 @@
 					]
 				}
 			],
+			"damageImmune": [
+				"cold",
+				"poison",
+				"psychic"
+			],
+			"damageVulnerable": [
+				"fire"
+			],
 			"damageInflict": [
 				"cold"
 			],
@@ -22289,6 +22342,10 @@
 				"如果你创造的跨度超过了 20 尺，你必须把每一块的大小减半来创造支撑。你可以对石墙进行粗略塑形，造出城垛等类似的东西。",
 				"这个墙是一个可以因受到伤害而被打破的石制物件。每块板块的AC为15，且该板块每有1寸厚度就有30点{@variantrule 生命值|XPHB}。其具有对毒素、心灵伤害的{@variantrule 免疫|XPHB}。当一块板块的{@variantrule 生命值|XPHB}降至0时则该板块被摧毁，而且与它相连的板块也可能会崩塌，具体由DM判断。",
 				"如果你在整个法术持续时间内一直保持住该法术的{@status 专注|XPHB}，则石墙将永久存在且不能被解除。如果你没能这么做，则石墙在法术终止时随即消失。"
+			],
+			"damageImmune": [
+				"poison",
+				"psychic"
 			],
 			"savingThrow": [
 				"dexterity"
@@ -22407,6 +22464,21 @@
 			"entries": [
 				"你触碰另一个自愿的生物，在法术终止前在你和目标之间建立一道神秘的连接。目标位于你身边 60 尺内时，其AC和豁免检定具有 +1 加值，且对所有伤害具有{@variantrule 抗性|XPHB}。此外，每当目标受到伤害时，你也会受到同样的伤害。",
 				"如果你的{@variantrule 生命值|XPHB}降至 0，或你与目标距离超过 60 尺，则该法术终止。如果再有守护之链被施展于两个已被连接生物中的任意一方时，原有的法术将立刻终止。"
+			],
+			"damageResist": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
 			],
 			"miscTags": [
 				"MAC",
@@ -22681,6 +22753,14 @@
 			"entries": [
 				"你和施法距离内至多十个自愿生物在法术持续时间内变为气化形态，其外观有如一团云雾。处于该云雾形态的生物具有 300 尺的{@variantrule 飞行速度|XPHB}且能够悬浮；具有{@variantrule 免疫|XPHB}对抗{@condition 倒地|XPHB}状态；并且具有{@variantrule 抗性|XPHB}对抗钝击、穿刺和挥砍伤害。该形态下的生物除执行{@action 疾走|XPHB}动作或使用{@action 魔法|XPHB}动作开始变回原形外不能执行其他动作。变回原形需要 1 分钟时间，在这段时间内该生物处于{@condition 震慑|XPHB}状态。在法术终止前，该生物还可以再次变成云雾形态，这同样需要执行{@action 魔法|XPHB}动作并花费 1 分钟进行变形。",
 				"如果法术终止时受术目标正以云雾形态飞行，则该目标将在 1 分钟内以每轮 60 尺的速度降落直至安全着陆。如果该生物降落 1 分钟后还没着陆，则在余下的距离中它将会如正常情况一样坠落。"
+			],
+			"damageResist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
+			"conditionImmune": [
+				"prone"
 			],
 			"conditionInflict": [
 				"stunned"

@@ -169,7 +169,7 @@ export class ConverterSpell extends ConverterBase {
 			const re = new RegExp(`(?<line>\\n${start}.*?)(?<suffix>\\n${end})`, "is");
 
 			txt = txt.replace(re, (...m) => {
-				return `\n${m.last().line.replace(/\n/g, " ").trim().replace(/ +/g, " ")}${m.last().suffix}`;
+				return `\n${m.at(-1).line.replace(/\n/g, " ").trim().replace(/ +/g, " ")}${m.at(-1).suffix}`;
 			});
 		}
 
@@ -315,11 +315,11 @@ export class ConverterSpell extends ConverterBase {
 					.map(tk => {
 						return tk
 							.replace(new RegExp(ConverterConst.STR_RE_CLASS, "i"), (...m) => {
-								classNames.push(m.last().name);
+								classNames.push(m.at(-1).name);
 								return "";
 							})
 							.replace(new RegExp(ConverterConst.STR_RE_CLASS_CN, "i"), (...m) => {
-								classNames.push(m.last().name);
+								classNames.push(m.at(-1).name);
 								return "";
 							})
 							.replace(/\s+/g, " ")
@@ -608,7 +608,7 @@ export class ConverterSpell extends ConverterBase {
 		let condition;
 		const durStr = durRaw
 			.replace(/\s+\((?<condition>see [^)]+)\)\s*$/, (...m) => {
-				condition = m.last().condition;
+				condition = m.at(-1).condition;
 				return "";
 			})
 			.trim();

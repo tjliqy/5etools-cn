@@ -67,13 +67,13 @@ export class LootGenGeneratorGemsArtObjects extends LootGenGeneratorBase {
 			});
 
 		const types = Object.keys(typeMap).map(it => Number(it)).sort(SortUtil.ascSort).reverse();
-		if (this._state.gao_targetGoldAmount < types.last()) return JqueryUtil.doToast({content: `目标金额 ${this._state.gao_targetGoldAmount} 金币无法生成宝石或艺术品！请提高目标金额。`, type: "warning"});
+		if (this._state.gao_targetGoldAmount < types.at(-1)) return JqueryUtil.doToast({content: `目标金额 ${this._state.gao_targetGoldAmount} 金币无法生成宝石或艺术品！请提高目标金额。`, type: "warning"});
 
 		// Map of <prop> -> <type> -> {<count>, <breakdown>}
 		const generated = {};
 
 		let budget = this._state.gao_targetGoldAmount;
-		while (budget >= types.last()) {
+		while (budget >= types.at(-1)) {
 			const validTypes = types.filter(it => it <= budget);
 			const type = RollerUtil.rollOnArray(validTypes);
 			const typeMetas = typeMap[type];

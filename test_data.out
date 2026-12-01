@@ -1,5 +1,5 @@
 
-> 5etools@2.41.3 test:data
+> 5etools@2.41.4 test:data
 > node test/test-all.js
 
 ##### LinkCheck passed! #####
@@ -42,7 +42,7 @@
 ##### EntityFileHandlerHomeCrafts passed! #####
 ##### EntityFileHandlerFoundryClass passed! #####
 ##### EntityFileHandlerFoundrySpells passed! #####
-	Run duration: 40.023s
+	Run duration: 33.423s
 ##### 正在核对 bestiary 数据的标记图 #####
 [ MISSING] ./img/bestiary/tokens/AATM/Animated Coffin.webp
 [ MISSING] ./img/bestiary/tokens/AATM/Factol Skall.webp
@@ -8202,6 +8202,7 @@
 [ MISSING] ./img/bestiary/tokens/WoW/Nerubian Crypt Fiend.webp
 [ MISSING] ./img/bestiary/tokens/WoW/Nerubian Venomancer.webp
 [ MISSING] ./img/bestiary/tokens/WoW/Nerubian Warrior.webp
+[ MISSING] ./img/bestiary/tokens/WoW/Onyxia.webp
 [ MISSING] ./img/bestiary/tokens/WoW/Pandarian Dragon Turtle.webp
 [ MISSING] ./img/bestiary/tokens/WoW/Pit Lord.webp
 [ MISSING] ./img/bestiary/tokens/WoW/Prince Tortheldrin.webp
@@ -8233,6 +8234,7 @@
 [ MISSING] ./img/bestiary/tokens/WoW/埃德温·范克里夫.webp
 [ MISSING] ./img/bestiary/tokens/WoW/基尔尼格.webp
 [ MISSING] ./img/bestiary/tokens/WoW/大检察官萨莉·怀特迈恩.webp
+[ MISSING] ./img/bestiary/tokens/WoW/奥妮克希亚.webp
 [ MISSING] ./img/bestiary/tokens/WoW/奥法师杜安.webp
 [ MISSING] ./img/bestiary/tokens/WoW/奥蕾莉亚·风行者.webp
 [ MISSING] ./img/bestiary/tokens/WoW/守门人克里克希尔.webp
@@ -19062,219 +19064,8 @@ Directory ./img/vehicles/tokens/XDMG doesn't exist!
 ##### 正在验证图片路径 #####
 ##### 正在检查缺失的页码 #####
 ##### 以下文件缺少页码 #####
-data/adventure/adventure-aitfr-avt.json:
-	adventureData        AitFR-AVT                        undefined
-data/adventure/adventure-aitfr-dn.json:
-	adventureData        AitFR-DN                         undefined
-data/adventure/adventure-aitfr-fcd.json:
-	adventureData        AitFR-FCD                        undefined
-data/adventure/adventure-aitfr-isf.json:
-	adventureData        AitFR-ISF                        undefined
-data/adventure/adventure-aitfr-thp.json:
-	adventureData        AitFR-THP                        undefined
-data/adventure/adventure-aud.json:
-	adventureData        AUD                              undefined
-data/adventure/adventure-azfyt.json:
-	adventureData        AZfyT                            undefined
-data/adventure/adventure-bgdia.json:
-	adventureData        BGDIA                            undefined
-data/adventure/adventure-bqdd.json:
-	adventureData        BQDD                             undefined
-data/adventure/adventure-cm.json:
-	adventureData        CM                               undefined
-data/adventure/adventure-coa.json:
-	adventureData        CoA                              undefined
-data/adventure/adventure-cos.json:
-	adventureData        CoS                              undefined
-data/adventure/adventure-crcotn.json:
-	adventureData        CRCotN                           undefined
-data/adventure/adventure-dd.json:
-	adventureData        DD                               undefined
-data/adventure/adventure-dde.json:
-	adventureData        DDE                              undefined
-data/adventure/adventure-dip.json:
-	adventureData        DIP                              undefined
-data/adventure/adventure-dosi.json:
-	adventureData        DoSI                             undefined
-data/adventure/adventure-drde-acfas.json:
-	adventureData        DrDe-ACfaS                       undefined
-data/adventure/adventure-drde-bd.json:
-	adventureData        DrDe-BD                          undefined
-data/adventure/adventure-drde-bts.json:
-	adventureData        DrDe-BtS                         undefined
-data/adventure/adventure-drde-das.json:
-	adventureData        DrDe-DaS                         undefined
-data/adventure/adventure-drde-dotsc.json:
-	adventureData        DrDe-DotSC                       undefined
-data/adventure/adventure-drde-fwtvc.json:
-	adventureData        DrDe-FWtVC                       undefined
-data/adventure/adventure-drde-sd.json:
-	adventureData        DrDe-SD                          undefined
-data/adventure/adventure-drde-tdon.json:
-	adventureData        DrDe-TDoN                        undefined
-data/adventure/adventure-drde-tfv.json:
-	adventureData        DrDe-TFV                         undefined
-data/adventure/adventure-drde-twoo.json:
-	adventureData        DrDe-TWoO                        undefined
-data/adventure/adventure-dsotdq.json:
-	adventureData        DSotDQ                           undefined
-data/adventure/adventure-efr.json:
-	adventureData        EFR                              undefined
-data/adventure/adventure-fraif-tllol.json:
-	adventureData        FRAiF                            undefined
-data/adventure/adventure-fs.json:
-	adventureData        FS                               undefined
-data/adventure/adventure-gos.json:
-	adventureData        GoS                              undefined
-data/adventure/adventure-hbtd.json:
-	adventureData        HBTD                             undefined
-data/adventure/adventure-hftt.json:
-	adventureData        HftT                             undefined
-data/adventure/adventure-hol.json:
-	adventureData        HoL                              undefined
-data/adventure/adventure-hotb.json:
-	adventureData        HotB                             undefined
-data/adventure/adventure-hotdq.json:
-	adventureData        HotDQ                            undefined
-data/adventure/adventure-icc.json:
-	adventureData        ICC                              undefined
-data/adventure/adventure-idrotf.json:
-	adventureData        IDRotF                           undefined
-data/adventure/adventure-imr.json:
-	adventureData        IMR                              undefined
-data/adventure/adventure-jttrc.json:
-	adventureData        JttRC                            undefined
-data/adventure/adventure-kftgv.json:
-	adventureData        KftGV                            undefined
-data/adventure/adventure-kkw.json:
-	adventureData        KKW                              undefined
-data/adventure/adventure-llk.json:
-	adventureData        LLK                              undefined
-data/adventure/adventure-lmop.json:
-	adventureData        LMoP                             undefined
-data/adventure/adventure-lox.json:
-	adventureData        LoX                              undefined
-data/adventure/adventure-lr.json:
-	adventureData        LR                               undefined
-data/adventure/adventure-lrdt.json:
-	adventureData        LRDT                             undefined
-data/adventure/adventure-mot-nss.json:
-	adventureData        MOT                              undefined
-data/adventure/adventure-nrh-ass.json:
-	adventureData        NRH-ASS                          undefined
-data/adventure/adventure-nrh-at.json:
-	adventureData        NRH-AT                           undefined
-data/adventure/adventure-nrh-avitw.json:
-	adventureData        NRH-AVitW                        undefined
-data/adventure/adventure-nrh-awol.json:
-	adventureData        NRH-AWoL                         undefined
-data/adventure/adventure-nrh-coi.json:
-	adventureData        NRH-CoI                          undefined
-data/adventure/adventure-nrh-tcmc.json:
-	adventureData        NRH-TCMC                         undefined
-data/adventure/adventure-nrh-tlt.json:
-	adventureData        NRH-TLT                          undefined
-data/adventure/adventure-oota.json:
-	adventureData        OotA                             undefined
-data/adventure/adventure-oow.json:
-	adventureData        OoW                              undefined
-data/adventure/adventure-pabtso.json:
-	adventureData        PaBTSO                           undefined
-data/adventure/adventure-pip.json:
-	adventureData        PiP                              undefined
-data/adventure/adventure-pota.json:
-	adventureData        PotA                             undefined
-data/adventure/adventure-qftis.json:
-	adventureData        QftIS                            undefined
-data/adventure/adventure-rmbre.json:
-	adventureData        RMBRE                            undefined
-data/adventure/adventure-rot.json:
-	adventureData        RoT                              undefined
-data/adventure/adventure-rtg.json:
-	adventureData        RtG                              undefined
-data/adventure/adventure-rwg.json:
-	adventureData        RWG                              undefined
-data/adventure/adventure-scc-arir.json:
-	adventureData        SCC-ARiR                         undefined
-data/adventure/adventure-scc-ck.json:
-	adventureData        SCC-CK                           undefined
-data/adventure/adventure-scc-hfmt.json:
-	adventureData        SCC-HfMT                         undefined
-data/adventure/adventure-scc-tmm.json:
-	adventureData        SCC-TMM                          undefined
-data/adventure/adventure-skt.json:
-	adventureData        SKT                              undefined
-data/adventure/adventure-sos.json:
-	adventureData        SoS                              undefined
-data/adventure/adventure-tftyp-atg.json:
-	adventureData        TftYP-AtG                        undefined
-data/adventure/adventure-tftyp-dit.json:
-	adventureData        TftYP-DiT                        undefined
-data/adventure/adventure-tftyp-tfof.json:
-	adventureData        TftYP-TFoF                       undefined
-data/adventure/adventure-tftyp-thsot.json:
-	adventureData        TftYP-THSoT                      undefined
-data/adventure/adventure-tftyp-toh.json:
-	adventureData        TftYP-ToH                        undefined
-data/adventure/adventure-tftyp-tsc.json:
-	adventureData        TftYP-TSC                        undefined
-data/adventure/adventure-tftyp-wpm.json:
-	adventureData        TftYP-WPM                        undefined
-data/adventure/adventure-tlk.json:
-	adventureData        TLK                              undefined
-data/adventure/adventure-toa.json:
-	adventureData        ToA                              undefined
-data/adventure/adventure-tofw.json:
-	adventureData        ToFW                             undefined
-data/adventure/adventure-tor.json:
-	adventureData        ToR                              undefined
-data/adventure/adventure-ttp.json:
-	adventureData        TTP                              undefined
-data/adventure/adventure-us.json:
-	adventureData        US                               undefined
-data/adventure/adventure-veor.json:
-	adventureData        VEoR                             undefined
-data/adventure/adventure-wbtw.json:
-	adventureData        WBtW                             undefined
-data/adventure/adventure-wdh.json:
-	adventureData        WDH                              undefined
-data/adventure/adventure-wdmm.json:
-	adventureData        WDMM                             undefined
-data/adventure/adventure-wtthc.json:
-	adventureData        WttHC                            undefined
-data/adventure/adventure-xmts.json:
-	adventureData        XMtS                             undefined
-data/backgrounds.json:
-	background           PL                               身败名裂的神经调校师
-	background           PL                               人造心智
-	background           PL                               变异通勤者
-	background           PL                               重构逃亡者
 data/bestiary/bestiary-dosi.json:
 	monster              DoSI                             梅洛敲诈者
-data/bestiary/bestiary-pl.json:
-	monster              PL                               亚当
-	monster              PL                               CEO 维克特拉·莫登海姆
-	monster              PL                               被造者
-	monster              PL                               回声
-	monster              PL                               空壳回声
-	monster              PL                               格尔塔·冯·奥布雷克
-	monster              PL                               亨德里克·冯·奥布雷克
-	monster              PL                               K-Nine
-	monster              PL                               拉莫迪亚布道者
-	monster              PL                               拉莫迪亚渗透者
-	monster              PL                               拉莫迪亚雇佣兵
-	monster              PL                               拉莫迪亚技术员
-	monster              PL                               鲁道夫·冯·奥布雷克
-	monster              PL                               破碎回声
-data/bestiary/bestiary-rwg.json:
-	monster              RWG                              莉雅尔
-data/bestiary/bestiary-wow.json:
-	monster              WoW                              熊形态
-	monster              WoW                              猫形态
-	monster              WoW                              邪能小鬼
-	monster              WoW                              地狱猎犬
-	monster              WoW                              地狱火
-	monster              WoW                              潜行萨特
 data/bestiary/bestiary-wtthc.json:
 	monster              WttHC                            掘地虫
 	monster              WttHC                            猬魔
@@ -19307,397 +19098,24 @@ data/bestiary/bestiary-wtthc.json:
 	monster              WttHC                            腐化鼠群
 	monster              WttHC                            枯藤缠绕怪
 	monster              WttHC                            紫腐菌
-data/book/book-aag.json:
-	bookData             AAG                              undefined
-data/book/book-ai.json:
-	bookData             AI                               undefined
-data/book/book-al.json:
-	bookData             AL                               undefined
-data/book/book-au.json:
-	bookData             AU                               undefined
-data/book/book-awm.json:
-	bookData             AWM                              undefined
-data/book/book-bam.json:
-	bookData             BAM                              undefined
-data/book/book-bgg.json:
-	bookData             BGG                              undefined
-data/book/book-bmt.json:
-	bookData             BMT                              undefined
-data/book/book-cabomp.json:
-	bookData             CaBoMP                           undefined
-data/book/book-dmg.json:
-	bookData             DMG                              undefined
-data/book/book-dmtcrg.json:
-	bookData             DMTCRG                           undefined
-data/book/book-dod.json:
-	bookData             DoD                              undefined
-data/book/book-efa.json:
-	bookData             EFA                              undefined
-data/book/book-egw.json:
-	bookData             EGW                              undefined
-data/book/book-erlw.json:
-	bookData             ERLW                             undefined
-data/book/book-fraif.json:
-	bookData             FRAiF                            undefined
-data/book/book-frhof.json:
-	bookData             FRHoF                            undefined
-data/book/book-ftd.json:
-	bookData             FTD                              undefined
-data/book/book-ggr.json:
-	bookData             GGR                              undefined
-data/book/book-hf.json:
-	bookData             HF                               undefined
-data/book/book-hffotm.json:
-	bookData             HFFotM                           undefined
-data/book/book-hflott.json:
-	bookData             HFLotT                           undefined
-data/book/book-mabjov.json:
-	bookData             MaBJoV                           undefined
-data/book/book-mcv1sc.json:
-	bookData             MCV1SC                           undefined
-data/book/book-mgelft.json:
-	bookData             MGELFT                           undefined
-data/book/book-mm.json:
-	bookData             MM                               undefined
-data/book/book-mot.json:
-	bookData             MOT                              undefined
-data/book/book-mpmm.json:
-	bookData             MPMM                             undefined
-data/book/book-mpp.json:
-	bookData             MPP                              undefined
-data/book/book-mtf.json:
-	bookData             MTF                              undefined
-data/book/book-oga.json:
-	bookData             OGA                              undefined
-data/book/book-paf.json:
-	bookData             PaF                              undefined
-data/book/book-phb.json:
-	bookData             PHB                              undefined
-data/book/book-pl.json:
-	bookData             PL                               undefined
-data/book/book-ps-a.json:
-	bookData             PSA                              undefined
-data/book/book-ps-d.json:
-	bookData             PSD                              undefined
-data/book/book-ps-i.json:
-	bookData             PSI                              undefined
-data/book/book-ps-k.json:
-	bookData             PSK                              undefined
-data/book/book-ps-x.json:
-	bookData             PSX                              undefined
-data/book/book-ps-z.json:
-	bookData             PSZ                              undefined
-data/book/book-rhw.json:
-	bookData             RHW                              undefined
-data/book/book-rmr.json:
-	bookData             RMR                              undefined
-data/book/book-sac.json:
-	bookData             SAC                              undefined
-data/book/book-sato.json:
-	bookData             SatO                             undefined
-data/book/book-scag.json:
-	bookData             SCAG                             undefined
-data/book/book-scc.json:
-	bookData             SCC                              undefined
-data/book/book-tce.json:
-	bookData             TCE                              undefined
-data/book/book-td.json:
-	bookData             TD                               undefined
-data/book/book-vgm.json:
-	bookData             VGM                              undefined
-data/book/book-vrgr.json:
-	bookData             VRGR                             undefined
-data/book/book-wow.json:
-	bookData             WoW                              undefined
-data/book/book-xdmg.json:
-	bookData             XDMG                             undefined
-data/book/book-xge.json:
-	bookData             XGE                              undefined
-data/book/book-xmm.json:
-	bookData             XMM                              undefined
-data/book/book-xphb.json:
-	bookData             XPHB                             undefined
-data/class/class-barbarian.json:
-	subclass             WoW                              元素道途
-	subclass             WoW                              灵体卫士道途
-	classFeature         WoW                              图腾
-	subclassFeature      WoW                              元素道途
-	subclassFeature      WoW                              怒火元素
-	subclassFeature      WoW                              元素回响
-	subclassFeature      WoW                              原初羁绊
-	subclassFeature      WoW                              元素过载
-	subclassFeature      WoW                              灵体卫士道途
-	subclassFeature      WoW                              灵魂守护者
-	subclassFeature      WoW                              精魂之盾
-	subclassFeature      WoW                              问道精魂
-	subclassFeature      WoW                              灵体之怒
-data/class/class-cleric.json:
-	subclass             WoW                              戒律领域
-	subclass             WoW                              暗影领域
-	subclassFeature      WoW                              救赎
-	subclassFeature      WoW                              戒律领域
-	subclassFeature      WoW                              戒律法术
-	subclassFeature      WoW                              神圣之矢
-	subclassFeature      WoW                              辉光屏障
-	subclassFeature      WoW                              终极苦修
-	subclassFeature      WoW                              噬灵瘟疫
-	subclassFeature      WoW                              暗影领域
-	subclassFeature      WoW                              暗影法术
-	subclassFeature      WoW                              暗影形态
-	subclassFeature      WoW                              消散
-	subclassFeature      WoW                              吸血鬼的拥抱
-data/class/class-deathknight.json:
-	class                WoW                              死亡骑士
-	subclass             WoW                              黑锋之誓
-	classFeature         WoW                              死亡缠绕
-	classFeature         WoW                              符文圣击
-	classFeature         WoW                              死亡骑士子职
-	classFeature         WoW                              信实坐骑
-	classFeature         WoW                              符文之击
-	classFeature         WoW                              强化死亡缠绕
-	subclassFeature      WoW                              黑锋之誓
-	subclassFeature      WoW                              黑锋之誓法术
-	subclassFeature      WoW                              符文熔铸
-	subclassFeature      WoW                              符文能量
-	subclassFeature      WoW                              死寂坚忍灵光
-	subclassFeature      WoW                              符文精通
-	subclassFeature      WoW                              四骑士之相
-data/class/class-demonhunter.json:
-	class                WoW                              恶魔猎手
-	subclass             WoW                              恶魔猎手
-	classFeature         WoW                              施法
-	classFeature         WoW                              熟练探险家
-	classFeature         WoW                              战斗风格
-	classFeature         WoW                              恶魔猎手子职
-	classFeature         WoW                              强化幽灵视觉
-	subclassFeature      WoW                              恶魔猎手
-	subclassFeature      WoW                              恶魔猎手法术
-	subclassFeature      WoW                              二段跳
-	subclassFeature      WoW                              灵魂裂劈
-	subclassFeature      WoW                              灵魂碎片
-	subclassFeature      WoW                              幽灵视觉
-	subclassFeature      WoW                              折磨
-	subclassFeature      WoW                              扰乱
-	subclassFeature      WoW                              战刃精通
-	subclassFeature      WoW                              伊利达雷学识
-	subclassFeature      WoW                              灵魂破碎
-data/class/class-druid.json:
-	class                WoW                              德鲁伊
-	subclass             WoW                              大地结社
-	subclass             WoW                              月亮结社
-	subclass             WoW                              星辰结社
-data/class/class-evoker.json:
-	class                WoW                              唤魔师
-	subclass             WoW                              龙族术法
-	subclassFeature      WoW                              龙族术法
-	subclassFeature      WoW                              唤魔师法术
-data/class/class-hunter.json:
-	class                WoW                              猎人
-	subclass             WoW                              驯兽师
-	subclass             WoW                              猎人
-data/class/class-mage.json:
-	class                WoW                              法师
-	subclass             WoW                              塑能师
-data/class/class-monk.json:
-	class                WoW                              武僧
-	subclass             WoW                              命流武者
-	subclass             WoW                              秘酿武者
-	subclass             WoW                              秘酿武者
-	subclass             WoW                              散打武者
-	subclassFeature      WoW                              附赠熟练
-	subclassFeature      WoW                              醉拳技巧
-	subclassFeature      WoW                              秘酿武者
-	subclassFeature      WoW                              强化魔法饮品
-	subclassFeature      WoW                              翻身而起
-	subclassFeature      WoW                              借力打力
-	subclassFeature      WoW                              秘酿
-	subclassFeature      WoW                              酣醉若狂
-	subclassFeature      WoW                              老练酒师
-	subclassFeature      WoW                              酣醉若狂
-	subclassFeature      WoW                              酿酒大师
-data/class/class-paladin.json:
-	class                WoW                              圣骑士
-	subclass             WoW                              奉献之誓
-	subclass             WoW                              神圣之誓
-	subclass             WoW                              神圣之誓
-	subclass             WoW                              复仇之誓
-	subclassFeature      WoW                              圣光道标
-	subclassFeature      WoW                              神圣之誓
-	subclassFeature      WoW                              神圣之誓法术
-	subclassFeature      WoW                              光明使者之辉
-	subclassFeature      WoW                              圣光灌注
-	subclassFeature      WoW                              神圣救赎
-data/class/class-priest.json:
-	class                WoW                              牧师
-	subclass             WoW                              戒律领域
-	subclass             WoW                              生命领域
-	subclass             WoW                              暗影领域
-	subclass             WoW                              战争领域
-data/class/class-ranger.json:
-	classFeature         WoW                              宠物专精
 data/class/class-rogue.json:
-	class                WoW                              潜行者
-	subclass             WoW                              刺客
-	subclass             WoW                              魂刃
-	subclass             WoW                              剑客
-	subclass             WoW                              剑客
 	subclassFeature      FRHoF                            敬怖之忠
 	subclassFeature      FRHoF                            三神门徒
-	subclassFeature      WoW                              梦幻舞步
-	subclassFeature      WoW                              潇洒无畏
-	subclassFeature      WoW                              剑客
-	subclassFeature      WoW                              潇洒气质
-	subclassFeature      WoW                              疾风连击
-	subclassFeature      WoW                              决斗大师
-data/class/class-shaman.json:
-	class                WoW                              萨满祭司
-	subclass             WoW                              狂战士道途
-	subclass             WoW                              元素道途
-	subclass             WoW                              灵体卫士道途
-	subclass             WoW                              世界树道途
 data/class/class-sorcerer.json:
 	subclassFeature      FRHoF                            辉耀之火
-data/class/class-warlock.json:
-	class                WoW                              术士
-	subclass             WoW                              邪魔宗主
-	subclass             WoW                              旧日支配者宗主
-data/class/class-warrior.json:
-	class                WoW                              战士
-	subclass             WoW                              战斗大师
-	subclass             WoW                              勇士
 data/class/class-wizard.json:
 	subclassFeature      FRHoF                            剑歌
 data/encounters.json:
 	encounter            FRAiF                            被遗忘的国度遭遇
-data/feats.json:
-	feat                 PL                               异变内构                                             "otherSources[0]"
-	feat                 PL                               灵魂回响                                             "otherSources[0]"
-	feat                 PL                               汇灵低语                                             "otherSources[0]"
-	feat                 PL                               共生存在                                             "otherSources[0]"
 data/items.json:
 	item                 WttHC                            消失之帽
-	item                 WoW                              塞纳里奥作战角鹰兽
 	item                 WttHC                            飘扬斗篷
-	item                 WoW                              恐狼
 	item                 WttHC                            恐怖头盔
-	item                 WoW                              雷象
-	item                 WoW                              飞行器
-	item                 WoW                              燃料
-	item                 WoW                              巨山羊
-	item                 WoW                              巨鬣狗
-	item                 WoW                              巨海马
-	item                 WoW                              诺莫瑞根工程装置
-	item                 WoW                              地精三轮摩托
-	item                 WoW                              狮鹫
-	item                 WoW                              陆行鸟
 	item                 WttHC                            霍莉的便利袋
-	item                 WoW                              科多兽
-	item                 WoW                              机械路霸
-	item                 WoW                              机械陆行鸟
-	item                 WoW                              机械师的摩托车
-	item                 WoW                              夜刃豹
-	item                 WoW                              熊猫人龙龟
 	item                 WttHC                            瘟疫乐笙
 	item                 WttHC                            浸毒廓尔喀刀
-	item                 WoW                              迅猛龙
 	item                 WttHC                            通讯石
 	item                 WttHC                            刺盾
-	item                 WoW                              热砂港器械
-	item                 WoW                              塔布羊
-	item                 WoW                              战马
-	item                 WoW                              骷髅战马
-	item                 WoW                              双足飞龙
-	item                 WoW                              斑马兽
-	item                 WoW                              骆驼                                               "otherSources[0]"
-	item                 WoW                              驮用马                                              "otherSources[0]"
-	item                 WoW                              乘用马                                              "otherSources[0]"
-data/languages.json:
-	language             WoW                              通用语
-	language             WoW                              通用手语
-	language             WoW                              初诞者密文
-	language             WoW                              达纳苏斯语
-	language             WoW                              龙语
-	language             WoW                              德莱尼语
-	language             WoW                              德鲁伊语
-	language             WoW                              矮人语
-	language             WoW                              艾瑞达语
-	language             WoW                              被遗忘者语
-	language             WoW                              熊怪语
-	language             WoW                              侏儒语
-	language             WoW                              地精语
-	language             WoW                              哈拉尼语
-	language             WoW                              卡利麦格语
-	language             WoW                              纳斯雷兹姆语
-	language             WoW                              纳兹加语
-	language             WoW                              纳格利什语
-	language             WoW                              蛛魔语
-	language             WoW                              食人魔语
-	language             WoW                              兽人语
-	language             WoW                              兽人手语
-	language             WoW                              熊猫人语
-	language             WoW                              其拉语
-	language             WoW                              沙拉萨语
-	language             WoW                              沙斯亚尔
-	language             WoW                              牛头人语
-	language             WoW                              萨拉斯语
-	language             WoW                              盗贼黑话
-	language             WoW                              泰坦语
-	language             WoW                              维库语
-	language             WoW                              狐人语
-	language             WoW                              赞达拉语
-data/optionalfeatures.json:
-	optionalfeature      WoW                              战斗怒吼
-	optionalfeature      WoW                              虚空召唤
-	optionalfeature      WoW                              腐蚀诅咒
-	optionalfeature      WoW                              挫志怒吼
-	optionalfeature      WoW                              弃子仆从
-	optionalfeature      WoW                              生命通道
-	optionalfeature      WoW                              英勇飞跃
-	optionalfeature      WoW                              军团召唤
-	optionalfeature      WoW                              恶魔学识大师
-	optionalfeature      WoW                              致死打击
-	optionalfeature      WoW                              军团契约
-	optionalfeature      WoW                              守护战技
-data/races.json:
-	race                 PL                               重生者                                              "otherSources[0]"
-data/rewards.json:
-	reward               WoW                              银色黎明护符
-	reward               WoW                              银色坚韧祝福
-	reward               WoW                              银色意志祝福
-	reward               WoW                              水栖宠物祝福
-	reward               WoW                              野兽宠物祝福
-	reward               WoW                              龙类宠物祝福
-	reward               WoW                              大地之环祝福
-	reward               WoW                              元素宠物祝福
-	reward               WoW                              先知祝福
-	reward               WoW                              飞行宠物祝福
-	reward               WoW                              人形宠物祝福
-	reward               WoW                              魔法宠物祝福
-	reward               WoW                              机械宠物祝福
-	reward               WoW                              原始雏龙祝福
-	reward               WoW                              亡灵宠物祝福
-	reward               WoW                              野生幼龙祝福
-	reward               WoW                              瓦尔哈拉祝福
-	reward               WoW                              安希护符
-	reward               WoW                              千里眼护符
-	reward               WoW                              德拉诺护符
-	reward               WoW                              潘达利亚护符
-	reward               WoW                              恐惧护符
-	reward               WoW                              女妖护符
-	reward               WoW                              燃烧军团护符
-	reward               WoW                              大地之环护符
-	reward               WoW                              上层精灵护符
-	reward               WoW                              上古之神护符
-	reward               WoW                              泰坦造物护符
-	reward               WoW                              赞达拉护符
-	reward               WoW                              发条护符
-	reward               WoW                              暗矛部落护符
-	reward               ICC                              地狱咆哮的战歌
-	reward               WoW                              大地守护者之视
-	reward               WoW                              银月城护符
-	reward               ICC                              乌瑞恩之力
-	reward               WoW                              大地守护者之击
-	reward               WoW                              野卫祝福
 ##### 正在验证冒险／书籍图片署名 #####
 Incomplete image credits        0/109 (0.00%) in "./data/adventure/adventure-hotdq.json"
 Incomplete image credits         0/86 (0.00%) in "./data/adventure/adventure-rot.json"
@@ -19834,150 +19252,151 @@ Incomplete image credits     144/160 (90.00%) in "./data/book/book-wow.json"
 [        JSON] 	Validating "data-bak/adventure/adventure-aitfr-avt.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-aitfr-dn.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-aitfr-fcd.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-aitfr-isf.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-aitfr-thp.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-aud.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-aitfr-isf.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-azfyt.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-bgdia.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-bqdd.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-cm.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-aud.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-bqgt.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-coa.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-crcotn.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-cm.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-dc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-dd.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-dde.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-bgdia.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-cos.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-dip.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-drde-acfas.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-bts.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-dotsc.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-tdon.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-twoo.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-efr.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-ffotr.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-dc.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-dde.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-das.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-coa.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-crcotn.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-bd.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-ditlcot.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-dosi.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-das.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-bts.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-drde-sd.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-dotsc.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-fwtvc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-drde-tfv.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-twoo.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-ffotr.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-efr.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-fs.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-gos.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-hotdq.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-jttrc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-fraif-tllol.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-gos.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-icc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-gotsf.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-hbtd.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-hfstcm.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-hftt.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-hol.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-hotb.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-imr.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-kftgv.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-lmop.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-cos.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-bd.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-drde-fwtvc.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-hotdq.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-drde-tdon.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-dsotdq.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-icc.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-imr.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-idrotf.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-lrdt.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-kkw.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-lk.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-llk.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-jttrc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-lox.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-lmop.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-kftgv.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-llk.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-lr.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-nrh-ass.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-lrdt.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-nrh-avitw.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-nrh-at.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-nrh-awol.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-lr.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-nrh-tlt.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-oota.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-mot-nss.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-nrh-avitw.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-nrh-tcmc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-nrh-coi.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-nrh-tcmc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-oow.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-pabtso.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-qftis.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-rmbre.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-rot.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-pip.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-pota.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-rtg.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-scc-hfmt.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-nrh-tlt.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-oota.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-qftis.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-scoee.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-scc-ck.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-sja.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-sdw.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-sos.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-slw.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-dit.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-thsot.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-atg.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-tfof.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-toh.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-wpm.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tofw.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-pabtso.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-rmbre.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-rot.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-rwg.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-scc-arir.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-scc-ck.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-scc-tmm.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-scoee.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-skt.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-sja.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-scc-hfmt.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-sdw.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-slw.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-sos.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-dit.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-atg.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-thsot.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-toh.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-tfof.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-wpm.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-tsc.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tlk.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-tofw.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-tor.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-ttp.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-us.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-uthftlh.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-vnotee.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-wbtw.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-wtthc.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-xmts.json"...
 [        JSON] 	Validating "data-bak/adventures.json"...
-[        JSON] 	Validating "data-bak/backgrounds.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-ttp.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-us.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-uthftlh.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-veor.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-wdmm.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-aitfr-fcd.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tftyp-tsc.json"...
-[        JSON] 	Validating "data-bak/adventure/adventure-tlk.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-toa.json"...
 [        JSON] 	Validating "data-bak/adventure/adventure-wdh.json"...
 [        JSON] 	Validating "data-bak/bastions.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-veor.json"...
+[        JSON] 	Validating "data-bak/adventure/adventure-wdmm.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-aatm.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-abh.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-ai.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-aitfr-dn.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-aitfr-fcd.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-aitfr-isf.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-aitfr-thp.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-au.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-bgdia.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-bgg.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-coa.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-dip.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-drde-bd.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-efa.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-egw.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-erlw.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-bmt.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-ggr.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-hol.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-fraif.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-gos.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-gotsf.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-hat-tg.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-hftt.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-abh.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-aud.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-awm.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-bgdia.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-bgg.json"...
+[        JSON] 	Validating "data-bak/backgrounds.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-bam.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-cm.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-cos.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-crcotn.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-bmt.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-efa.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-egw.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-esk.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-coa.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-dc.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-dip.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-ditlcot.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-dmg.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-dod.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-dosi.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-drde-bd.json"...
 [        JSON] 	Validating "data-bak/bestiary/bestiary-dsotdq.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-esk.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-ftd.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-imr.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-jttrc.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-erlw.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-fraif.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-ggr.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-gotsf.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-gos.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-hat-tg.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-hftt.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-hotb.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-hol.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-hotdq.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-icc.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-idrotf.json"...
 [        JSON] data-bak/bestiary/bestiary-icc.json
 [
   {
@@ -20012,9 +19431,6 @@ Incomplete image credits     144/160 (90.00%) in "./data/book/book-wow.json"
     "lineNumberEnd": 1710
   }
 ]
-[        JSON] 	Validating "data-bak/bestiary/bestiary-kftgv.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-kkw.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-hotb.json"...
-[        JSON] 	Validating "data-bak/bestiary/bestiary-icc.json"...
+[        JSON] 	Validating "data-bak/bestiary/bestiary-ftd.json"...
 Schema test failed (1 failure`).
 测试失败！

@@ -1,0 +1,1246 @@
+{
+	"bookData": [
+		{
+			"id": "XScreenWoW",
+			"source": "XScreenWoW",
+			"data": [
+				{
+					"ENG_name": "DM Screen",
+					"name": "城主帷幕",
+					"type": "section",
+					"entries": [
+						{
+							"type": "image",
+							"href": {
+								"type": "internal",
+								"path": "book/XScreenWoW/WoW DM Screen Art.webp"
+							},
+							"title": "地下城主帷幕：魔兽世界",
+							"credit": "Grzegorz Rutkowski"
+						},
+						{
+							"ENG_name": "Conditions",
+							"name": "条件",
+							"type": "entries",
+							"entries": [
+								{
+									"ENG_name": "Blinded",
+									"name": "目盲",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Charmed",
+									"name": "魅惑",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Deafened",
+									"name": "耳聋",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Exhaustion",
+									"name": "力竭",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Frightened",
+									"name": "恐慌",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Grappled",
+									"name": "受擒",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Incapacitated",
+									"name": "失能",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Invisible",
+									"name": "隐形",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Paralyzed",
+									"name": "麻痹",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Petrified",
+									"name": "石化",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Poisoned",
+									"name": "中毒",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Prone",
+									"name": "倒地",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Restrained",
+									"name": "束缚",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Stunned",
+									"name": "震慑",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Unconscious",
+									"name": "昏迷",
+									"type": "statblock",
+									"tag": "condition",
+									"source": "XPHB"
+								}
+							]
+						},
+						{
+							"ENG_name": "Tables",
+							"name": "表格",
+							"type": "entries",
+							"entries": [
+								{
+									"type": "table",
+									"caption": "动作",
+									"colLabels": [
+										"动作",
+										"概述"
+									],
+									"colStyles": [
+										"col-2",
+										"col-10"
+									],
+									"rows": [
+										[
+											"{@action 攻击|XPHB}",
+											"使用武器发动攻击或发动{@variantrule 徒手打击|XPHB}"
+										],
+										[
+											"{@action 疾走|XPHB}",
+											"在回合余下的时间里，给予自己等同于自身{@variantrule 速度|XPHB}的额外移动力。"
+										],
+										[
+											"{@action 撤离|XPHB}",
+											"你在这个回合的剩余时间内移动不会引发{@action 借机攻击|XPHB|借机攻击}。"
+										],
+										[
+											"{@action 回避|XPHB}",
+											"直到你下个回合开始时，攻击掷骰对你具有{@variantrule 劣势|XPHB}，并且你在进行敏捷豁免检定时具有{@variantrule 优势|XPHB}。如果你处于{@condition 失能|XPHB}状态或你的{@variantrule 速度|XPHB}为0，你将失去此增益。"
+										],
+										[
+											"{@action 协助|XPHB}",
+											"协助另一个生物进行属性或攻击检定，或进行急救。"
+										],
+										[
+											"{@action 躲藏|XPHB}",
+											"进行一次敏捷（{@skill 隐匿|XPHB}）检定。"
+										],
+										[
+											"{@action 影响|XPHB}",
+											"进行一次魅力（{@skill 欺瞒|XPHB}、{@skill 威吓|XPHB}、{@skill 表演|XPHB}或{@skill 游说|XPHB}）或感知（{@skill 驯兽|XPHB}）检定，以改变一个生物的态度。"
+										],
+										[
+											"{@action 魔法|XPHB}",
+											"施展一道法术、使用一个魔法物品或是使用一个魔法特性。"
+										],
+										[
+											"{@action 预备|XPHB}",
+											"做好执行某个动作的准备，该动作的触发时机或情况由你决定。"
+										],
+										[
+											"{@action 搜索|XPHB}",
+											"进行一次感知（{@skill 洞悉|XPHB}、{@skill 医药|XPHB}、{@skill 察觉|XPHB}或{@skill 求生|XPHB}）检定。"
+										],
+										[
+											"{@action 研究|XPHB}",
+											"进行一次智力（{@skill 奥秘|XPHB}、{@skill 历史|XPHB}、{@skill 调查|XPHB}、{@skill 自然|XPHB}或{@skill 宗教|XPHB}）检定。"
+										],
+										[
+											"{@action 操作|XPHB}",
+											"使用一个非魔法物件。"
+										]
+									],
+									"footnotes": [
+										"{@i 完整的动作定义请参见《玩家手册》的规则术语表。}"
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "即兴伤害",
+									"colLabels": [
+										"骰子",
+										"范例"
+									],
+									"colStyles": [
+										"col-2 text-center",
+										"col-10"
+									],
+									"rows": [
+										[
+											"{@damage 1d10}",
+											"被炭烫伤，被倒下的书柜砸伤，被毒针刺伤"
+										],
+										[
+											"{@damage 2d10}",
+											"被闪电劈中，跌进火坑中"
+										],
+										[
+											"{@damage 4d10}",
+											"在坍塌的隧道里被落下的碎石砸中，滚入装满强酸的桶里"
+										],
+										[
+											"{@damage 10d10}",
+											"被紧实的墙壁碾压，被飞旋的钢铁利刃击中，淌过熔岩"
+										],
+										[
+											"{@damage 18d10}",
+											"淹没进熔岩里，被坠毁的飞行堡垒砸中"
+										],
+										[
+											"{@damage 24d10}",
+											"翻滚进入火元素位面的火漩涡中，被神一般的生物或月球大小的怪物的巨颚压碎"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "伤害严重性与等级",
+									"colLabels": [
+										"角色等级",
+										"妨碍",
+										"致命"
+									],
+									"colStyles": [
+										"col-4 text-center",
+										"col-4 text-center",
+										"col-4 text-center"
+									],
+									"rows": [
+										[
+											"1\u20134",
+											"5 ({@damage 1d10})",
+											"11 ({@damage 2d10})"
+										],
+										[
+											"5\u201310",
+											"11 ({@damage 2d10})",
+											"22 ({@damage 4d10})"
+										],
+										[
+											"11\u201316",
+											"22 ({@damage 4d10})",
+											"55 ({@damage 10d10})"
+										],
+										[
+											"17\u201320",
+											"55 ({@damage 10d10})",
+											"99 ({@damage 18d10})"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"ENG_name": "Long Jump",
+									"name": "跳远",
+									"type": "statblock",
+									"tag": "variantrule",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "High Jump",
+									"name": "跳高",
+									"type": "statblock",
+									"tag": "variantrule",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Concentration",
+									"name": "专注",
+									"type": "statblock",
+									"tag": "status",
+									"source": "XPHB"
+								},
+								{
+									"ENG_name": "Death Saving Throws",
+									"name": "死亡豁免检定",
+									"type": "statblock",
+									"tag": "variantrule",
+									"source": "XScreen"
+								},
+								{
+									"type": "table",
+									"caption": "技能",
+									"colLabels": [
+										"技能",
+										"属性"
+									],
+									"colStyles": [
+										"col-6",
+										"col-6"
+									],
+									"rows": [
+										[
+											"{@skill 特技|XPHB}",
+											"敏捷"
+										],
+										[
+											"{@skill 驯兽|XPHB}",
+											"感知"
+										],
+										[
+											"{@skill 奥秘|XPHB}",
+											"智力"
+										],
+										[
+											"{@skill 运动|XPHB}",
+											"力量"
+										],
+										[
+											"{@skill 欺瞒|XPHB}",
+											"魅力"
+										],
+										[
+											"{@skill 历史|XPHB}",
+											"智力"
+										],
+										[
+											"{@skill 洞悉|XPHB}",
+											"感知"
+										],
+										[
+											"{@skill 威吓|XPHB}",
+											"魅力"
+										],
+										[
+											"{@skill 调查|XPHB}",
+											"智力"
+										],
+										[
+											"{@skill 医药|XPHB}",
+											"感知"
+										],
+										[
+											"{@skill 自然|XPHB}",
+											"智力"
+										],
+										[
+											"{@skill 察觉|XPHB}",
+											"感知"
+										],
+										[
+											"{@skill 表演|XPHB}",
+											"魅力"
+										],
+										[
+											"{@skill 游说|XPHB}",
+											"魅力"
+										],
+										[
+											"{@skill 宗教|XPHB}",
+											"智力"
+										],
+										[
+											"{@skill 巧手|XPHB}",
+											"敏捷"
+										],
+										[
+											"{@skill 隐匿|XPHB}",
+											"敏捷"
+										],
+										[
+											"{@skill 求生|XPHB}",
+											"感知"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "范例难度等级",
+									"colLabels": [
+										"任务难度",
+										"DC"
+									],
+									"colStyles": [
+										"col-10",
+										"col-2 text-center"
+									],
+									"rows": [
+										[
+											"非常容易",
+											"5"
+										],
+										[
+											"容易",
+											"10"
+										],
+										[
+											"中型",
+											"15"
+										],
+										[
+											"困难",
+											"20"
+										],
+										[
+											"非常困难",
+											"25"
+										],
+										[
+											"近乎不可能",
+											"30"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "物件护甲等级",
+									"colLabels": [
+										"AC",
+										"物质"
+									],
+									"colStyles": [
+										"col-2 text-center",
+										"col-10"
+									],
+									"rows": [
+										[
+											"11",
+											"布料、纸张、绳索"
+										],
+										[
+											"13",
+											"水晶、玻璃、冰"
+										],
+										[
+											"15",
+											"木"
+										],
+										[
+											"17",
+											"石"
+										],
+										[
+											"19",
+											"铁、钢铁"
+										],
+										[
+											"21",
+											"秘银"
+										],
+										[
+											"23",
+											"精金"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "物件生命值",
+									"colLabels": [
+										"体型",
+										"脆弱",
+										"牢固"
+									],
+									"colStyles": [
+										"col-6",
+										"col-3",
+										"col-3"
+									],
+									"rows": [
+										[
+											"微型（瓶子、锁）",
+											"2 ({@dice 1d4})",
+											"5 ({@dice 2d4})"
+										],
+										[
+											"小型（宝箱、鲁特琴）",
+											"3 ({@dice 1d6})",
+											"10 ({@dice 3d6})"
+										],
+										[
+											"中型（圆桶、吊灯）",
+											"4 ({@dice 1d8})",
+											"18 ({@dice 4d8})"
+										],
+										[
+											"大型（矿车、餐桌）",
+											"5 ({@dice 1d10})",
+											"27 ({@dice 5d10})"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "掩护",
+									"colLabels": [
+										"遮蔽等级",
+										"对目标的增益"
+									],
+									"colStyles": [
+										"col-3",
+										"col-9"
+									],
+									"rows": [
+										[
+											"半身掩护",
+											"AC和敏捷豁免检定获得 +2 加值"
+										],
+										[
+											"四分之三掩护",
+											"AC和敏捷豁免检定获得 +5 加值"
+										],
+										[
+											"全身掩护",
+											"不能被直接选作目标"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "遮蔽区域",
+									"colLabels": [
+										"昏暗",
+										"效果",
+										"范例"
+									],
+									"colStyles": [
+										"col-3",
+										"col-5",
+										"col-4"
+									],
+									"rows": [
+										[
+											"{@variantrule 轻度遮蔽|XPHB}",
+											"生物在依赖视觉的感知（{@skill 察觉|XPHB}）检定上有{@variantrule 劣势|XPHB}",
+											"{@variantrule 微光光照|XPHB}, 零星的雾，中等植被"
+										],
+										[
+											"{@variantrule 重度遮蔽|XPHB}",
+											"生物实际上处于{@condition 目盲|XPHB}状态",
+											"{@variantrule 黑暗|XPHB}, 浓雾，茂密的植被"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableIgnore": true
+										}
+									}
+								},
+								{
+									"type": "inset",
+									"entries": [
+										{
+											"type": "table",
+											"caption": "旅行地形",
+											"colLabels": [
+												"地形",
+												"最大步调",
+												"觅食DC",
+												"导航DC",
+												"搜索DC"
+											],
+											"colStyles": [
+												"col-2",
+												"col-2 text-center",
+												"col-2 text-center",
+												"col-2 text-center",
+												"col-2 text-center"
+											],
+											"rows": [
+												[
+													"极地",
+													"快速*",
+													"20",
+													"10",
+													"10"
+												],
+												[
+													"海岸",
+													"普通",
+													"10",
+													"5",
+													"15"
+												],
+												[
+													"荒漠",
+													"普通",
+													"20",
+													"10",
+													"10"
+												],
+												[
+													"森林",
+													"普通",
+													"10",
+													"15",
+													"15"
+												],
+												[
+													"草地",
+													"快速",
+													"15",
+													"5",
+													"15"
+												],
+												[
+													"山丘",
+													"普通",
+													"15",
+													"10",
+													"15"
+												],
+												[
+													"山地",
+													"缓速",
+													"20",
+													"15",
+													"20"
+												],
+												[
+													"沼泽",
+													"缓速",
+													"10",
+													"15",
+													"20"
+												],
+												[
+													"幽暗地域",
+													"普通",
+													"20",
+													"10",
+													"20"
+												],
+												[
+													"城市",
+													"普通",
+													"20",
+													"15",
+													"15"
+												],
+												[
+													"水路",
+													"特殊†",
+													"15",
+													"10",
+													"15"
+												]
+											],
+											"footnotes": [
+												"*要在极地地形内保持快速步调，适当的装备（如滑雪板）不可或缺。",
+												"†角色的水路旅行速度取决于他们乘坐的载具。"
+											],
+											"data": {
+												"genTables": {
+													"tableIgnore": true
+												}
+											}
+										},
+										{
+											"type": "table",
+											"caption": "旅行步调",
+											"colLabelRows": [
+												[
+													"",
+													{
+														"type": "cellHeader",
+														"style": "th-skewer",
+														"width": 3,
+														"entry": "每...旅行的距离"
+													}
+												],
+												[
+													"步调",
+													"分钟",
+													"小时",
+													"天",
+													"感知*",
+													"敏捷*"
+												]
+											],
+											"colStyles": [
+												"col-2",
+												"col-2 text-center",
+												"col-2 text-center",
+												"col-2 text-center",
+												"col-2 text-center",
+												"col-2 text-center"
+											],
+											"rows": [
+												[
+													"快速",
+													"400 尺",
+													"4 里",
+													"30 里",
+													"D",
+													"D"
+												],
+												[
+													"普通",
+													"300 尺",
+													"3 里",
+													"24里",
+													"\u2014",
+													"D"
+												],
+												[
+													"缓速",
+													"200 尺",
+													"2 里",
+													"18里",
+													"A",
+													"\u2014"
+												]
+											],
+											"footnotes": [
+												"*优势（A）或劣势（D）适用于感知（{@skill 察觉|XPHB}或{@skill 求生|XPHB}）（感知）和敏捷（{@skill 隐匿|XPHB}）（敏捷）检定。"
+											],
+											"data": {
+												"genTables": {
+													"tableChapterIgnore": true
+												}
+											}
+										}
+									]
+								},
+								{
+									"type": "table",
+									"caption": "联盟语言与派系",
+									"colLabels": [
+										"{@dice 1d12}",
+										"语言",
+										"起源",
+										"派系"
+									],
+									"colStyles": [
+										"col-3 text-center",
+										"col-3",
+										"col-3",
+										"col-3"
+									],
+									"rows": [
+										[
+											"\u2014",
+											"{@language 通用语|WoW}",
+											"{@race 人类|WoW|人类}",
+											"暴风城"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 1
+												}
+											},
+											"{@language 通用手语|WoW}",
+											"{@race 人类|WoW|人类}",
+											"暴风城"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"min": 2,
+													"max": 3
+												}
+											},
+											"{@language 达纳苏斯语|WoW}",
+											"{@race 精灵|WoW|暗夜精灵}",
+											"达纳苏斯"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 4
+												}
+											},
+											"{@language 龙语|WoW}",
+											"巨龙",
+											"黑卫营"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"min": 5,
+													"max": 6
+												}
+											},
+											"{@language 德莱尼语|WoW}",
+											"{@race 德莱尼|WoW|德莱尼}",
+											"{@i 埃索达}"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"min": 7,
+													"max": 8
+												}
+											},
+											"{@language 矮人语|WoW}",
+											"{@race 矮人|WoW|矮人}",
+											"铁炉堡"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 9
+												}
+											},
+											"{@language 侏儒语|WoW}",
+											"{@race 侏儒|WoW|侏儒}",
+											"诺莫瑞根"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 10
+												}
+											},
+											"{@language 哈拉尼语|WoW}",
+											"{@race 哈籁尼尔|WoW}",
+											"\u2014"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 11
+												}
+											},
+											"{@language 熊猫人语|WoW}",
+											"{@race 熊猫人|WoW}",
+											"土水派"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 12
+												}
+											},
+											"{@language 萨拉斯语|WoW}",
+											"{@race 精灵|WoW|高等精灵}",
+											"达纳苏斯"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableChapterIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "部落语言和派系",
+									"colLabels": [
+										"{@dice 1d12}",
+										"语言",
+										"起源",
+										"派系"
+									],
+									"colStyles": [
+										"col-3 text-center",
+										"col-3",
+										"col-3",
+										"col-3"
+									],
+									"rows": [
+										[
+											"\u2014",
+											"{@language 兽人语|WoW}",
+											"{@race 兽人|WoW|兽人}",
+											"奥格瑞玛"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 1
+												}
+											},
+											"{@language 兽人手语|WoW}",
+											"{@race 兽人|WoW|兽人}",
+											"奥格瑞玛"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 2
+												}
+											},
+											"{@language 龙语|WoW}",
+											"巨龙",
+											"暗爪营"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 3
+												}
+											},
+											"{@language 地精语|WoW}",
+											"{@race 地精|WoW|地精}",
+											"比尔吉沃特财团"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 4
+												}
+											},
+											"{@language 被遗忘者语|WoW}",
+											"{@race 被遗忘者|WoW}",
+											"幽暗城"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 5
+												}
+											},
+											"{@language 哈拉尼语|WoW}",
+											"{@race 哈籁尼尔|WoW}",
+											"\u2014"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 6
+												}
+											},
+											"{@language 熊猫人语|WoW}",
+											"{@race 熊猫人|WoW}",
+											"火金派"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 7
+												}
+											},
+											"{@language 沙拉萨语|WoW}",
+											"{@race 精灵|WoW|夜之子}",
+											"银月城"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"min": 8,
+													"max": 9
+												}
+											},
+											"{@language 牛头人语|WoW}",
+											"{@race 牛头人|WoW|牛头人}",
+											"雷霆崖"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 10
+												}
+											},
+											"{@language 萨拉斯语|WoW}",
+											"{@race 精灵|WoW|高等精灵}",
+											"银月城"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 11
+												}
+											},
+											"{@language 狐人语|WoW}",
+											"{@race 狐人|WoW|狐人}",
+											"奥格瑞玛"
+										],
+										[
+											{
+												"type": "cell",
+												"roll": {
+													"exact": 12
+												}
+											},
+											"{@language 赞达拉语|WoW}",
+											"{@race 巨魔|WoW|巨魔}",
+											"暗矛部落"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableChapterIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "通用声望福利",
+									"colLabels": [
+										"声望值",
+										"增益"
+									],
+									"colStyles": [
+										"col-2",
+										"col-10"
+									],
+									"rows": [
+										[
+											"友好（3+）",
+											"该阵营的其他成员默认对你{@variantrule 友好【态度】|XPHB|友好}。"
+										],
+										[
+											"受尊敬（10+）",
+											"派系商人提供10%折扣（最高至非普通魔法物品）"
+										],
+										[
+											"受尊敬（25+）",
+											"15%折扣（最高稀有魔法物品）"
+										],
+										[
+											"崇高（50+）",
+											"25%折扣（最高至珍稀魔法物品）"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableChapterIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "采集专业",
+									"colLabels": [
+										"地区等级",
+										"采集 DC",
+										"稀有DC",
+										"通用语数值",
+										"稀有度价值"
+									],
+									"colStyles": [
+										"col-2",
+										"col-2 text-center",
+										"col-2 text-center",
+										"col-2 text-center",
+										"col-2 text-center"
+									],
+									"rows": [
+										[
+											"1\u20134",
+											"10",
+											"15",
+											"10 GP",
+											"25 GP"
+										],
+										[
+											"5\u201310",
+											"12",
+											"17",
+											"50 GP",
+											"100 GP"
+										],
+										[
+											"11\u201316",
+											"15",
+											"20",
+											"250 GP",
+											"500 GP"
+										],
+										[
+											"17\u201320",
+											"17",
+											"22",
+											"1,000 GP",
+											"2,500 GP"
+										],
+										[
+											"终局",
+											"20",
+											"25",
+											"5,000 GP",
+											"7,500 GP"
+										]
+									],
+									"footnotes": [
+										"角色在每次旅程阶段使用一次采集职业进行感知（{@skill 求生|XPHB}）检定，检定成功则每天发现一份资源。如果检定结果超过采集DC 5点或更多（如稀有DC列所示），则一份资源为稀有。"
+									],
+									"data": {
+										"genTables": {
+											"tableChapterIgnore": true
+										}
+									}
+								},
+								{
+									"type": "table",
+									"caption": "稀有语言",
+									"colLabels": [
+										"语言",
+										"起源"
+									],
+									"colStyles": [
+										"col-6",
+										"col-6"
+									],
+									"rows": [
+										[
+											"{@language 初诞者密文|WoW}",
+											"初诞者"
+										],
+										[
+											"{@language 德鲁伊语|WoW}",
+											"德鲁伊结社"
+										],
+										[
+											"{@language 艾瑞达语|WoW}",
+											"燃烧军团的恶魔"
+										],
+										[
+											"{@language 熊怪语|WoW}",
+											"熊怪"
+										],
+										[
+											"{@language 卡利麦格语|WoW}",
+											"元素"
+										],
+										[
+											"{@language 纳斯雷兹姆语|WoW}",
+											"纳斯雷兹姆"
+										],
+										[
+											"{@language 纳兹加语|WoW}",
+											"纳迦"
+										],
+										[
+											"{@language 纳格利什语|WoW}",
+											"鱼人"
+										],
+										[
+											"{@language 蛛魔语|WoW}",
+											"蛛魔"
+										],
+										[
+											"{@language 食人魔语|WoW}",
+											"食人魔们"
+										],
+										[
+											"{@language 其拉语|WoW}",
+											"其拉语"
+										],
+										[
+											"{@language 沙斯亚尔|WoW}",
+											"上古之神"
+										],
+										[
+											"{@language 盗贼黑话|WoW}",
+											"各种犯罪公会"
+										],
+										[
+											"{@language 泰坦语|WoW}",
+											"泰坦"
+										],
+										[
+											"{@language 维库语|WoW}",
+											"维库语"
+										]
+									],
+									"data": {
+										"genTables": {
+											"tableChapterIgnore": true
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	]
+}

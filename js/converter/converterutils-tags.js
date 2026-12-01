@@ -1,6 +1,6 @@
 import {SITE_STYLE__CLASSIC, SITE_STYLE__ONE} from "../consts.js";
 import {VetoolsConfig} from "../utils-config/utils-config-config.js";
-import {ConverterTaggerInitializable} from "./converterutils-taggerbase.js";
+import {ConverterTaggerInitializable} from "./converterutils-tagger-base.js";
 import {WALKER_CONVERTER, WALKER_CONVERTER_KEY_BLOCKLIST} from "./converterutils-walker.js";
 
 export class TagUtil {
@@ -74,7 +74,7 @@ export class TaggerUtils {
 
 		const pattern = [...new Set(names)]
 			.sort((a, b) => b.length - a.length || SortUtil.ascSort(a, b))
-			.map(it => it.escapeRegexp())
+			.map(RegExp.escape)
 			.join("|");
 		return new RegExp(isExact ? `^(?<name>${pattern})$` : `(?<!\\w)(?<name>${pattern})(?!\\w)`, flags || "");
 	}
@@ -307,8 +307,8 @@ export class TagCondition extends ConverterTaggerInitializable {
 			.filter(cond => cond.source === Parser.SRC_PHB);
 
 		const conditions = [
-			...conditionsPhb.map(it => it.name.toLowerCase().escapeRegexp()),
-			...(conditionsBrew || []).map(it => it.name.toLowerCase().escapeRegexp()),
+			...conditionsPhb.map(it => RegExp.escape(it.name.toLowerCase())),
+			...(conditionsBrew || []).map(it => RegExp.escape(it.name.toLowerCase())),
 		];
 		this._conditionMatcher = new RegExp(`(?<name>${conditions.join("|")})`, "g");
 		this._conditionSourceMapBrew = conditionsBrew.mergeMap(({name, source}) => ({[name.toLowerCase()]: source}));
@@ -493,6 +493,8 @@ export class TagCondition extends ConverterTaggerInitializable {
 	static _collectInflictedConditions (str, {inflictedSet, inflictedAllowlist} = {}) {
 		if (!inflictedSet) return;
 
+		str = Renderer.stripTags(str, {allowlistTags: new Set(["@condition"])});
+
 		TagCondition._CONDITION_INFLICTED_MATCHERS.forEach(re => str.replace(re, (...m) => {
 			this._collectInflictedConditions_withAllowlist({inflictedSet, inflictedAllowlist, cond: m[1]});
 
@@ -555,7 +557,7 @@ export class TagCondition extends ConverterTaggerInitializable {
 
 	// region Run basic tagging
 	static _tryRun (ent, {styleHint = null, blocklistNames = null} = {}) {
-		if (blocklistNames) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
+		if (blocklistNames && ent.name) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
 
 		return WALKER_CONVERTER.walk(
 			ent,
@@ -570,7 +572,7 @@ export class TagCondition extends ConverterTaggerInitializable {
 	static _tryRunStrictCapsWords (ent, {styleHint = null, blocklistNames = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
-		if (blocklistNames) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
+		if (blocklistNames && ent.name) blocklistNames = blocklistNames.getWithBlocklistIgnore([ent.name]);
 
 		return WALKER_CONVERTER.walk(
 			ent,
@@ -646,7 +648,7 @@ export class DiceConvert {
 		}
 	}
 
-	static getTaggedEntry (entry) {
+	static tryRun (entry) {
 		return this._getConvertedEntry({entry});
 	}
 
@@ -689,14 +691,14 @@ export class DiceConvert {
 			str = str
 				// Handle e.g. `+3 to hit`
 				// Handle e.g. `+3 plus PB to hit`
-				.replace(/(?<op>[-+])?(?<bonus>\d+(?: (?:plus|minus|[-+]) PB)?)(?= to hit\b)/g, (...m) => `{@hit ${m.last().op === "-" ? "-" : ""}${m.last().bonus}}`)
+				.replace(/(?<op>[-+])?(?<bonus>\d+(?: (?:plus|minus|[-+]) PB)?)(?= to hit\b)/g, (...m) => `{@hit ${m.at(-1).op === "-" ? "-" : ""}${m.at(-1).bonus}}`)
 				// Handle E.g. "命中+3"
 				// Handle E.g. "命中+3 加 PB"
-				.replace(/(?<=命中)(?<op>[-+])?(?<bonus>\d+(?: ?[-+加减] ?PB)?)/g, (...m) => `{@hit ${m.last().op === "-" ? "-" : ""}${m.last().bonus}}`)
+				.replace(/(?<=命中)(?<op>[-+])?(?<bonus>\d+(?: ?[-+加减] ?PB)?)/g, (...m) => `{@hit ${m.at(-1).op === "-" ? "-" : ""}${m.at(-1).bonus}}`)
 				// Handle E.g. "... Attack Roll: +5, ..."
-				.replace(/(?<=Attack Roll: )(?<op>[-+])?(?<bonus>\d+(?: (?:plus|minus|[-+]) PB)?)(?=,| \()/g, (...m) => `{@hit ${m.last().op === "-" ? "-" : ""}${m.last().bonus}}`)
+				.replace(/(?<=Attack Roll: )(?<op>[-+])?(?<bonus>\d+(?: (?:plus|minus|[-+]) PB)?)(?=,| \()/g, (...m) => `{@hit ${m.at(-1).op === "-" ? "-" : ""}${m.at(-1).bonus}}`)
 				// Handle E.g. "攻击掷骰：+5，..."
-				.replace(/(?<=攻击掷骰[：:] ?)(?<op>[-+])?(?<bonus>\d+(?: ?[-+加减] ?PB)?)(?=,| \(|（|，)/g, (...m) => `{@hit ${m.last().op === "-" ? "-" : ""}${m.last().bonus}}`)
+				.replace(/(?<=攻击掷骰[：:] ?)(?<op>[-+])?(?<bonus>\d+(?: ?[-+加减] ?PB)?)(?=,| \(|（|，)/g, (...m) => `{@hit ${m.at(-1).op === "-" ? "-" : ""}${m.at(-1).bonus}}`)
 				// Handle E.g. "... Attack Roll: Bonus equals your spell attack modifier, ..."
 				.replace(/(?<=Attack Roll: )Bonus equals your spell attack modifier(?=,)/g, (...m) => `{@hitYourSpellAttack Bonus equals your spell attack modifier}`)
 				.replace(/(?<=攻击掷骰[：:] ?)加值等于你的法术攻击(?:加值|调整值)(?=[,，])/g, (...m) => `{@hitYourSpellAttack 加值等于你的法术攻击加值}`)
@@ -932,8 +934,9 @@ export class SenseTag extends ConverterTaggerInitializable {
 	/**
 	 * @param ent
 	 * @param {"classic" | "one" | null} styleHint
+	 * @param {?ConverterStringBlocklist} blocklistNames
 	 */
-	static _tryRun (ent, {styleHint = null} = {}) {
+	static _tryRun (ent, {styleHint = null, blocklistNames = null} = {}) {
 		styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
 		return WALKER_CONVERTER.walk(
@@ -950,7 +953,7 @@ export class SenseTag extends ConverterTaggerInitializable {
 							0,
 							str,
 							{
-								fnTag: this._fnTag_one.bind(this),
+								fnTag: strMod => this._fnTag_one({strMod, blocklistNames}),
 							},
 						);
 
@@ -965,7 +968,7 @@ export class SenseTag extends ConverterTaggerInitializable {
 						0,
 						str,
 						{
-							fnTag: this._fnTag_classic.bind(this),
+							fnTag: strMod => this._fnTag_classic({strMod, blocklistNames}),
 						},
 					);
 
@@ -975,16 +978,31 @@ export class SenseTag extends ConverterTaggerInitializable {
 		);
 	}
 
-	static _fnTag_one (strMod) {
+	static _fnTag_one ({strMod, blocklistNames}) {
 		return strMod
-			.replace(this._RE_BASIC_XPHB, (...m) => `{@sense ${m.at(-1).name}|${Parser.SRC_XPHB}}`)
-			.replace(this._RE_BASIC_XPHB_CN, (...m) => `{@sense ${m.at(-1).name}|${Parser.SRC_XPHB}}`)
+			.replace(this._RE_BASIC_XPHB, (...m) => {
+				const {name} = m.at(-1);
+
+				if (blocklistNames?.isBlocked(name)) return m[0];
+
+				return `{@sense ${name}|${Parser.SRC_XPHB}}`;
+			})
+			.replace(this._RE_BASIC_XPHB_CN, (...m) => {
+				const {name} = m.at(-1);
+
+				if (blocklistNames?.isBlocked(name)) return m[0];
+
+				return `{@sense ${name}|${Parser.SRC_XPHB}}`;
+			})
 		;
 	}
 
-	static _fnTag_classic (strMod) {
+	static _fnTag_classic ({strMod, blocklistNames}) {
 		return strMod.replace(this._RE_BASIC, (...m) => {
 			const {name} = m.at(-1);
+
+			if (blocklistNames?.isBlocked(name)) return m[0];
+
 			return `{@sense ${name}${name.toLowerCase() === "tremorsense" ? "|MM" : ""}}`;
 		}).replace(this._RE_BASIC_CN, (...m) => {
 			const {name} = m.at(-1);

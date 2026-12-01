@@ -5,6 +5,7 @@ export class RangeFilter extends FilterBase {
 	/**
 	 * @param opts Options object.
 	 * @param opts.header Filter header (name)
+	 * @param opts.cnHeader Filter cnHeader (name)
 	 * @param [opts.headerHelp] Filter header help text (tooltip)
 	 * @param [opts.min] Minimum slider value.
 	 * @param [opts.max] Maximum slider value.
@@ -387,7 +388,7 @@ export class RangeFilter extends FilterBase {
 				this._state.min = sparseMin;
 			}
 
-			const sparseMax = this._sparseValues.last();
+			const sparseMax = this._sparseValues.at(-1);
 			if (this._state.max > sparseMax) {
 				this._state.curMax = Math.min(this._state.curMax, sparseMax);
 				this._state.max = sparseMax;
@@ -411,13 +412,9 @@ export class RangeFilter extends FilterBase {
 			};
 		};
 
-		const hkUpdateLabelSearchCache = () => {
-			if (this._labels) return this._doUpdateLabelSearchCache();
-			this._labelSearchCache = null;
-		};
-		this._addHook("state", "curMin", hkUpdateLabelSearchCache);
-		this._addHook("state", "curMax", hkUpdateLabelSearchCache);
-		hkUpdateLabelSearchCache();
+		if (this._labels && this._isAllowGreater) {
+			this._addHook("state", "max", () => this._labelSearchCache = null);
+		}
 
 		this._slider = new ComponentUiUtil.RangeSlider({comp: this, ...getSliderOpts()});
 		wrpSlider.vee.appends(this._slider.get());
@@ -635,7 +632,7 @@ export class RangeFilter extends FilterBase {
 		} else {
 			if (entryVal instanceof Array) {
 				// If we require a full match on the range, take the lowest/highest input and test them against our min/max
-				if (this._isRequireFullRangeMatch) return filterState.min <= entryVal[0] && filterState.max >= entryVal.last();
+				if (this._isRequireFullRangeMatch) return filterState.min <= entryVal[0] && filterState.max >= entryVal.at(-1);
 
 				// Otherwise, If any of the item's values are in the range, return true
 				return entryVal.some(ev => this._toDisplay_isToDisplayEntry(filterState, ev));
@@ -662,9 +659,10 @@ export class RangeFilter extends FilterBase {
 		}
 
 		if (this._labels) {
-			if (!this._labels.some(it => it === item)) this._labels.push(item);
-
-			this._doUpdateLabelSearchCache();
+			if (!~this._labels.indexOf(item)) {
+				this._labels.push(item);
+				this._labelSearchCache = null;
+			}
 
 			// Fake an update to trigger label handling
 			this._addItem_addNumber(this._labels.length - 1);
@@ -673,8 +671,8 @@ export class RangeFilter extends FilterBase {
 		}
 	}
 
-	_doUpdateLabelSearchCache () {
-		this._labelSearchCache = [...new Array(Math.max(0, this._max - this._min))]
+	_getLabelSearchCache () {
+		return this._labelSearchCache ??= [...new Array(Math.max(0, this._max - this._min))]
 			.map((_, i) => i + this._min)
 			.map(val => this._getDisplayText(val, {isBeyondMax: this._isAllowGreater && val === this._state.max, isTooltip: true}))
 			.join(" -- ")
@@ -692,7 +690,7 @@ export class RangeFilter extends FilterBase {
 			this._sparseValues.sort(SortUtil.ascSort);
 		}
 
-		if (number >= this._state.min && number <= this._state.max) return; // it's already in the range
+		if (number >= this.__state.min && number <= this.__state.max) return; // it's already in the range
 		if (this._state.min == null && this._state.max == null) this._state.min = this._state.max = number;
 		else {
 			const old = {...this.__state};
@@ -724,8 +722,8 @@ export class RangeFilter extends FilterBase {
 		if (this.__wrpFilter == null) return;
 
 		const isVisible = this._getHeaderDisplayName().toLowerCase().includes(searchTerm)
-			|| (this._labelSearchCache != null
-				? this._labelSearchCache.includes(searchTerm)
+			|| (this._labels
+				? this._getLabelSearchCache().includes(searchTerm)
 				: [...new Array(this._state.max - this._state.min)].map((_, n) => n + this._state.min).join(" -- ").includes(searchTerm));
 
 		this.__wrpFilter.vee.toggleClass("ve-fltr__hidden--search", !isVisible);

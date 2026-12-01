@@ -2319,7 +2319,7 @@
 						"condition": "当你施放法术或使用特性来恢复一个生物的生命值时"
 					},
 					"duration": {
-						"expiry": "目标结束"
+						"expiry": "targetEnd"
 					},
 					"target": {
 						"affects": {
@@ -2474,8 +2474,8 @@
 					]
 				},
 				{
-					"ENG_name": "Life Coccon (d6)",
-					"name": "生命茧 (d6)",
+					"ENG_name": "Life Cocoon (d6)",
+					"name": "生命之茧 (d6)",
 					"type": "enchantment",
 					"foundryId": "envelopingMist1",
 					"disabled": true,
@@ -2807,7 +2807,7 @@
 					"spell": {
 						"uuid": "@spell[传讯术|xphb]",
 						"properties": [
-							"材质"
+							"material"
 						],
 						"spellbook": true
 					}
@@ -2968,7 +2968,7 @@
 					],
 					"descriptionEntries": [
 						"当你处于耳聋状态时，你在属性检定和攻击检定上具有劣势。",
-						"{@i 攻击检定的劣势未被自动化。}"
+						"{@i 攻击掷骰的劣势未被自动化。}"
 					],
 					"showIcon": 2
 				}

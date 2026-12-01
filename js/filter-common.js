@@ -23,6 +23,29 @@ class FilterCommon {
 
 	/* -------------------------------------------- */
 
+	static getSpeedFilter ({header = "Speed", cnHeader="速度", minFeet = 0, maxFeet = 0, suffix = " 尺"} = {}) {
+		return new RangeFilter({
+			header,
+			cnHeader,
+			min: minFeet,
+			max: maxFeet,
+			displayFn: it => `${it}${suffix}`,
+		});
+	}
+
+	static getWeightFilter ({maxLbs}) {
+		return new RangeFilter({
+			header: "Weight",
+			cnHeader: "重量",
+			min: 0,
+			max: maxLbs,
+			isAllowGreater: true,
+			displayFn: it => `${it} 磅`,
+		});
+	}
+
+	/* -------------------------------------------- */
+
 	static getDamageVulnerableFilter () {
 		return this._getDamageResistVulnImmuneFilter({
 			header: "Vulnerability",
