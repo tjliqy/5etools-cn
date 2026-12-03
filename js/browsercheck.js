@@ -27,7 +27,12 @@ window.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", () => {
 	void (async () => {
 		const storageKey = "browserNoticeVersion";
-		if (await StorageUtil.pGetForPage(storageKey) === VERSION_NUMBER) return;
+		const savedNoticeVersion = await StorageUtil.pGet(storageKey) || await StorageUtil.pGetForPage(storageKey);
+		if (savedNoticeVersion === VERSION_NUMBER) {
+			// Migrate the previous page-scoped value to the site-wide key.
+			await StorageUtil.pSet(storageKey, VERSION_NUMBER);
+			return;
+		}
 
 		const {eleModal, eleModalInner, eleModalFooter, doClose} = await UiUtil.pGetShowModal({
 			title: "浏览器兼容提示",
@@ -56,7 +61,7 @@ window.addEventListener("load", () => {
 			clazz: "ve-btn ve-btn-primary",
 			txt: "我已知晓，此版本不再提示",
 			click: async () => {
-				await StorageUtil.pSetForPage(storageKey, VERSION_NUMBER);
+				await StorageUtil.pSet(storageKey, VERSION_NUMBER);
 				doClose();
 			},
 		}).vee.appendTo(eleModalFooter);
