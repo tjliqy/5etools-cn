@@ -144,7 +144,7 @@ export class SpellTag extends ConverterTaggerInitializable {
 			...Object.keys(this._SPELL_NAMES_LEGACY),
 		]
 			.unique()
-			.filter(n => !this._NON_STANDARD.has(n));
+			.filter(n => !this._NON_STANDARD.has(n))
 			.sort((a, b) => b.length - a.length)
 			.map(RegExp.escape)
 			.join("|");
