@@ -1,0 +1,150 @@
+@layer vetools {
+	.browsercheck__modal {
+		width: min(520px, calc(100vw - 32px));
+		border: 0;
+		border-radius: 12px;
+		box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
+
+		.ve-btn-primary,
+		.ve-btn-primary:hover,
+		.ve-btn-primary:focus,
+		.ve-btn-primary:active {
+			border-color: var(--rgb-name);
+			background-color: var(--rgb-name);
+			color: #fff;
+		}
+
+		.ve-btn-primary:hover,
+		.ve-btn-primary:focus {
+			background-color: color-mix(in srgb, var(--rgb-name), #000 12%);
+		}
+
+		> :first-child {
+			padding: 18px 22px 14px;
+			border-bottom-color: rgba(130, 32, 0, 0.16);
+		}
+
+		> :first-child h4 {
+			margin: 0;
+			font-size: 19px;
+			font-weight: 700;
+			letter-spacing: 0.02em;
+		}
+
+		.ve-ui-modal__scroller {
+			padding: 20px 22px;
+		}
+
+		.ve-ui-modal__footer {
+			padding: 14px 22px 20px;
+			border-top: 0;
+		}
+
+		.browsercheck__content {
+			display: flex;
+			align-items: flex-start;
+			gap: 16px;
+		}
+
+		.browsercheck__icon {
+			display: grid;
+			place-items: center;
+			flex: 0 0 44px;
+			width: 44px;
+			height: 44px;
+			border-radius: 50%;
+			background: rgba(130, 32, 0, 0.1);
+			color: #822000;
+			font-size: 21px;
+		}
+
+		.browsercheck__title {
+			margin: 0 0 6px;
+			color: var(--rgb-font);
+			font-size: 17px;
+			font-weight: 700;
+		}
+
+		.browsercheck__description {
+			margin: 0;
+			color: var(--rgb-font--muted);
+			line-height: 1.65;
+		}
+
+		.browsercheck__links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			margin-top: 15px;
+
+			a {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+				padding: 7px 11px;
+				border: 1px solid rgba(130, 32, 0, 0.22);
+				border-radius: 6px;
+				color: #822000;
+				font-weight: 600;
+				text-decoration: none;
+				transition: background-color 120ms ease, border-color 120ms ease;
+
+				&:hover,
+				&:focus {
+					border-color: rgba(130, 32, 0, 0.45);
+					background: rgba(130, 32, 0, 0.07);
+					text-decoration: none;
+				}
+			}
+		}
+	}
+
+	.ve-night-mode .browsercheck__modal {
+		.ve-btn-primary,
+		.ve-btn-primary:hover,
+		.ve-btn-primary:focus,
+		.ve-btn-primary:active {
+			color: #222;
+		}
+
+		.ve-btn-primary:hover,
+		.ve-btn-primary:focus {
+			background-color: color-mix(in srgb, var(--rgb-name), #fff 12%);
+		}
+
+		> :first-child {
+			border-bottom-color: rgba(255, 255, 255, 0.12);
+		}
+
+		.browsercheck__icon {
+			background: rgba(210, 154, 56, 0.16);
+			color: #d29a38;
+		}
+
+		.browsercheck__links a {
+			border-color: rgba(210, 154, 56, 0.35);
+			color: #e0b56d;
+
+			&:hover,
+			&:focus {
+				border-color: rgba(210, 154, 56, 0.65);
+				background: rgba(210, 154, 56, 0.12);
+			}
+		}
+	}
+
+	@media screen and (max-width: 480px) {
+		.browsercheck__modal {
+			.browsercheck__content {
+				gap: 12px;
+			}
+
+			.browsercheck__icon {
+				flex-basis: 36px;
+				width: 36px;
+				height: 36px;
+				font-size: 18px;
+			}
+		}
+	}
+}

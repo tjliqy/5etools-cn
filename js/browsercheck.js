@@ -25,6 +25,43 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
 window.addEventListener("load", () => {
+	void (async () => {
+		const storageKey = "browserNoticeVersion";
+		if (await StorageUtil.pGetForPage(storageKey) === VERSION_NUMBER) return;
+
+		const {eleModal, eleModalInner, eleModalFooter, doClose} = await UiUtil.pGetShowModal({
+			title: "浏览器兼容提示",
+			isHeaderBorder: true,
+			hasFooter: true,
+		});
+		eleModal.classList.add("browsercheck__modal");
+
+		veT(eleModalInner)`
+			<div class="browsercheck__content">
+				<div class="browsercheck__icon"><span class="glyphicon glyphicon-info-sign"></span></div>
+				<div class="browsercheck__copy">
+					<p class="browsercheck__title">如果您遇到内容无法显示的问题</p>
+					<p class="browsercheck__description">自 12 月 2 日更新起，部分用户可能无法查看内容详情。请将浏览器更新至最新版本，或使用以下浏览器访问：</p>
+					<div class="browsercheck__links">
+						<a href="https://www.google.com/chrome/" target="_blank" rel="noopener noreferrer">Chrome <span class="glyphicon glyphicon-new-window"></span></a>
+						<a href="https://www.mozilla.org/firefox/" target="_blank" rel="noopener noreferrer">Firefox <span class="glyphicon glyphicon-new-window"></span></a>
+						<a href="https://viayoo.com/zh-cn/" target="_blank" rel="noopener noreferrer">Via(手机浏览器) <span class="glyphicon glyphicon-new-window"></span></a>
+					</div>
+				</div>
+			</div>
+		`;
+
+		veE({
+			tag: "button",
+			clazz: "ve-btn ve-btn-primary",
+			txt: "我已知晓，此版本不再提示",
+			click: async () => {
+				await StorageUtil.pSetForPage(storageKey, VERSION_NUMBER);
+				doClose();
+			},
+		}).vee.appendTo(eleModalFooter);
+	})();
+
 	if (!navigator.userAgent.includes("FoundryVirtualTabletop")) return;
 
 	const btnGoBack = veT`<button class="ve-btn ve-btn-default ve-btn-xxs">返回</button>`
