@@ -1,6 +1,10 @@
 @layer vetools {
+	.browsercheck__active .ve-hwin {
+		z-index: 1100 !important;
+	}
+
 	.browsercheck__modal {
-		width: min(520px, calc(100vw - 32px));
+		width: min(600px, calc(100vw - 32px));
 		border: 0;
 		border-radius: 12px;
 		box-shadow: 0 18px 60px rgba(0, 0, 0, 0.28);
@@ -46,6 +50,12 @@
 			gap: 16px;
 		}
 
+		.browsercheck__section + .browsercheck__section {
+			margin-top: 20px;
+			padding-top: 20px;
+			border-top: 1px solid rgba(130, 32, 0, 0.14);
+		}
+
 		.browsercheck__icon {
 			display: grid;
 			place-items: center;
@@ -69,6 +79,38 @@
 			margin: 0;
 			color: var(--rgb-font--muted);
 			line-height: 1.65;
+		}
+
+		.browsercheck__date {
+			margin-left: 5px;
+			color: var(--rgb-font--muted);
+			font-size: 13px;
+			font-weight: 400;
+		}
+
+		.browsercheck__update-list {
+			margin: 0;
+			padding-left: 19px;
+			line-height: 1.65;
+
+			a {
+				color: var(--rgb-name);
+				font-weight: 600;
+			}
+		}
+
+		.browsercheck__changelog {
+			display: inline-block;
+			margin-top: 10px;
+			color: var(--rgb-name);
+			font-size: 13px;
+			font-weight: 600;
+
+			&:hover,
+			&:focus {
+				color: var(--rgb-name);
+				text-decoration: underline;
+			}
 		}
 
 		.browsercheck__links {
@@ -114,6 +156,10 @@
 
 		> :first-child {
 			border-bottom-color: rgba(255, 255, 255, 0.12);
+		}
+
+		.browsercheck__section + .browsercheck__section {
+			border-top-color: rgba(255, 255, 255, 0.12);
 		}
 
 		.browsercheck__icon {

@@ -1,3 +1,5 @@
+import {getModalUpdateNoticeHtml, getSiteUpdateRevision} from "./site-updates.js";
+
 window.addEventListener("DOMContentLoaded", () => {
 	if (typeof [].flat === "function") return;
 
@@ -27,22 +29,26 @@ window.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", () => {
 	void (async () => {
 		const storageKey = "browserNoticeVersion";
+		const noticeVersion = `${VERSION_NUMBER}-${getSiteUpdateRevision()}`;
 		const savedNoticeVersion = await StorageUtil.pGet(storageKey) || await StorageUtil.pGetForPage(storageKey);
-		if (savedNoticeVersion === VERSION_NUMBER) {
+		if (savedNoticeVersion === noticeVersion) {
 			// Migrate the previous page-scoped value to the site-wide key.
-			await StorageUtil.pSet(storageKey, VERSION_NUMBER);
+			await StorageUtil.pSet(storageKey, noticeVersion);
 			return;
 		}
 
 		const {eleModal, eleModalInner, eleModalFooter, doClose} = await UiUtil.pGetShowModal({
-			title: "浏览器兼容提示",
+			title: "更新提示",
 			isHeaderBorder: true,
 			hasFooter: true,
+			cbClose: () => document.body.classList.remove("browsercheck__active"),
 		});
+		document.body.classList.add("browsercheck__active");
 		eleModal.classList.add("browsercheck__modal");
 
 		veT(eleModalInner)`
-			<div class="browsercheck__content">
+			${getModalUpdateNoticeHtml()}
+			<section class="browsercheck__content browsercheck__section">
 				<div class="browsercheck__icon"><span class="glyphicon glyphicon-info-sign"></span></div>
 				<div class="browsercheck__copy">
 					<p class="browsercheck__title">如果您遇到内容无法显示的问题</p>
@@ -53,7 +59,7 @@ window.addEventListener("load", () => {
 						<a href="https://viayoo.com/zh-cn/" target="_blank" rel="noopener noreferrer">Via(手机浏览器) <span class="glyphicon glyphicon-new-window"></span></a>
 					</div>
 				</div>
-			</div>
+			</section>
 		`;
 
 		veE({
@@ -61,7 +67,7 @@ window.addEventListener("load", () => {
 			clazz: "ve-btn ve-btn-primary",
 			txt: "我已知晓，此版本不再提示",
 			click: async () => {
-				await StorageUtil.pSet(storageKey, VERSION_NUMBER);
+				await StorageUtil.pSet(storageKey, noticeVersion);
 				doClose();
 			},
 		}).vee.appendTo(eleModalFooter);

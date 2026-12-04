@@ -1,4 +1,5 @@
 import {ManageExternalUtils} from "./manageexternal/manageexternal-utils.js";
+import {getHomeUpdateNoticeHtml} from "./site-updates.js";
 
 class IndexPage {
 	static async _pOnLoad_pInitGeneric () {
@@ -15,6 +16,7 @@ class IndexPage {
 		veEs(`#current_year`).vee.txt((new Date()).getFullYear());
 
 		veEs(`#version_number`).vee.txt(VERSION_NUMBER).vee.attr("href", `https://github.com/5etools-mirror-3/5etools-src/releases/latest`);
+		veEs(`#home-update-notice`).vee.html(getHomeUpdateNoticeHtml());
 
 		veEs(`#wrp-donate`)
 			.vee.html(`
