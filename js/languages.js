@@ -147,12 +147,13 @@ class LanguagesPage extends ListPage {
 						if (ix === lastStyleIndex) return;
 
 						const font = allFonts[ix];
+						const proxyFont = Renderer.utils.getProxiedExternalUrl(font);
 						const slugName = Parser.stringToSlug(font.split("/").at(-1).split(".")[0]);
 
 						const styleClass = `languages__sample--${slugName}`;
 
 						styleFont.vee.html(`
-							@font-face { font-family: ${slugName}; src: url('${font}'); }
+							@font-face { font-family: ${slugName}; src: url('${font}')${proxyFont === font ? "" : `, url('${proxyFont}')`}; }
 							.${styleClass} { font-family: ${slugName}, sans-serif; }
 						`);
 

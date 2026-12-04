@@ -295,7 +295,7 @@ class SearchPage {
 
 								isImagePopulated = true;
 								const tokenUrl = fnGetTokenUrl(ent);
-								dispImage.vee.html(`<img src="${tokenUrl}" class="ve-w-100 ve-h-100" ${Renderer.utils.getTokenMetadataAttributes(ent)} loading="lazy">`);
+								dispImage.vee.html(`<img src="${tokenUrl}" class="ve-w-100 ve-h-100" ${Renderer.utils.getTokenMetadataAttributes(ent)} loading="lazy" onerror="Renderer.utils.handleRawGithubMediaError(this)">`);
 							};
 
 							switch (category) {

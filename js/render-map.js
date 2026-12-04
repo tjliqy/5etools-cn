@@ -108,16 +108,9 @@ export class RenderMap {
 	}
 
 	static async _pLoadImage (mapData) {
-		const image = new Image();
-		const pLoad = new Promise((resolve, reject) => {
-			image.onload = () => resolve(image);
-			image.onerror = err => reject(err);
-		});
-		image.src = mapData.href;
-
 		let out = null;
 		try {
-			out = await pLoad;
+			out = await AnimationUtil.pLoadImage(mapData.href);
 		} catch (e) {
 			JqueryUtil.doToast({type: "danger", content: `图片加载失败！ ${VeCt.STR_SEE_CONSOLE}`});
 			setTimeout(() => { throw e; });

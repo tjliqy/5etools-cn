@@ -668,7 +668,7 @@ globalThis.Renderer = class {
 			.filter(Boolean)
 			.join(" ");
 
-		const imgOut = `<img class="${this._renderImage_getImageClasses(entry, meta)}" ${ptAttributesShared} src="${svg || href}" ${!isLazy && isMinimizeLayoutShift ? `onload="Renderer.utils.lazy.handleLoad_imgMinimizeLayoutShift(this)"` : ""}>`;
+		const imgOut = `<img class="${this._renderImage_getImageClasses(entry, meta)}" ${ptAttributesShared} src="${svg || href}" onerror="Renderer.utils.handleRawGithubMediaError(this)" ${!isLazy && isMinimizeLayoutShift ? `onload="Renderer.utils.lazy.handleLoad_imgMinimizeLayoutShift(this)"` : ""}>`;
 
 		if (
 			!hasWidthHeight
@@ -4915,6 +4915,29 @@ Renderer.utils = class {
 				: encodeURI(entry[prop].url);
 		}
 		return href;
+	}
+
+	static getProxiedExternalUrl (url) {
+		if (url?.startsWith("https://raw.githubusercontent.com/")) return `${URL_PROXY}${url}`;
+		return url;
+	}
+
+	static handleRawGithubMediaError (ele) {
+		const url = ele?.currentSrc || ele?.src;
+		const proxyUrl = this.getProxiedExternalUrl(url);
+		if (!url || proxyUrl === url) return;
+		ele.onerror = null;
+		ele.src = proxyUrl;
+	}
+
+	static handleRawGithubAudioError (ele) {
+		const source = ele?.querySelector("source");
+		if (!source) return;
+		const proxyUrl = this.getProxiedExternalUrl(source.src);
+		if (proxyUrl === source.src) return;
+		ele.onerror = null;
+		source.src = proxyUrl;
+		ele.load();
 	}
 
 	static getTagEntry (tag, text) {

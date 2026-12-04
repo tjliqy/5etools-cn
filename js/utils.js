@@ -59,7 +59,7 @@ globalThis.VeCt = class {
 
 	static URL_BREW = `https://github.com/tjliqy/homebrew/`;
 	static URL_ROOT_BREW = `https://homebrew.kiwee.top/`; // N.b. must end with a slash
-	static URL_ROOT_BREW_IMG = `${URL_PROXY}https://raw.githubusercontent.com/tjliqy/homebrew-img/main/`; // N.b. must end with a slash
+	static URL_ROOT_BREW_IMG = `https://raw.githubusercontent.com/tjliqy/homebrew-img/main/`; // N.b. must end with a slash; proxy is used as a fallback
 	static URL_PRERELEASE = `https://github.com/tjliqy/unearthed-arcana`;
 	static URL_ROOT_PRERELEASE = `https://ua.kiwee.top/`; // As above
 
@@ -3108,11 +3108,17 @@ globalThis.AnimationUtil = class {
 	}
 
 	static pLoadImage (uri) {
-		return new Promise((resolve, reject) => {
+		const pLoad = url => new Promise((resolve, reject) => {
 			const img = new Image();
 			img.onerror = err => reject(err);
 			img.onload = () => resolve(img);
-			img.src = uri;
+			img.src = url;
+		});
+
+		return pLoad(uri).catch(err => {
+			const proxyUrl = Renderer.utils.getProxiedExternalUrl(uri);
+			if (proxyUrl === uri) throw err;
+			return pLoad(proxyUrl);
 		});
 	}
 };
@@ -5137,6 +5143,13 @@ globalThis.DataUtil = class {
 
 		isGitHackRetry () { return this._isRetryStatus() && this.url.startsWith("https://raw.githubusercontent.com/"); }
 
+		isProxyRetry () { return this._isRetryStatus() && this.url.startsWith("https://raw.githubusercontent.com/"); }
+
+		getProxyUrl () {
+			if (!this.url.startsWith("https://raw.githubusercontent.com/")) throw new Error(`Failed to convert GitHub URL to proxy URL!`);
+			return `${URL_PROXY}${this.url}`;
+		}
+
 		getJsDelivrUrl () {
 			const m = this.constructor._RE_JSDELIVR.exec(this.url);
 			if (!m) throw new Error(`Failed to convert GitHub URL to jsDelivr URL!`); // Should never occur
@@ -5257,6 +5270,16 @@ globalThis.DataUtil = class {
 	static async _pLoad_pGetJson ({url, id}) {
 		const optionalJsonBase = await this._pLoad_pGetJson_pGetOptionalJson({url});
 		if (optionalJsonBase.json) return DataUtil._loaded[id] = optionalJsonBase.json;
+
+		if (optionalJsonBase.isProxyRetry()) {
+			const urlProxy = optionalJsonBase.getProxyUrl();
+
+			// eslint-disable-next-line no-console
+			console.debug(`Using proxy fallback for "${url}" (proxy URL was "${urlProxy}")`);
+
+			const optionalJsonProxy = await this._pLoad_pGetJson_pGetOptionalJson({url: urlProxy});
+			if (optionalJsonProxy.json) return DataUtil._loaded[id] = optionalJsonProxy.json;
+		}
 
 		if (optionalJsonBase.isJsdelivrRetry()) {
 			const urlJsDelivr = optionalJsonBase.getJsDelivrUrl();

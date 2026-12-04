@@ -7,9 +7,20 @@ export class FontManager {
 
 	static async _pLoadFont ({fontMeta}) {
 		fontMeta.pLoading ||= (async () => {
-			const fontFace = new FontFace(fontMeta.fontId, `url("${fontMeta.fontUrl}")`);
-			await fontFace.load();
-			await document.fonts.add(fontFace);
+			const pLoad = async fontUrl => {
+				const fontFace = new FontFace(fontMeta.fontId, `url("${fontUrl}")`);
+				await fontFace.load();
+				await document.fonts.add(fontFace);
+			};
+
+			try {
+				await pLoad(fontMeta.fontUrl);
+			} catch (e) {
+				const proxyUrl = Renderer.utils.getProxiedExternalUrl(fontMeta.fontUrl);
+				if (proxyUrl === fontMeta.fontUrl) throw e;
+				await pLoad(proxyUrl);
+			}
+
 			await document.fonts.ready;
 		})();
 		return fontMeta.pLoading;

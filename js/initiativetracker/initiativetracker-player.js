@@ -264,7 +264,7 @@ export class InitiativeTrackerPlayerMessageHandlerV1 {
 			imageHref: InitiativeTrackerUtil.getImageOrTokenHref({imageHref, tokenUrl}),
 		});
 
-		const ele = veT`<img src="${tokenUrl}" class="ve-w-24p ve-w-24p" alt="标记图">`
+		const ele = veT`<img src="${tokenUrl}" class="ve-w-24p ve-w-24p" alt="标记图" onerror="Renderer.utils.handleRawGithubMediaError(this)">`
 			.vee.onn("mouseover", evt => hoverMeta.mouseOver(evt, ele))
 			.vee.onn("mousemove", evt => hoverMeta.mouseMove(evt, ele))
 			.vee.onn("mouseleave", evt => hoverMeta.mouseLeave(evt, ele));
