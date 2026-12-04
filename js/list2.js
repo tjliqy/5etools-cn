@@ -260,11 +260,17 @@ export class List {
 		this._doSearch();
 		this._isInit = true;
 		if (this._isVirtualized) this._wrpList.addEventListener("scroll", () => {
-			if (this._virtualScrollFrame != null) return;
-			this._virtualScrollFrame = requestAnimationFrame(() => {
-				this._virtualScrollFrame = null;
-				this._doRenderVirtual();
-			});
+			this._scheduleVirtualRender();
+		});
+		if (this._isVirtualized) window.addEventListener("scroll", () => this._scheduleVirtualRender(), {passive: true});
+		if (this._isVirtualized) window.addEventListener("resize", () => this._scheduleVirtualRender(), {passive: true});
+	}
+
+	_scheduleVirtualRender () {
+		if (this._virtualScrollFrame != null) return;
+		this._virtualScrollFrame = requestAnimationFrame(() => {
+			this._virtualScrollFrame = null;
+			this._doRenderVirtual();
 		});
 	}
 
@@ -567,12 +573,23 @@ export class List {
 
 	_doRenderVirtual () {
 		if (!this._isVirtualized || this._sortedItems.length <= 100) return;
-		const scrollTop = this._wrpList.scrollTop;
-		const height = this._wrpList.clientHeight || 560;
 		const rowHeight = this._virtualRowHeight;
-		const start = Math.max(0, Math.floor(scrollTop / rowHeight) - this._virtualRows);
-		const end = Math.min(this._sortedItems.length, Math.ceil((scrollTop + height) / rowHeight) + this._virtualRows);
-		if (this._virtualRange?.start === start && this._virtualRange?.end === end) return;
+		const isScrollable = this._wrpList.scrollHeight > this._wrpList.clientHeight + 1;
+		let visibleTop;
+		let visibleBottom;
+		if (isScrollable) {
+			visibleTop = this._wrpList.scrollTop;
+			visibleBottom = visibleTop + (this._wrpList.clientHeight || 560);
+		} else {
+			const rect = this._wrpList.getBoundingClientRect();
+			visibleTop = Math.max(0, -rect.top);
+			visibleBottom = Math.min(this._sortedItems.length * rowHeight, window.innerHeight - rect.top);
+		}
+		const start = Math.max(0, Math.floor(visibleTop / rowHeight) - this._virtualRows);
+		const end = Math.max(start, Math.min(this._sortedItems.length, Math.ceil(visibleBottom / rowHeight) + this._virtualRows));
+		if (this._virtualRange) {
+			if (start >= this._virtualRange.start && end <= this._virtualRange.end) return;
+		}
 		this._virtualRange = {start, end};
 		const frag = document.createDocumentFragment();
 		const spacerTop = document.createElement("div");

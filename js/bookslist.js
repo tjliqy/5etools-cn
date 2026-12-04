@@ -96,6 +96,9 @@ export class AdventuresBooksList {
 			fnSort,
 			sortByInitial: this._sortByInitial,
 			sortDirInitial: this._sortDirInitial,
+			// This page combines an inner scrolling list with a full-page bookshelf below it.
+			// Keep its measured document height stable while the page scrollbar is dragged.
+			isVirtualized: false,
 		});
 		SortUtil.initBtnSortHandlers(veEs(`#filtertools`), this._list);
 
@@ -106,6 +109,9 @@ export class AdventuresBooksList {
 			fnSort,
 			sortByInitial: this._sortByInitial,
 			sortDirInitial: this._sortDirInitial,
+			// The bookshelf is a wrapping card grid with 300px images, not a row list.
+			// Fixed-height row virtualization breaks its flex layout and causes scroll flicker.
+			isVirtualized: false,
 		});
 
 		veEs("#reset").vee.onn("click", () => {
