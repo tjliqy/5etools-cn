@@ -430,10 +430,13 @@
 						"types": [
 							"temphp"
 						],
+						"custom": {
+							"enabled": true,
+							"formula": "@prof"
+						},
 						"scaling": {
 							"number": 1
-						},
-						"bonus": "@prof"
+						}
 					}
 				}
 			],
@@ -4018,6 +4021,7 @@
 					"name": "天堂飞翼",
 					"type": "utility",
 					"img": "systems/dnd5e/icons/svg/trait-damage-immunities.svg",
+					"description": "一对灵体翅膀暂时从你的背上长出。在此变身结束前，你获得等于你&Reference[Speed]的飞行速度。",
 					"activation": {
 						"type": "bonus"
 					},
@@ -4048,6 +4052,7 @@
 					"ENG_name": "Inner Radiance",
 					"name": "内耀辉光",
 					"type": "damage",
+					"description": "灼热的光芒暂时从你的眼睛和口中散发出来。在持续时间内，你在10英尺半径内散发出&Reference[明亮光照]，并在额外10英尺内散发出&Reference[微光光照]，并且在你每个回合结束时，你周围10英尺内的每个生物受到等同于你熟练加值的&Reference[光耀伤害]。",
 					"activation": {
 						"type": "bonus"
 					},
@@ -4096,6 +4101,7 @@
 					"ENG_name": "Necrotic Shroud",
 					"name": "死灵环绕",
 					"type": "save",
+					"description": "你的双眼短暂地化为黑暗之池，无翼的翅膀暂时从你的背部生出。你周围10尺内除你盟友外的生物必须进行一次魅力豁免（DC为8加上你的魅力调整值和熟练加值），否则将陷入&Reference[Frightened apply=false]状态，直到你的下一回合结束。",
 					"activation": {
 						"type": "bonus"
 					},
@@ -4130,7 +4136,8 @@
 						],
 						"dc": {
 							"calculation": "cha"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -4152,6 +4159,11 @@
 							"key": "system.attributes.movement.fly",
 							"mode": "UPGRADE",
 							"value": 1
+						},
+						{
+							"key": "system.attributes.movement.speeds.fly",
+							"value": "@attributes.movement.speed",
+							"mode": "OVERRIDE"
 						}
 					]
 				},
@@ -4161,7 +4173,19 @@
 					"foundryId": "celestialRevela1",
 					"duration": {
 						"seconds": 60
-					}
+					},
+					"changes": [
+						{
+							"key": "token.light.bright",
+							"value": 10,
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "token.light.dim",
+							"value": 20,
+							"mode": "OVERRIDE"
+						}
+					]
 				},
 				{
 					"ENG_name": "Necrotic Shroud",
@@ -4417,6 +4441,9 @@
 						"affects": {
 							"type": "self"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"effects": [
 						{
@@ -5080,6 +5107,9 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -5411,14 +5441,19 @@
 					},
 					"changes": [
 						{
-							"key": "system.attributes.movement.walk",
-							"mode": "ADD",
-							"value": 10
+							"key": "system.attributes.movement.bonus",
+							"value": 10,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.abilities.str.check.roll.mode",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
+						},
+						{
+							"key": "system.traits.size",
+							"value": "large",
+							"mode": "UPGRADE"
 						}
 					],
 					"description": "在持续时间内，你在力量检定上具有优势，并且你的速度增加10尺。一旦你使用了这个特质，直到你完成一次长休前都不能再次使用它。"
@@ -5939,9 +5974,9 @@
 					},
 					"changes": [
 						{
-							"key": "system.attributes.senses.tremorsense",
-							"mode": "ADD",
-							"value": 60
+							"key": "system.attributes.senses.ranges.tremorsense",
+							"value": 60,
+							"mode": "UPGRADE"
 						}
 					]
 				}

@@ -157,7 +157,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "森林"
+									"entry": "{@filter 森林|bestiary|environment=森林}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -362,7 +362,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "山地、沼泽"
+									"entry": "{@filter 山地|bestiary|environment=山地}、{@filter 沼泽|bestiary|environment=沼泽}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -542,7 +542,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "极地"
+									"entry": "{@filter 极地|bestiary|environment=极地}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -688,7 +688,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "荒漠"
+									"entry": "{@filter 荒漠|bestiary|environment=荒漠}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -915,7 +915,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -997,7 +997,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -1057,7 +1057,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -1104,7 +1104,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -1286,7 +1286,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "森林"
+									"entry": "{@filter 森林|bestiary|environment=森林}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -1388,7 +1388,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "森林、位面（翡翠梦境）"
+									"entry": "{@filter 森林|bestiary|environment=森林}, {@filter 位面（翡翠梦境）|bestiary|environment=位面，翡翠梦境}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -1731,7 +1731,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -2038,7 +2038,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "森林"
+									"entry": "{@filter 森林|bestiary|environment=森林}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -2157,7 +2157,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "海岸"
+									"entry": "{@filter 海岸|bestiary|environment=海岸}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -2319,7 +2319,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "海岸、水下"
+									"entry": "{@filter 海岸|bestiary|environment=海岸}, {@filter 水下|bestiary|environment=水下}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -2590,7 +2590,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -2676,7 +2676,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "荒漠、丘陵"
+									"entry": "{@filter 荒漠|bestiary|environment=荒漠}、{@filter 丘陵|bestiary|environment=丘陵}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -2967,7 +2967,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "森林"
+									"entry": "{@filter 森林|bestiary|environment=森林}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -3096,7 +3096,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",
@@ -3346,7 +3346,7 @@
 									"ENG_name": "Habitat:",
 									"name": "栖息地：",
 									"type": "item",
-									"entry": "位面（扭曲虚空）"
+									"entry": "{@filter 位面（扭曲虚空）|bestiary|environment=位面，扭曲虚空}"
 								},
 								{
 									"ENG_name": "Treasure:",

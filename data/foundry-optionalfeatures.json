@@ -48,17 +48,24 @@
 					"foundryId": "agonizingBlast",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Agonizing"
+							"value": "{} (Agonizing)",
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.damage.bonus",
-							"mode": "ADD",
-							"value": "@abilities.cha.mod"
+							"value": "@abilities.cha.mod",
+							"mode": "ADD"
+						},
+						{
+							"key": "system.description.value",
+							"value": "{}<hr><p>You can add your Charisma modifier to this spell's damage rolls.</p>",
+							"mode": "OVERRIDE"
 						}
 					],
 					"description": "选择你已知的一个造成伤害的魔契师戏法。你可以将你的魅力调整值加到该法术的伤害掷骰上。"
@@ -75,9 +82,12 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Add Bonus",
+					"name": "增加加值",
 					"type": "utility",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "当你进行一次敏捷（隐匿）检定或先攻检定时"
 					},
 					"consumption": {
 						"targets": [
@@ -94,8 +104,8 @@
 						]
 					},
 					"roll": {
-						"ENG_name": "Bonus",
-						"name": "加值",
+						"ENG_name": "Roll Bonus",
+						"name": "掷骰加值",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -430,8 +440,11 @@
 					"name": "交换位置",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "当你在自己回合内处于生物5尺范围内"
+					},
+					"duration": {
+						"expiry": "sourceStart"
 					},
 					"consumption": {
 						"targets": [
@@ -462,6 +475,9 @@
 						"name": "护甲等级加值",
 						"formula": "@scale.battle-master.superiority.die"
 					},
+					"visibility": {
+						"identifier": "fighter"
+					},
 					"effects": [
 						{
 							"foundryId": "baitAndSwitch"
@@ -488,212 +504,212 @@
 							"foundryId": "baitAndSwitch7"
 						},
 						{
-							"foundryId": "baitAndSwitch8"
+							"foundryId": "baitAndSwitch8",
+							"level": {
+								"min": 10
+							}
 						},
 						{
-							"foundryId": "baitAndSwitch9"
+							"foundryId": "baitAndSwitch9",
+							"level": {
+								"min": 10
+							}
 						},
 						{
-							"foundryId": "baitAndSwitch10"
+							"foundryId": "baitAndSwitch10",
+							"level": {
+								"min": 18
+							}
 						},
 						{
-							"foundryId": "baitAndSwitch11"
+							"foundryId": "baitAndSwitch11",
+							"level": {
+								"min": 18
+							}
 						}
 					]
 				}
 			],
 			"effects": [
 				{
-					"ENG_name": "Baited AC +1",
-					"name": "诱饵 AC +1",
+					"ENG_name": "AC +1",
+					"name": "AC +1",
 					"foundryId": "baitAndSwitch",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +2",
-					"name": "诱饵 AC +2",
+					"ENG_name": "AC +2",
+					"name": "AC +2",
 					"foundryId": "baitAndSwitch1",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +3",
-					"name": "诱饵 AC +3",
+					"ENG_name": "AC +3",
+					"name": "AC +3",
 					"foundryId": "baitAndSwitch2",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +4",
-					"name": "诱饵 AC +4",
+					"ENG_name": "AC +4",
+					"name": "AC +4",
 					"foundryId": "baitAndSwitch3",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 4
+							"value": 4,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +5",
-					"name": "诱饵 AC +5",
+					"ENG_name": "AC +5",
+					"name": "AC +5",
 					"foundryId": "baitAndSwitch4",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 5
+							"value": 5,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +6",
-					"name": "诱饵 AC +6",
+					"ENG_name": "AC +6",
+					"name": "AC +6",
 					"foundryId": "baitAndSwitch5",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 6
+							"value": 6,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +7",
-					"name": "诱饵 AC +7",
+					"ENG_name": "AC +7",
+					"name": "AC +7",
 					"foundryId": "baitAndSwitch6",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 7
+							"value": 7,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +8",
-					"name": "诱饵 AC +8",
+					"ENG_name": "AC +8",
+					"name": "AC +8",
 					"foundryId": "baitAndSwitch7",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 8
+							"value": 8,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +9",
-					"name": "诱饵 AC +9",
+					"ENG_name": "AC +9",
+					"name": "AC +9",
 					"foundryId": "baitAndSwitch8",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 9
+							"value": 9,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +10",
-					"name": "诱饵 AC +10",
+					"ENG_name": "AC +10",
+					"name": "AC +10",
 					"foundryId": "baitAndSwitch9",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 10
+							"value": 10,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +11",
-					"name": "诱饵 AC +11",
+					"ENG_name": "AC +11",
+					"name": "AC +11",
 					"foundryId": "baitAndSwitch10",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 11
+							"value": 11,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				},
 				{
-					"ENG_name": "Baited AC +12",
-					"name": "诱饵 AC +12",
+					"ENG_name": "AC +12",
+					"name": "AC +12",
 					"foundryId": "baitAndSwitch11",
 					"duration": {
-						"rounds": 1
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.attributes.ac.bonus",
-							"mode": "ADD",
-							"value": 12
+							"value": 12,
+							"mode": "ADD"
 						}
-					],
-					"description": "直到你的下个回合开始，你或另一个生物（由你选择）获得等同于掷出数字的AC加值。"
+					]
 				}
 			],
 			"migrationVersion": 3,
@@ -1184,9 +1200,12 @@
 					},
 					"target": {
 						"affects": {
-							"count": "@abilities.cha.mod",
+							"count": "max(1, @abilities.cha.mod)",
 							"type": "creature"
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -1239,7 +1258,7 @@
 					"name": "定向攻击",
 					"type": "damage",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "当你在你的回合进行攻击动作时"
 					},
 					"consumption": {
@@ -1263,7 +1282,13 @@
 							"special": "能看见或听见你"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1271,18 +1296,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -1299,9 +1324,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Add Bonus",
+					"name": "增加加值",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "当你进行魅力（威吓、表演或说服）检定"
 					},
 					"consumption": {
@@ -1319,8 +1346,8 @@
 						]
 					},
 					"roll": {
-						"ENG_name": "Bonus",
-						"name": "加值",
+						"ENG_name": "Roll Bonus",
+						"name": "掷骰加值",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -1460,11 +1487,14 @@
 			"effects": [
 				{
 					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.attributes.senses.darkvision",
-							"mode": "UPGRADE",
-							"value": 120
+							"value": 120,
+							"mode": "UPGRADE"
 						}
 					]
 				}
@@ -1480,9 +1510,40 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Disarm",
+					"name": "缴械",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					}
+				},
+				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
@@ -1505,7 +1566,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1513,31 +1580,22 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"str"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
+						]
 					}
 				}
 			],
@@ -1584,9 +1642,16 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
 					"type": "damage",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "当你用攻击检定命中一个生物时"
+					},
+					"duration": {
+						"units": "round",
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -1608,7 +1673,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1616,18 +1687,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -1646,8 +1717,12 @@
 					"name": "分心",
 					"foundryId": "distractingStrik",
 					"duration": {
-						"turns": 1
-					}
+						"units": "rounds",
+						"expiry": "sourceStart"
+					},
+					"descriptionEntries": [
+						"扰乱打击"
+					]
 				}
 			],
 			"migrationVersion": 3,
@@ -1712,8 +1787,8 @@
 					"name": "圣裁",
 					"type": "damage",
 					"activation": {
-						"type": "",
-						"condition": "用你的契约武器击中一个生物"
+						"type": "special",
+						"condition": "当你用契约武器击中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -1730,7 +1805,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -1742,9 +1823,32 @@
 								]
 							}
 						]
-					}
+					},
+					"visibility": {
+						"requireMagic": true
+					},
+					"effects": [
+						{
+							"foundryId": "eldritchSmite"
+						}
+					]
 				}
 			],
+			"effects": [
+				{
+					"ENG_name": "Prone",
+					"name": "倒地",
+					"foundryId": "eldritchSmite",
+					"duration": {
+						"units": "seconds"
+					},
+					"statuses": [
+						"prone"
+					]
+				}
+			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
@@ -1775,17 +1879,24 @@
 					"foundryId": "eldritchSpear",
 					"type": "enchantment",
 					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.range.value",
-							"mode": "ADD",
-							"value": "@classes.warlock.levels * 30"
+							"value": "@classes.warlock.levels * 30",
+							"mode": "ADD"
 						},
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Eldritch Spear"
+							"value": "{} (Eldritch Spear)",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.description.value",
+							"value": "{}<hr><p>When you cast that spell, its range increases by a number of feet equal to 30 times your Warlock level.</p>",
+							"mode": "OVERRIDE"
 						}
 					]
 				}
@@ -2418,6 +2529,9 @@
 					"activation": {
 						"type": "bonus"
 					},
+					"duration": {
+						"expiry": "sourceStart"
+					},
 					"consumption": {
 						"targets": [
 							{
@@ -2436,6 +2550,9 @@
 						"ENG_name": "AC Bonus",
 						"name": "AC加值",
 						"formula": "@scale.battle-master.superiority.die"
+					},
+					"visibility": {
+						"identifier": "fighter"
 					}
 				}
 			],
@@ -2520,9 +2637,15 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
 					"type": "damage",
 					"activation": {
 						"type": "bonus"
+					},
+					"duration": {
+						"units": "turn",
+						"value": "1"
 					},
 					"consumption": {
 						"targets": [
@@ -2549,6 +2672,9 @@
 						"value": "5"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -2556,18 +2682,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -2582,12 +2708,14 @@
 			],
 			"effects": [
 				{
-					"ENG_name": "Feinted",
-					"name": "佯攻",
 					"foundryId": "feintingAttack",
 					"duration": {
-						"turns": 1
-					}
+						"units": "seconds",
+						"expiry": "turnEnd"
+					},
+					"descriptionEntries": [
+						"诡诈攻击"
+					]
 				}
 			],
 			"migrationVersion": 3,
@@ -2636,6 +2764,9 @@
 						"scaling": {
 							"number": 1
 						}
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],
@@ -2808,6 +2939,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
@@ -2816,7 +2949,7 @@
 			"name": "守护馈赠",
 			"source": "XPHB",
 			"system": {
-				"uses.max": "(max(1,@abilities.cha.mod))"
+				"uses.max": "max(1, @abilities.cha.mod)"
 			},
 			"activities": [
 				{
@@ -2890,6 +3023,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
@@ -2899,9 +3034,49 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Goad",
+					"name": "激怒",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"duration": {
+						"units": "round",
+						"value": "1"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "goadingAttack"
+						}
+					]
+				},
+				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
@@ -2920,11 +3095,17 @@
 					},
 					"target": {
 						"affects": {
-							"count": "1",
-							"type": "creature"
+							"type": "creature",
+							"count": "1"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -2932,37 +3113,23 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "goadingAttack"
-						}
-					]
+						]
+					}
 				}
 			],
 			"effects": [
@@ -2972,7 +3139,8 @@
 					"foundryId": "goadingAttack",
 					"transfer": true,
 					"duration": {
-						"turns": 1
+						"units": "seconds",
+						"expiry": "sourceEnd"
 					},
 					"description": "目标在攻击你以外的其他目标时，其攻击检定具有劣势，此效果持续至你的下个回合结束。"
 				}
@@ -3544,224 +3712,279 @@
 			],
 			"effects": [
 				{
-					"ENG_name": "Investment of Flight",
-					"name": "飞行之赐",
-					"foundryId": "investmentOfTheC",
+					"ENG_name": "Aerial",
+					"name": "空中",
+					"foundryId": "investmentOfTh13",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.attributes.movement.fly",
-							"mode": "UPGRADE",
-							"value": 40
+							"value": 40,
+							"mode": "UPGRADE"
+						}
+					],
+					"descriptionEntries": [
+						{
+							"ENG_name": "Aerial or Aquatic",
+							"name": "翔空/潜渊",
+							"type": "entries",
+							"entries": [
+								"魔宠获得40尺的飞行速度或游泳速度（由你选择）。"
+							]
 						}
 					]
 				},
 				{
-					"ENG_name": "Investment of Swimming",
-					"name": "游泳之赐",
+					"ENG_name": "Aquatic",
+					"name": "水栖",
+					"foundryId": "investmentOfTh14",
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "system.attributes.movement.swim",
-							"mode": "UPGRADE",
-							"value": 40
+							"value": 40,
+							"mode": "UPGRADE"
+						}
+					],
+					"descriptionEntries": [
+						{
+							"ENG_name": "Aerial or Aquatic",
+							"name": "翔空/潜渊",
+							"type": "entries",
+							"entries": [
+								"魔宠获得40尺的飞行速度或游泳速度（由你选择）。"
+							]
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Acid",
 					"name": "强酸抗性",
-					"foundryId": "investmentOfThe1",
+					"foundryId": "investmentOfTheC",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "acid"
+							"value": "acid",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Bludgeoning",
 					"name": "钝击抗性",
-					"foundryId": "investmentOfThe2",
+					"foundryId": "investmentOfThe1",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "bludgeoning"
+							"value": "bludgeoning",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Cold",
 					"name": "寒冷抗性",
-					"foundryId": "investmentOfThe3",
+					"foundryId": "investmentOfThe2",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "cold"
+							"value": "cold",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Fire",
 					"name": "火焰抗性",
-					"foundryId": "investmentOfThe4",
+					"foundryId": "investmentOfThe3",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "fire"
+							"value": "fire",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Force",
 					"name": "力场抗性",
-					"foundryId": "investmentOfThe5",
+					"foundryId": "investmentOfThe4",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "force"
+							"value": "force",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Lightning",
 					"name": "闪电抗性",
-					"foundryId": "investmentOfThe6",
+					"foundryId": "investmentOfThe5",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "lightning"
+							"value": "lightning",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Necrotic",
 					"name": "暗蚀抗性",
-					"foundryId": "investmentOfThe7",
+					"foundryId": "investmentOfThe6",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
+							"value": "necrotic",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Piercing",
 					"name": "穿刺抗性",
-					"foundryId": "investmentOfThe8",
+					"foundryId": "investmentOfThe7",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "piercing"
+							"value": "piercing",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Poison",
 					"name": "毒素抗性",
-					"foundryId": "investmentOfThe9",
+					"foundryId": "investmentOfThe8",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "poison",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Psychic",
 					"name": "心灵抗性",
-					"foundryId": "investmentOfTh10",
+					"foundryId": "investmentOfThe9",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "psychic"
+							"value": "psychic",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Radiant",
 					"name": "光耀抗性",
-					"foundryId": "investmentOfTh11",
+					"foundryId": "investmentOfTh10",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "radiant"
+							"value": "radiant",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Slashing",
 					"name": "挥砍抗性",
-					"foundryId": "investmentOfTh12",
+					"foundryId": "investmentOfTh11",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "slashing"
+							"value": "slashing",
+							"mode": "ADD"
 						}
 					]
 				},
 				{
 					"ENG_name": "Resist Thunder",
 					"name": "雷鸣抗性",
-					"foundryId": "investmentOfTh13",
+					"foundryId": "investmentOfTh12",
 					"duration": {
-						"turns": 1
+						"value": 1,
+						"units": "turns",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "thunder"
+							"value": "thunder",
+							"mode": "ADD"
 						}
 					]
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
@@ -3808,10 +4031,13 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
 					"type": "damage",
+					"description": "每回合一次，当你用你的契约武器命中一个生物时，你可以对该生物造成额外1d6点黯蚀、心灵或光耀伤害（由你选择）。",
 					"activation": {
-						"type": "",
-						"condition": "每回合一次，当你用契约武器命中一个生物时"
+						"type": "special",
+						"condition": "当你用契约武器击中一个生物时"
 					},
 					"target": {
 						"affects": {
@@ -3819,7 +4045,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 1,
@@ -3837,8 +4069,9 @@
 					"ENG_name": "Heal (Largest Hit Die)",
 					"name": "治疗（最大生命骰）",
 					"type": "heal",
+					"description": "你可以消耗一枚生命值骰，掷出它并恢复等同于掷骰结果加上你体质调整值的生命值（至少恢复1点生命值）。",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "每回合一次，当你用契约武器命中一个生物时"
 					},
 					"consumption": {
@@ -3861,7 +4094,7 @@
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@attributes.hd.largestAvailable + (max(1,@abilities.con.mod))"
+							"formula": "@consumed.hd + max(1, @abilities.con.mod)"
 						},
 						"scaling": {
 							"number": 1
@@ -3872,8 +4105,9 @@
 					"ENG_name": "Heal (Smallest Hit Die)",
 					"name": "治疗（最小的生命骰）",
 					"type": "heal",
+					"description": "你可以消耗一枚生命值骰，掷出它并恢复等同于掷骰结果加上你体质调整值的生命值（至少恢复1点生命值）。",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "每回合一次，当你用契约武器命中一个生物时"
 					},
 					"consumption": {
@@ -3896,7 +4130,7 @@
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@attributes.hd.smallestAvailable + (max(1,@abilities.con.mod))"
+							"formula": "@consumed.hd + max(1, @abilities.con.mod)"
 						},
 						"scaling": {
 							"number": 1
@@ -3915,6 +4149,8 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
 					"type": "damage",
 					"activation": {
 						"type": "bonus"
@@ -3934,6 +4170,9 @@
 						]
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -3941,18 +4180,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -3969,11 +4208,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"ENG_name": "Maneuver",
-					"name": "战技",
-					"type": "utility",
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
@@ -3993,14 +4232,39 @@
 					"target": {
 						"affects": {
 							"count": "1",
-							"type": "willing",
-							"special": "能看见或听见你"
+							"type": "creature"
 						}
 					},
-					"roll": {
-						"ENG_name": "Attack Bonus",
-						"name": "攻击加值",
-						"formula": "@scale.battle-master.superiority.die"
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"custom": {
+									"enabled": true,
+									"formula": "@scale.battle-master.superiority.die"
+								},
+								"types": [
+									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
+									"cold",
+									"fire",
+									"force",
+									"lightning",
+									"necrotic",
+									"poison",
+									"psychic",
+									"radiant",
+									"thunder"
+								]
+							}
+						]
 					}
 				}
 			],
@@ -4299,9 +4563,50 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Menace",
+					"name": "威吓",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"duration": {
+						"units": "round",
+						"value": "1",
+						"expiry": "sourceEnd"
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"wis"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					},
+					"effects": [
+						{
+							"foundryId": "menacingAttack"
+						}
+					]
+				},
+				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
@@ -4324,7 +4629,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -4332,46 +4643,32 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "menacingAttack"
-						}
-					]
+						]
+					}
 				}
 			],
 			"effects": [
 				{
-					"ENG_name": "Menaced",
-					"name": "受威胁",
+					"ENG_name": "Frightened",
+					"name": "恐慌",
 					"foundryId": "menacingAttack",
 					"duration": {
-						"turns": 1
+						"units": "seconds"
 					},
 					"statuses": [
 						"frightened"
@@ -4784,52 +5081,39 @@
 					"type": "enchantment",
 					"foundryId": "pactOfTheBlade",
 					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Pact Weapon"
+							"value": "{} (Pact Weapon)",
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.proficient",
-							"mode": "OVERRIDE",
-							"value": 1
+							"value": 1,
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "foc"
+							"value": "foc",
+							"mode": "ADD"
 						},
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "necrotic"
+							"key": "system.damage.types",
+							"value": "necrotic",
+							"mode": "ADD"
 						},
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "psychic"
+							"key": "system.damage.types",
+							"value": "psychic",
+							"mode": "ADD"
 						},
 						{
-							"key": "system.damage.base.types",
-							"mode": "ADD",
-							"value": "radiant"
-						},
-						{
-							"key": "system.damage.versatile.types",
-							"mode": "ADD",
-							"value": "necrotic"
-						},
-						{
-							"key": "system.damage.versatile.types",
-							"mode": "ADD",
-							"value": "psychic"
-						},
-						{
-							"key": "system.damage.versatile.types",
-							"mode": "ADD",
-							"value": "radiant"
+							"key": "system.damage.types",
+							"value": "radiant",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -4862,6 +5146,9 @@
 						"value": "10",
 						"units": "ft"
 					},
+					"visibility": {
+						"requireMagic": true
+					},
 					"profiles": [
 						{
 							"ENG_name": "CR 0 Beast",
@@ -4879,7 +5166,10 @@
 						"celestial",
 						"fey",
 						"fiend"
-					]
+					],
+					"match": {
+						"disposition": true
+					}
 				},
 				{
 					"ENG_name": "Find Familiar (Expanded Options)",
@@ -4898,6 +5188,9 @@
 					"range": {
 						"value": "10",
 						"units": "ft"
+					},
+					"visibility": {
+						"requireMagic": true
 					},
 					"profiles": [
 						{
@@ -4929,7 +5222,10 @@
 						"celestial",
 						"fey",
 						"fiend"
-					]
+					],
+					"match": {
+						"disposition": true
+					}
 				}
 			],
 			"ignoreSrdActivities": true,
@@ -5092,9 +5388,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Add Bonus",
+					"name": "增加加值",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "当你进行攻击检定未命中时"
 					},
 					"consumption": {
@@ -5112,8 +5410,8 @@
 						]
 					},
 					"roll": {
-						"ENG_name": "Bonus",
-						"name": "加值",
+						"ENG_name": "Attack Bonus",
+						"name": "攻击加值",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -5127,9 +5425,40 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Push",
+					"name": "推离",
 					"type": "save",
 					"activation": {
-						"type": "",
+						"type": ""
+					},
+					"target": {
+						"affects": {
+							"count": "1",
+							"type": "creature"
+						}
+					},
+					"range": {
+						"units": "any"
+					},
+					"damage": {
+						"onSave": "half"
+					},
+					"save": {
+						"ability": [
+							"str"
+						],
+						"dc": {
+							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
+						},
+						"visible": true
+					}
+				},
+				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
+					"type": "damage",
+					"activation": {
+						"type": "special",
 						"condition": "当你用攻击检定命中一个生物时"
 					},
 					"consumption": {
@@ -5152,7 +5481,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "any"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -5160,31 +5495,22 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
-						],
-						"onSave": "full"
-					},
-					"save": {
-						"ability": [
-							"str"
-						],
-						"dc": {
-							"formula": "8 + max(@abilities.dex.mod, @abilities.str.mod) + @prof"
-						}
+						]
 					}
 				}
 			],
@@ -5348,13 +5674,17 @@
 							"special": "能看见或听见你"
 						}
 					},
+					"range": {
+						"units": "ft",
+						"value": "30"
+					},
 					"healing": {
 						"types": [
 							"temphp"
 						],
 						"custom": {
 							"enabled": true,
-							"formula": "@scale.battle-master.superiority.die + (floor(@classes.fighter.levels/2))"
+							"formula": "@scale.battle-master.superiority.die + floor(@classes.fighter.levels / 2)"
 						},
 						"scaling": {
 							"number": 1
@@ -5445,7 +5775,8 @@
 						"type": ""
 					},
 					"restrictions": {
-						"allowMagical": true
+						"allowMagical": true,
+						"type": "spell"
 					},
 					"effects": [
 						{
@@ -5458,13 +5789,19 @@
 				{
 					"foundryId": "repellingBlast",
 					"type": "enchantment",
-					"disabled": true,
-					"transfer": true,
+					"duration": {
+						"units": "seconds"
+					},
 					"changes": [
 						{
 							"key": "name",
-							"mode": "ADD",
-							"value": ", Repelling"
+							"value": "{} (Repelling)",
+							"mode": "OVERRIDE"
+						},
+						{
+							"key": "system.description.value",
+							"value": "{}<hr><p>When you hit a Large or smaller creature with that cantrip, you can push the creature up to 10 feet straight away from you.</p>",
+							"mode": "OVERRIDE"
 						}
 					],
 					"description": "选择一个你所知的需要进行攻击检定的魔契师戏法。当你用该戏法击中一个大型或更小的生物时，你可以将该生物推向远离你直线方向最多10英尺。"
@@ -6279,8 +6616,8 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"ENG_name": "Riposte Damage",
-					"name": "反击伤害",
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
 					"type": "damage",
 					"activation": {
 						"type": "reaction",
@@ -6306,7 +6643,13 @@
 							"type": "creature"
 						}
 					},
+					"range": {
+						"units": "touch"
+					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"custom": {
@@ -6314,18 +6657,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -6436,6 +6779,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
@@ -6707,9 +7052,12 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Extra Damage",
+					"name": "额外伤害",
 					"type": "damage",
 					"activation": {
-						"type": ""
+						"type": "special",
+						"condition": "当你使用武器或徒手打击进行一次近战攻击检定并命中一个生物时"
 					},
 					"consumption": {
 						"targets": [
@@ -6740,18 +7088,18 @@
 									"formula": "@scale.battle-master.superiority.die"
 								},
 								"types": [
-									"acid",
 									"bludgeoning",
+									"piercing",
+									"slashing",
+									"acid",
 									"cold",
 									"fire",
 									"force",
 									"lightning",
 									"necrotic",
-									"piercing",
 									"poison",
 									"psychic",
 									"radiant",
-									"slashing",
 									"thunder"
 								]
 							}
@@ -6768,9 +7116,11 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Add Bonus",
+					"name": "增加加值",
 					"type": "utility",
 					"activation": {
-						"type": "",
+						"type": "special",
 						"condition": "当你进行智力（历史或调查）检定或感知（洞悉）检定时"
 					},
 					"consumption": {
@@ -6788,8 +7138,8 @@
 						]
 					},
 					"roll": {
-						"ENG_name": "Bonus",
-						"name": "加值",
+						"ENG_name": "Check Bonus",
+						"name": "检定加值",
 						"formula": "@scale.battle-master.superiority.die"
 					}
 				}
@@ -6841,6 +7191,8 @@
 					}
 				}
 			],
+			"ignoreSrdActivities": true,
+			"ignoreSrdEffects": true,
 			"migrationVersion": 3,
 			"translator": "不全书"
 		},
@@ -6941,6 +7293,9 @@
 								}
 							}
 						]
+					},
+					"visibility": {
+						"requireMagic": true
 					}
 				}
 			],

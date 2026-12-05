@@ -1,0 +1,957 @@
+{
+	"monster": [
+		{
+			"ENG_name": "Dire Elephant Seal",
+			"name": "恐象海豹",
+			"type": "beast",
+			"source": "MisMV2",
+			"page": 4,
+			"size": [
+				"H"
+			],
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				16
+			],
+			"hp": {
+				"average": 136,
+				"formula": "13d12 + 52"
+			},
+			"speed": {
+				"walk": 30,
+				"swim": 60
+			},
+			"str": 22,
+			"dex": 11,
+			"con": 19,
+			"int": 2,
+			"wis": 12,
+			"cha": 8,
+			"passive": 11,
+			"cr": "6",
+			"trait": [
+				{
+					"ENG_name": "Hold Breath",
+					"name": "屏息",
+					"entries": [
+						"海豹可以屏息1小时。"
+					]
+				},
+				{
+					"ENG_name": "Stench",
+					"name": "恶臭",
+					"entries": [
+						"{@actSave con} {@dc 15}，任意在源自该海豹的5尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内开始其回合的非海豹生物。{@actSaveFail} 目标陷入{@condition 中毒|XPHB}状态，直至其下一回合开始。{@actSaveSuccess} 目标在1小时内免疫所有恐象海豹的恶臭。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Multiattack",
+					"name": "多重攻击",
+					"entries": [
+						"恐象海豹发动两次猛击。"
+					]
+				},
+				{
+					"ENG_name": "Slam",
+					"name": "猛击",
+					"entries": [
+						"{@atkr m} 命中{@hit 9}，触及 5 尺。{@h}17 ({@damage 2d10 + 6}) 点钝击伤害。"
+					]
+				},
+				{
+					"ENG_name": "Roar {@recharge 5}",
+					"name": "咆哮 {@recharge 5}",
+					"entries": [
+						"{@actSave con} {@dc 15}，源自该海豹的30尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的所有生物。{@actSaveFail} 23（{@damage 3d12 + 4}）雷鸣伤害，并且目标陷入{@condition 耳聋|XPHB}状态，直至该海豹的下一回合开始。{@actSaveSuccess} 仅半伤。"
+					]
+				}
+			],
+			"environment": [
+				"arctic",
+				"coastal"
+			],
+			"traitTags": [
+				"Hold Breath"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"damageTags": [
+				"B",
+				"T"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"deafened",
+				"poisoned"
+			],
+			"savingThrowForced": [
+				"constitution"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "Elea the Monster",
+			"name": "伊利奇怪",
+			"type": "monstrosity",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 6,
+			"size": [
+				"S"
+			],
+			"alignment": [
+				"C",
+				"G"
+			],
+			"ac": [
+				13
+			],
+			"hp": {
+				"average": 31,
+				"formula": "7d6 + 7"
+			},
+			"speed": {
+				"walk": 30,
+				"climb": 30
+			},
+			"str": 12,
+			"dex": 16,
+			"con": 13,
+			"int": 10,
+			"wis": 17,
+			"cha": 15,
+			"skill": {
+				"perception": "+7",
+				"persuasion": "+6"
+			},
+			"senses": [
+				"盲视 30 尺",
+				"黑暗视觉 60 尺"
+			],
+			"passive": 17,
+			"languages": [
+				"通用语",
+				"矮人语"
+			],
+			"cr": "1",
+			"trait": [
+				{
+					"ENG_name": "Eye for Illusions",
+					"name": "洞察幻象之眼",
+					"entries": [
+						"伊利在进行智力（{@skill 调查|XPHB}）检定以判断某事物是否为幻象时，自动成功。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Swipe",
+					"name": "滑掠",
+					"entries": [
+						"{@atkr m} 命中{@hit 5}，触及5尺。{@h}6（{@damage 1d6 + 3}）挥砍伤害。"
+					]
+				},
+				{
+					"ENG_name": "Cryptic Chant {@recharge}",
+					"name": "神秘吟唱 {@recharge}",
+					"entries": [
+						"{@actSave int} {@dc 13}，每个位于以伊利奇怪为源点的60尺{@variantrule 光环 [效应区域]|XPHB|光环}内的生物。{@actSaveFail} 7 ({@damage 1d8 + 3}) 心灵伤害。{@actSaveSuccess} 一半伤害。"
+					]
+				}
+			],
+			"bonus": [
+				{
+					"ENG_name": "Big Grin",
+					"name": "大笑",
+					"entries": [
+						"{@actSave wis} {@dc 13}，伊利30尺范围内其可见的单一生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态，持续1分钟。被魅惑期间，目标会在其日常交谈中不时夹杂一些幸运数字。若目标受到任何伤害，该效应将提前结束。"
+					]
+				}
+			],
+			"senseTags": [
+				"B",
+				"D"
+			],
+			"languageTags": [
+				"C",
+				"D"
+			],
+			"damageTags": [
+				"S",
+				"Y"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"charmed"
+			],
+			"savingThrowForced": [
+				"intelligence",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "Minnie",
+			"name": "谜拟咪",
+			"type": "monstrosity",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 11,
+			"size": [
+				"T"
+			],
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				13
+			],
+			"hp": {
+				"average": 7,
+				"formula": "3d4"
+			},
+			"speed": {
+				"walk": 60,
+				"climb": 30
+			},
+			"str": 3,
+			"dex": 16,
+			"con": 10,
+			"int": 5,
+			"wis": 10,
+			"cha": 12,
+			"save": {
+				"dex": "+5"
+			},
+			"skill": {
+				"perception": "+2",
+				"stealth": "+5"
+			},
+			"senses": [
+				"黑暗视觉 60 尺"
+			],
+			"passive": 12,
+			"resist": [
+				"cold"
+			],
+			"languages": [
+				"理解通用语，但不会说"
+			],
+			"cr": "1/8",
+			"trait": [
+				{
+					"ENG_name": "Jumps So High",
+					"name": "跳得高",
+					"entries": [
+						"谜拟咪能{@variantrule 跳远|XPHB}至多20尺，且无论是否助跑，其能{@variantrule 跳高|XPHB}至多10尺。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Scratch",
+					"name": "猫猫抓",
+					"entries": [
+						"{@atkr m} 命中{@hit 5}，触及5尺。{@h}5（{@damage 1d4 + 3}）挥砍伤害，或处于毛~茸~茸期间8（{@damage 2d4 + 3}）挥砍伤害。"
+					]
+				},
+				{
+					"ENG_name": "Looks So Cute",
+					"name": "真可爱",
+					"entries": [
+						"{@actSave wis} {@dc 11}，源自谜拟咪5尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的每名生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态，直至谜拟咪的下一回合开始。魅惑期间，目标陷入{@condition 失能|XPHB}状态，且在其回合内以最短且最直接的路径向谜拟咪移动，尝试进入谜拟咪5尺范围内并抚摸她。若目标受到任意伤害，目标身上的该效应终止。{@actSaveSuccess} 目标在24小时内免疫谜拟咪的真可爱。"
+					]
+				}
+			],
+			"bonus": [
+				{
+					"ENG_name": "Runs So Fast",
+					"name": "跑得飞快",
+					"entries": [
+						"谜拟咪采取{@action 疾走|XPHB}动作。"
+					]
+				}
+			],
+			"reaction": [
+				{
+					"ENG_name": "Fur-ious",
+					"name": "毛~茸~茸",
+					"entries": [
+						"{@actTrigger} 单一谜拟咪可见的生物使用其动作、其{@variantrule 附赠动作|XPHB}、其{@variantrule 反应|XPHB}或其一移动速度离开谜拟咪的触及范围。{@actResponse} 谜拟咪蓬起毛发直至其下一回合结束，体型从微型变为小型。小型期间，谜拟咪猫猫抓的伤害骰翻倍（已计入猫猫抓）。若谜拟咪缺少变为小型的空间，她将变为空间允许的最大尺寸。"
+					]
+				}
+			],
+			"senseTags": [
+				"D"
+			],
+			"languageTags": [
+				"C",
+				"CS"
+			],
+			"damageTags": [
+				"S"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"charmed",
+				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "Monster Ball",
+			"name": "怪球",
+			"type": "monstrosity",
+			"source": "MisMV2",
+			"page": 13,
+			"size": [
+				"L"
+			],
+			"alignment": [
+				"U"
+			],
+			"ac": [
+				14
+			],
+			"hp": {
+				"average": 91,
+				"formula": "14d10 + 14"
+			},
+			"speed": {
+				"walk": 40,
+				"climb": 40
+			},
+			"str": 18,
+			"dex": 14,
+			"con": 12,
+			"int": 3,
+			"wis": 11,
+			"cha": 8,
+			"senses": [
+				"盲视 60 尺"
+			],
+			"passive": 10,
+			"cr": "5",
+			"trait": [
+				{
+					"ENG_name": "Spider Climb",
+					"name": "蛛行",
+					"entries": [
+						"怪球可以在难以攀爬的表面上攀爬，包括沿着天花板移动，且无需为此进行属性检定。"
+					]
+				},
+				{
+					"ENG_name": "Sticky Ball",
+					"name": "粘液球",
+					"entries": [
+						"怪球会将任何接触其的东西黏附。被怪球黏附的体型不超过巨型的生物陷入{@condition 受擒|XPHB}状态（逃脱DC{@dc 15}）。逃离该擒抱的属性检定具有{@variantrule 劣势|XPHB}。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Multiattack",
+					"name": "多重攻击",
+					"entries": [
+						"怪球发动两次卷须攻击。"
+					]
+				},
+				{
+					"ENG_name": "Tendril",
+					"name": "卷须",
+					"entries": [
+						"{@atkr m} 命中{@hit 7}（若目标因怪球陷入{@condition 受擒|XPHB}状态，则具有{@variantrule 优势|XPHB}），触及5尺。{@h}11（{@damage 2d6 + 4}）钝击伤害外加2（{@damage 1d4}）强酸伤害，且若目标生物体型不超过巨型且未因怪球陷入{@condition 受擒|XPHB}状态，则其被怪球四条卷须之一擒抱，陷入{@condition 受擒|XPHB}状态（逃脱DC{@dc 15}）。逃离该擒抱的属性检定具有{@variantrule 劣势|XPHB}。"
+					]
+				}
+			],
+			"bonus": [
+				{
+					"ENG_name": "Luring Aroma",
+					"name": "诱引芳香",
+					"entries": [
+						"{@actSave wis} {@dc 12}，源自怪球的30尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的每名生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态直至其下一回合结束。魅惑期间，目标陷入{@condition 失能|XPHB}状态，且在其回合内以最短且最直接的路径向怪球移动，尝试移动至怪球5尺内。{@actSaveSuccess} 目标在24小时内免疫怪球的诱引芳香。"
+					]
+				}
+			],
+			"environment": [
+				"underdark",
+				"urban"
+			],
+			"traitTags": [
+				"Spider Climb"
+			],
+			"senseTags": [
+				"B"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"damageTags": [
+				"A",
+				"B"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"charmed",
+				"grappled",
+				"incapacitated"
+			],
+			"savingThrowForced": [
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "Octo-Plus",
+			"name": "八爪Plus",
+			"type": "aberration",
+			"source": "MisMV2",
+			"page": 15,
+			"size": [
+				"G"
+			],
+			"alignment": [
+				"C",
+				"E"
+			],
+			"ac": [
+				16
+			],
+			"hp": {
+				"average": 212,
+				"formula": "17d20 + 34"
+			},
+			"speed": {
+				"walk": 60,
+				"swim": 90
+			},
+			"initiative": {
+				"proficiency": 1
+			},
+			"str": 21,
+			"dex": 20,
+			"con": 14,
+			"int": 18,
+			"wis": 15,
+			"cha": 10,
+			"save": {
+				"str": "+9",
+				"dex": "+9",
+				"con": "+6",
+				"int": "+8"
+			},
+			"skill": {
+				"perception": "+6",
+				"stealth": "+9"
+			},
+			"senses": [
+				"盲视 120 尺"
+			],
+			"passive": 16,
+			"cr": "12",
+			"trait": [
+				{
+					"ENG_name": "Amphibious",
+					"name": "水陆两栖",
+					"entries": [
+						"八爪Plus可以在空气和水中呼吸。"
+					]
+				},
+				{
+					"ENG_name": "Pack Tactics",
+					"name": "集群战术",
+					"entries": [
+						"如果目标生物5尺范围内至少有一名八爪Plus的未{@condition 失能|XPHB}盟友，则八爪Plus对该生物进行的攻击检定具有{@variantrule 优势|XPHB}。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Multiattack",
+					"name": "多重攻击",
+					"entries": [
+						"八爪Plus发动三次触手攻击。"
+					]
+				},
+				{
+					"ENG_name": "Tentacle",
+					"name": "触须",
+					"entries": [
+						"{@atkr m} 命中{@hit 9}，触及15尺。{@h}23（{@damage 4d8 + 5}）钝击伤害，并且若目标为巨型或更小，则其{@condition 受擒|XPHB}于八爪Plus五根触手之一（逃脱{@dc 17}）。"
+					]
+				}
+			],
+			"bonus": [
+				{
+					"ENG_name": "Swallow",
+					"name": "吞咽",
+					"entries": [
+						"{@actSave str} {@dc 17}，正受擒于八爪Plus的单一目标（八爪Plus同一时间至多可吞咽一个巨型目标，或三个大型及更小的目标）。{@actSaveFail} 目标被八爪Plus吞咽，并结束其{@condition 受擒|XPHB}状态。被吞咽的目标陷入{@condition 束缚|XPHB}状态，且对于源自八爪Plus外部的攻击和其他效应具有{@variantrule 掩护|XPHB|全身掩护}；被吞咽的生物{@hazard 窒息|XPHB|窒息}，并在其每个回合开始时受到17（{@damage 5d6}）强酸伤害。被吞咽的非魔法物件会在1分钟后被摧毁。",
+						"若八爪Plus在一回合内受到来自其体内某个目标的至少25伤害，则八爪Plus必须在该回合结束时进行一次{@dc 17}的体质豁免，豁免失败则将吐出所有被吞咽的目标，每个目标均会跌落在八爪Plus10尺范围内的空间并陷入{@condition 倒地|XPHB}状态。如果八爪Plus死亡，则被吞咽生物不再被{@condition 束缚|XPHB}并可以使用15尺移动力逃离尸体，以{@condition 倒地|XPHB}状态脱离尸体。"
+					]
+				}
+			],
+			"reaction": [
+				{
+					"ENG_name": "Ravenous Sprint",
+					"name": "贪食疾冲",
+					"entries": [
+						"{@actTrigger} 八爪Plus受到自身60尺范围内一个其可见生物的伤害。{@actResponse} 八爪Plus朝触发该反应的生物移动至多等于其{@variantrule 速度|XPHB}的距离，并对其发动一次触手攻击。"
+					]
+				}
+			],
+			"environment": [
+				"coastal",
+				"underwater"
+			],
+			"treasure": [
+				"任意"
+			],
+			"traitTags": [
+				"Amphibious",
+				"Pack Tactics"
+			],
+			"senseTags": [
+				"B"
+			],
+			"actionTags": [
+				"Multiattack",
+				"Swallow",
+				"Tentacles"
+			],
+			"damageTags": [
+				"A",
+				"B"
+			],
+			"miscTags": [
+				"MA",
+				"RCH"
+			],
+			"conditionInflict": [
+				"grappled",
+				"prone",
+				"restrained"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"strength"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "Pengu-Z",
+			"name": "霜淇鹅-Z",
+			"type": "undead",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 18,
+			"size": [
+				"S"
+			],
+			"alignment": [
+				"N"
+			],
+			"ac": [
+				15
+			],
+			"hp": {
+				"average": 58,
+				"formula": "13d6 + 13"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 16,
+			"dex": 17,
+			"con": 12,
+			"int": 12,
+			"wis": 15,
+			"cha": 13,
+			"save": {
+				"wis": "+4"
+			},
+			"skill": {
+				"perception": "+4",
+				"survival": "+4"
+			},
+			"senses": [
+				"黑暗视觉 60 尺"
+			],
+			"passive": 14,
+			"immune": [
+				"cold",
+				"poison"
+			],
+			"conditionImmune": [
+				"exhaustion",
+				"poisoned"
+			],
+			"languages": [
+				"通用语"
+			],
+			"cr": "4",
+			"trait": [
+				{
+					"ENG_name": "Ice Walk",
+					"name": "冰上行走",
+					"entries": [
+						"霜淇鹅-Z可以在冰面上移动和攀爬而无需为此进行属性检定。此外，其不会因冰或雪构成的{@variantrule 困难地形|XPHB}而消耗额外的移动力。"
+					]
+				},
+				{
+					"ENG_name": "Undead Fortitude",
+					"name": "不死坚韧",
+					"entries": [
+						"当霜淇鹅-Z因非光耀非{@variantrule 重击|XPHB}伤害{@variantrule 生命值|XPHB}降至0时，其进行一次体质豁免（{@dc 5}+所受伤害）。豁免成功则改为将{@variantrule 生命值|XPHB|生命值}降至1。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Multiattack",
+					"name": "多重攻击",
+					"entries": [
+						"霜淇鹅-Z发动两次寒霜之羽攻击。"
+					]
+				},
+				{
+					"ENG_name": "Frosty Feather",
+					"name": "寒霜之羽",
+					"entries": [
+						"{@atkr m} 命中{@hit 5}，触及5尺。{@h}10（{@damage 2d6 + 3}）挥砍伤害，外加4（{@damage 1d8}）寒冷伤害。"
+					]
+				},
+				{
+					"ENG_name": "Deep Freeze {@recharge 5}",
+					"name": "极度深寒 {@recharge 5}",
+					"entries": [
+						"霜淇鹅-Z冻结自身60尺范围内一处其可见的5尺{@variantrule 立方 [效应区域]|XPHB|立方}区域内的空气，使该区域变为{@variantrule 困难地形|XPHB}。霜淇鹅-Z需为该效应维持{@status 专注|XPHB}，至多持续1分钟。{@actSave con} {@dc 11}，任何在该区域内开始其回合，或在一回合内首次进入该区域的生物。{@actSaveFail} 7（{@damage 2d6}）寒冷伤害，并且目标陷入{@condition 麻痹|XPHB}状态。目标在其每个回合结束时重复该豁免，若豁免成功，或当该深寒效应终止时，目标所受该效应随之结束。"
+					]
+				}
+			],
+			"bonus": [
+				{
+					"ENG_name": "Freeze Tree",
+					"name": "冻树",
+					"entries": [
+						"霜淇鹅-Z以其寒霜之羽魔法性地标记自身5尺范围内的一棵树，持续1小时。该树木周围源自该树木的10尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的地面结冰。该区域为{@variantrule 困难地形|XPHB}。"
+					]
+				},
+				{
+					"ENG_name": "Unusual Zombie Sounds",
+					"name": "怪异尸声",
+					"entries": [
+						"{@actSave wis} {@dc 12}，源自霜淇鹅-Z的30尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内所有能听见霜淇鹅-Z的生物。{@actSaveFail} 目标陷入{@condition 恐慌|XPHB}状态，直至霜淇鹅-Z的下一回合开始。"
+					]
+				}
+			],
+			"traitTags": [
+				"Undead Fortitude"
+			],
+			"senseTags": [
+				"D"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"C"
+			],
+			"damageTags": [
+				"C",
+				"S"
+			],
+			"miscTags": [
+				"AOE",
+				"MA"
+			],
+			"conditionInflict": [
+				"frightened",
+				"paralyzed"
+			],
+			"savingThrowForced": [
+				"constitution",
+				"wisdom"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "Retanglosaurus",
+			"name": "炬猫龙",
+			"type": "dragon",
+			"source": "MisMV2",
+			"page": 20,
+			"size": [
+				"G"
+			],
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				16
+			],
+			"hp": {
+				"average": 175,
+				"formula": "14d20 + 28"
+			},
+			"speed": {
+				"walk": 40,
+				"climb": 30
+			},
+			"str": 15,
+			"dex": 19,
+			"con": 14,
+			"int": 12,
+			"wis": 8,
+			"cha": 18,
+			"save": {
+				"dex": "+8",
+				"con": "+6"
+			},
+			"skill": {
+				"acrobatics": "+8",
+				"perception": "+3",
+				"stealth": "+8"
+			},
+			"senses": [
+				"盲视 60 尺",
+				"黑暗视觉 120 尺"
+			],
+			"passive": 13,
+			"immune": [
+				"fire"
+			],
+			"languages": [
+				"通用语",
+				"龙语"
+			],
+			"cr": "9",
+			"trait": [
+				{
+					"ENG_name": "Magic Resistance",
+					"name": "魔法抗性",
+					"entries": [
+						"炬猫龙在对抗法术和其他魔法效果的豁免检定上具有{@variantrule 优势|XPHB}。"
+					]
+				},
+				{
+					"ENG_name": "Snack Sensitivity",
+					"name": "嗜好零食",
+					"entries": [
+						"当被献上一份小零食后，炬猫龙的属性检定和攻击检定均具有{@variantrule 劣势|XPHB}，直至其下一回合结束。"
+					]
+				}
+			],
+			"action": [
+				{
+					"ENG_name": "Multiattack",
+					"name": "多重攻击",
+					"entries": [
+						"炬猫龙进行三次撕裂攻击。其可以将其中一次攻击替换为使用燃焰毛球。"
+					]
+				},
+				{
+					"ENG_name": "Rend",
+					"name": "撕裂",
+					"entries": [
+						"{@atkr m} 命中{@hit 8}，触及 15 尺，{@h}15 ({@damage 2d10 + 4}) 点挥砍伤害外加 4 ({@damage 1d8}) 点火焰伤害。"
+					]
+				},
+				{
+					"ENG_name": "Flaming Hairball",
+					"name": "燃焰毛球",
+					"entries": [
+						"{@atkr r} 命中{@hit 8}，射程60尺。{@h}20（{@damage 3d10 + 4}）火焰伤害，并且目标开始{@hazard burning|XPHB}。在燃烧期间，目标的{@variantrule 速度|XPHB}变为0。"
+					]
+				}
+			],
+			"environment": [
+				"mountain"
+			],
+			"treasure": [
+				"任意"
+			],
+			"traitTags": [
+				"Magic Resistance"
+			],
+			"senseTags": [
+				"B",
+				"SD"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"C",
+				"DR"
+			],
+			"damageTags": [
+				"F",
+				"S"
+			],
+			"miscTags": [
+				"MA",
+				"RA",
+				"RCH"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
+			"ENG_name": "The Green Chef",
+			"name": "绿大厨",
+			"type": "fey",
+			"isNamedCreature": true,
+			"source": "MisMV2",
+			"page": 8,
+			"size": [
+				"M"
+			],
+			"alignment": [
+				"C",
+				"N"
+			],
+			"ac": [
+				14
+			],
+			"hp": {
+				"average": 71,
+				"formula": "11d8 + 22"
+			},
+			"speed": {
+				"walk": 30
+			},
+			"str": 18,
+			"dex": 14,
+			"con": 15,
+			"int": 12,
+			"wis": 17,
+			"cha": 10,
+			"save": {
+				"con": "+5",
+				"wis": "+6"
+			},
+			"skill": {
+				"insight": "+6",
+				"medicine": "+6",
+				"nature": "+4",
+				"perception": "+6"
+			},
+			"senses": [
+				"黑暗视觉 60 尺"
+			],
+			"passive": 16,
+			"resist": [
+				"cold",
+				"fire"
+			],
+			"languages": [
+				"通用语",
+				"木族语"
+			],
+			"cr": "5",
+			"action": [
+				{
+					"ENG_name": "Multiattack",
+					"name": "多重攻击",
+					"entries": [
+						"绿大厨发动三次猛击攻击和一次冷冻干燥攻击。"
+					]
+				},
+				{
+					"ENG_name": "Bash",
+					"name": "猛击",
+					"entries": [
+						"{@atkr m} 命中{@hit 7}，触及5尺。{@h}7（{@damage 1d6 + 4}）钝击伤害。若处于变巨期间，则造成11（{@damage 2d6 + 4}）钝击伤害。"
+					]
+				},
+				{
+					"ENG_name": "Freeze Dry",
+					"name": "冷冻干燥",
+					"entries": [
+						"{@atkr r} 命中{@hit 6}，射程60尺。{@h}16（{@damage 2d12 + 3}）寒冷伤害。在目标的下一回合结束前，该目标的{@variantrule 速度|XPHB}减半；该目标无法执行{@variantrule 反应|XPHB|反应}；并且在自己回合内只能执行一个动作或一个{@variantrule 附赠动作|XPHB}，不可两者皆执行。"
+					]
+				}
+			],
+			"bonus": [
+				{
+					"ENG_name": "Enlarge (1/Day)",
+					"name": "变巨（1/日）",
+					"entries": [
+						"在1分钟内，绿大厨会魔法性地使自身以及他所穿戴或携带的任何物品变大。在变巨期间，绿大厨的体型变为大型；他在基于力量属性的攻击中，伤害骰数量翻倍（已计入攻击本身）；且他在进行力量属性检定及力量豁免检定时均具有{@variantrule 优势|XPHB}。如果绿大厨在当前空间内没有足够的空间来达到大型，则他会调整至在可用空间内所能达到的最大体型。"
+					]
+				},
+				{
+					"ENG_name": "Hearty Meal (2/Day)",
+					"name": "丰盛餐食（2/日）",
+					"entries": [
+						"绿大厨为其30尺内的一个可见生物提供食物。该目标恢复11（{@dice 2d10}）{@variantrule 生命值|XPHB}。"
+					]
+				}
+			],
+			"senseTags": [
+				"D"
+			],
+			"actionTags": [
+				"Multiattack"
+			],
+			"languageTags": [
+				"C",
+				"S"
+			],
+			"damageTags": [
+				"B",
+				"C"
+			],
+			"miscTags": [
+				"MA",
+				"RA"
+			],
+			"hasToken": true,
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		}
+	]
+}

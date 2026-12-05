@@ -8508,7 +8508,7 @@
 											"ENG_name": "Habitat:",
 											"name": "栖息地：",
 											"type": "item",
-											"entry": "森林，城市"
+											"entry": "{@filter 森林|bestiary|environment=森林}, {@filter 城市|bestiary|environment=城市}"
 										},
 										{
 											"ENG_name": "Treasure:",
@@ -8557,7 +8557,7 @@
 											"ENG_name": "Habitat:",
 											"name": "栖息地：",
 											"type": "item",
-											"entry": "草原，丘陵，城市"
+											"entry": "{@filter 草地|bestiary|environment=草地}, {@filter 丘陵|bestiary|environment=丘陵}, {@filter 城市|bestiary|environment=城市}"
 										},
 										{
 											"ENG_name": "Treasure:",
@@ -8606,7 +8606,7 @@
 											"ENG_name": "Habitat:",
 											"name": "栖息地：",
 											"type": "item",
-											"entry": "丘陵，城市"
+											"entry": "{@filter 丘陵|bestiary|environment=丘陵}，{@filter 城市|bestiary|environment=城市}"
 										},
 										{
 											"ENG_name": "Treasure:",
@@ -8740,7 +8740,7 @@
 											"ENG_name": "Habitat:",
 											"name": "栖息地：",
 											"type": "item",
-											"entry": "城市"
+											"entry": "{@filter 城市|bestiary|environment=城市}"
 										},
 										{
 											"ENG_name": "Treasure:",

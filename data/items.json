@@ -13696,6 +13696,46 @@
 			"translator": "Kiwee"
 		},
 		{
+			"ENG_name": "Chroapicosoa Fruit",
+			"name": "骰果",
+			"source": "MisMV2",
+			"rarity": "common",
+			"wondrous": true,
+			"entries": [
+				"这个形似二十面骰的水果虽然酸涩，却十分美味。你可以使用{@variantrule 附赠动作|XPHB}吃下此果。在骰果效应表中掷骰以决定其效应。",
+				"一旦你吃了这个果子，其就会留下{@dice 1d3 - 1}枚种子。将种子种入土壤，并连续30天每天浇水，种子便会生根发芽，长成一棵骰树。新树将在{@dice 5d100}年后结出第一批果实。",
+				{
+					"type": "table",
+					"caption": "骰果效应",
+					"colLabels": [
+						"1d4",
+						"结果"
+					],
+					"colStyles": [
+						"col-2 text-center",
+						"col-10"
+					],
+					"rows": [
+						[
+							"1\u20133",
+							" 果实提供足以维持你一天所需的营养。"
+						],
+						[
+							"4",
+							"直至你的下一回合开始，你的{@variantrule 速度|XPHB}增加10尺，并且你的敏捷豁免具有{@variantrule 优势|XPHB}。"
+						]
+					]
+				}
+			],
+			"miscTags": [
+				"CNS",
+				"FOD"
+			],
+			"hasFluff": true,
+			"hasFluffImages": true,
+			"translator": "ヰ世界鈴谷"
+		},
+		{
 			"ENG_name": "Chronolometer",
 			"name": "年表仪盘",
 			"source": "AI",
@@ -34765,7 +34805,11 @@
 			"reqAttuneTags": [
 				{
 					"alignment": [
-						"G"
+						"L",
+						"NX",
+						"C",
+						"NY",
+						"E"
 					]
 				}
 			],

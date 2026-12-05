@@ -26,6 +26,15 @@ for (const {file, json} of jsons) {
 	}
 }
 
+// Some translated sources (e.g. bestiary-only books) have no entry in
+// adventures.json or books.json. Keep those explicit mappings separate from
+// the source metadata and apply them through the same sync path.
+const sourceTranslatorConfig = JSON.parse(fs.readFileSync("node/source-translators.json", "utf8"));
+for (const [source, translator] of Object.entries(sourceTranslatorConfig)) {
+	if (typeof translator !== "string" || !translator || translator === "机翻") continue;
+	translatorsBySource.set(source, translator);
+}
+
 const syncEntity = (entity) => {
 	if (!entity || typeof entity !== "object") return false;
 	let isModified = false;

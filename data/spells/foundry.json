@@ -317,7 +317,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 6,
+						"denomination": "6",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -353,7 +353,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 8,
+						"denomination": "8",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -389,7 +389,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 10,
+						"denomination": "10",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -425,7 +425,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 12,
+						"denomination": "12",
 						"bonus": "@mod",
 						"types": [
 							"healing"
@@ -597,7 +597,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -612,7 +613,8 @@
 					"name": "无法反应",
 					"foundryId": "armsOfHadar",
 					"duration": {
-						"turns": 1
+						"units": "turns",
+						"expiry": "targetStart"
 					},
 					"description": "目标在其下一回合开始前无法进行反应动作。"
 				}
@@ -678,9 +680,16 @@
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "auraOfPurity"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "auraOfPurity"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -689,13 +698,13 @@
 				{
 					"foundryId": "auraOfPurity",
 					"duration": {
-						"seconds": 600
+						"units": "minutes"
 					},
 					"changes": [
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "poison",
+							"mode": "ADD"
 						}
 					],
 					"description": "处于该光环范围内时，你和盟友对毒素伤害具有抗性，并且在避免或终止以下状态效应的豁免检定上具有优势：&Reference[目盲 apply=false]、&Reference[魅惑 apply=false]、&Reference[耳聋 apply=false]、&Reference[恐慌 apply=false]、&Reference[麻痹 apply=false]、&Reference[中毒 apply=false] 或 &Reference[震慑 apply=false]状态。"
@@ -719,7 +728,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 6,
+						"denomination": "6",
 						"types": [
 							"healing"
 						]
@@ -745,7 +754,7 @@
 					},
 					"healing": {
 						"number": 2,
-						"denomination": 6,
+						"denomination": "6",
 						"types": [
 							"healing"
 						],
@@ -891,31 +900,21 @@
 			"source": "XPHB",
 			"activities": [
 				{
-					"ENG_name": "Damage and Banish",
-					"name": "伤害与放逐",
+					"ENG_name": "Banishment Save",
+					"name": "放逐豁免",
 					"type": "save",
 					"activation": {
-						"type": "action"
+						"type": ""
+					},
+					"duration": {
+						"units": "minute",
+						"value": "1"
 					},
 					"damage": {
-						"onSave": "half",
-						"parts": [
-							{
-								"number": 5,
-								"denomination": 10,
-								"types": [
-									"force"
-								],
-								"scaling": {
-									"number": 1
-								}
-							}
-						]
+						"onSave": "full"
 					},
 					"save": {
-						"ability": [
-							"cha"
-						],
+						"ability": "cha",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -925,6 +924,31 @@
 							"foundryId": "banishingSmite"
 						}
 					]
+				},
+				{
+					"ENG_name": "Damage",
+					"name": "伤害",
+					"type": "damage",
+					"activation": {
+						"type": "action"
+					},
+					"duration": {
+						"concentration": true
+					},
+					"damage": {
+						"critical": {
+							"allow": true
+						},
+						"parts": [
+							{
+								"number": 5,
+								"denomination": 10,
+								"types": [
+									"force"
+								]
+							}
+						]
+					}
 				}
 			],
 			"effects": [
@@ -933,12 +957,15 @@
 					"name": "放逐",
 					"foundryId": "banishingSmite",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"incapacitated"
 					],
-					"description": "目标在法术持续时间内被传送至一个无害的半位面。身处其中时，目标处于&Reference[失能 apply=false]状态。法术结束时，目标会重新出现在它离开的空间，如果该空间已被占据，则会出现在最近的未被占据空间。"
+					"description": "目标在法术持续时间内被传送至一个无害的半位面。身处其中时，目标处于&Reference[失能 apply=false]状态。法术结束时，目标会重新出现在它离开的空间，如果该空间已被占据，则会出现在最近的未被占据空间。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -1057,6 +1084,9 @@
 						"type": "action"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 3,
@@ -1088,9 +1118,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"con"
-						],
+						"ability": "con",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1108,12 +1136,15 @@
 					"name": "目盲",
 					"foundryId": "blindingSmite",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"blinded"
 					],
-					"description": "目标获得目盲状态直至法术结束。在其每回合结束时，该目盲的目标需进行一次[[/save ability=con]]豁免检定，成功则法术对其终止。"
+					"description": "目标获得目盲状态直至法术结束。在其每回合结束时，该目盲的目标需进行一次[[/save ability=con]]豁免检定，成功则法术对其终止。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -1591,13 +1622,22 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Create Circle",
+					"name": "创造圆形",
 					"type": "utility",
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "circleOfPower"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "circleOfPower"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -1608,8 +1648,9 @@
 					"name": "法阵原力",
 					"foundryId": "circleOfPower",
 					"duration": {
-						"seconds": 600
-					}
+						"units": "minutes"
+					},
+					"description": "身处此灵光时，你和你的盟友对抗法术及其他魔法效应的豁免检定具有优势。如果一个受影响的生物成功通过了一个法术或魔法效应的豁免检定，且该效应在成功时仅造成一半伤害，则该生物改为不受伤害。"
 				}
 			],
 			"migrationVersion": 3,
@@ -1777,7 +1818,7 @@
 							"conditions": {
 								"k": "roll.attack.classification",
 								"o": "exact",
-								"v": "spell"
+								"v": "法术"
 							},
 							"mode": "dnd5e.advantage"
 						}
@@ -1801,9 +1842,7 @@
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1821,7 +1860,9 @@
 					"name": "强制",
 					"foundryId": "compelledDuel",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"description": "目标对其他生物（除你以外）的攻击检定具有劣势，且不能自愿移动至离你30英尺以外的位置。"
 				}
@@ -1852,9 +1893,7 @@
 						]
 					},
 					"save": {
-						"ability": [
-							"dex"
-						],
+						"ability": "dex",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -1998,9 +2037,7 @@
 						]
 					},
 					"save": {
-						"ability": [
-							"dex"
-						],
+						"ability": "dex",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -2051,9 +2088,7 @@
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -2071,13 +2106,15 @@
 					"name": "灵体王冠",
 					"foundryId": "crownOfMadness",
 					"duration": {
-						"rounds": 1,
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"charmed"
 					],
-					"description": "目标在其每回合移动前必须用其动作对你心灵选择的非自身生物进行一次近战攻击。若你未选择任何生物或目标触及范围内没有生物，目标可以正常行动。目标在其每回合结束时重复进行[[/save ability=wis]]豁免，成功后法术对其终止。"
+					"description": "目标在其每回合移动前必须用其动作对你心灵选择的非自身生物进行一次近战攻击。若你未选择任何生物或目标触及范围内没有生物，目标可以正常行动。目标在其每回合结束时重复进行[[/save ability=wis]]豁免，成功后法术对其终止。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -2093,31 +2130,36 @@
 					"activation": {
 						"type": "action"
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "crusadersMantle"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "crusadersMantle"
+									}
+								]
+							}
 						}
 					]
 				}
 			],
 			"effects": [
 				{
-					"ENG_name": "Crusader's Mantle",
-					"name": "十字军披风",
 					"foundryId": "crusadersMantle",
 					"duration": {
-						"seconds": 60
+						"units": "seconds"
 					},
 					"changes": [
 						{
 							"key": "system.bonuses.mwak.damage",
-							"mode": "ADD",
-							"value": "1d4[radiant]"
+							"value": "1d4[radiant]",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.rwak.damage",
-							"mode": "ADD",
-							"value": "1d4[radiant]"
+							"value": "1d4[radiant]",
+							"mode": "ADD"
 						}
 					]
 				}
@@ -2523,31 +2565,23 @@
 						"parts": [
 							{
 								"number": 5,
-								"denomination": 6,
+								"denomination": "6",
 								"types": [
 									"thunder"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							},
 							{
 								"number": 5,
-								"denomination": 6,
+								"denomination": "6",
 								"types": [
 									"radiant",
 									"necrotic"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							}
 						]
 					},
 					"save": {
-						"ability": [
-							"con"
-						],
+						"ability": "con",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -2564,9 +2598,13 @@
 					"ENG_name": "Prone",
 					"name": "倒地",
 					"foundryId": "destructiveWave",
+					"duration": {
+						"units": "seconds"
+					},
 					"statuses": [
 						"prone"
-					]
+					],
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -3119,28 +3157,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"acid"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3160,28 +3200,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon1",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"cold"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3201,28 +3243,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon2",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"fire"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3242,28 +3286,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon3",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"lightning"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3283,28 +3329,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon4",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 1
+							"value": 1,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"1d4",
 									"thunder"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3324,28 +3372,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon5",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"acid"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3365,28 +3415,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon6",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"cold"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3406,28 +3458,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon7",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"fire"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3447,28 +3501,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon8",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"lightning"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3488,28 +3544,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapon9",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 2
+							"value": 2,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"2d4",
 									"thunder"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3529,28 +3587,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapo10",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"acid"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3569,28 +3629,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapo11",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"cold"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3609,28 +3671,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapo12",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"fire"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3649,28 +3713,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapo13",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"lightning"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -3689,28 +3755,30 @@
 					"type": "enchantment",
 					"foundryId": "elementalWeapo14",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "mgc"
+							"value": "mgc",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attack.bonus",
-							"mode": "ADD",
-							"value": 3
+							"value": 3,
+							"mode": "ADD"
 						},
 						{
 							"key": "system.damage.parts",
-							"mode": "ADD",
 							"value": [
 								[
 									"3d4",
 									"thunder"
 								]
-							]
+							],
+							"mode": "ADD"
 						}
 					],
 					"flags": {
@@ -4285,90 +4353,87 @@
 					"ENG_name": "Cataleptic",
 					"name": "假死",
 					"duration": {
-						"seconds": 3600
+						"value": 3600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
+					"statuses": [
+						"blinded",
+						"incapacitated"
+					],
 					"changes": [
 						{
-							"key": "system.attributes.movement.walk",
-							"mode": "DOWNGRADE",
-							"value": 0
-						},
-						{
-							"key": "system.attributes.movement.fly",
-							"mode": "DOWNGRADE",
-							"value": 0
-						},
-						{
-							"key": "system.attributes.movement.climb",
-							"mode": "DOWNGRADE",
-							"value": 0
+							"key": "system.attributes.movement.multiplier",
+							"value": 0,
+							"mode": "OVERRIDE"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "acid"
+							"value": "acid",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "bludgeoning"
+							"value": "bludgeoning",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "cold"
+							"value": "cold",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "fire"
+							"value": "fire",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "force"
+							"value": "force",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "lightning"
+							"value": "lightning",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "necrotic"
+							"value": "necrotic",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "piercing"
+							"value": "piercing",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "poison"
+							"value": "poison",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "radiant"
+							"value": "radiant",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "slashing"
+							"value": "slashing",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.dr.value",
-							"mode": "ADD",
-							"value": "thunder"
+							"value": "thunder",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.traits.ci.value",
-							"mode": "ADD",
-							"value": "poisoned"
+							"value": "poisoned",
+							"mode": "ADD"
 						}
-					]
+					],
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -4830,7 +4895,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -4860,7 +4926,9 @@
 					"disabled": true,
 					"transfer": true,
 					"duration": {
-						"seconds": 600
+						"value": 600,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
@@ -4885,12 +4953,14 @@
 					"name": "目盲",
 					"foundryId": "fountOfMoonlight",
 					"duration": {
-						"rounds": 1
+						"units": "seconds",
+						"expiry": "sourceEnd"
 					},
 					"statuses": [
 						"blinded"
 					],
-					"description": "该生物获得&Reference[目盲 apply=false]状态，直至你的下一回合结束。"
+					"description": "该生物获得&Reference[目盲 apply=false]状态，直至你的下一回合结束。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -5052,9 +5122,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -5072,12 +5140,15 @@
 					"name": "魅惑",
 					"foundryId": "friends",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"charmed"
 					],
-					"description": "如果 &Reference[Charmed apply=false] 目标受到伤害，或者你进行了攻击检定、造成伤害或迫使任何人进行豁免检定，法术将提前结束。当法术结束时，目标会知道它曾被你所魅惑。"
+					"description": "如果 &Reference[Charmed apply=false] 目标受到伤害，或者你进行了攻击检定、造成伤害或迫使任何人进行豁免检定，法术将提前结束。当法术结束时，目标会知道它曾被你所魅惑。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -5428,7 +5499,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 10,
+								"denomination": "10",
 								"types": [
 									"piercing"
 								],
@@ -5440,9 +5511,7 @@
 						]
 					},
 					"save": {
-						"ability": [
-							"dex"
-						],
+						"ability": "dex",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -5653,7 +5722,12 @@
 					"img": "systems/dnd5e/icons/svg/activity/summon.svg",
 					"activation": {
 						"type": "action"
-					}
+					},
+					"behaviors": [
+						{
+							"type": "difficultTerrain"
+						}
+					]
 				},
 				{
 					"ENG_name": "Start of Turn Damage",
@@ -5725,7 +5799,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					}
 				}
 			],
@@ -6051,6 +6126,7 @@
 			"ENG_name": "Jallarzi's Storm of Radiance",
 			"name": "贾拉兹光辉风暴",
 			"source": "XPHB",
+			"identifier": "storm-of-radiance",
 			"activities": [
 				{
 					"type": "save",
@@ -6061,21 +6137,28 @@
 						"onSave": "half",
 						"parts": [
 							{
+								"number": 2,
+								"denomination": 10,
 								"types": [
 									"radiant"
 								],
-								"custom": {
-									"enabled": true,
-									"formula": "(@item.level - 3)d10"
+								"scaling": {
+									"mode": "whole",
+									"number": 1
 								}
 							},
 							{
+								"custom": {
+									"formula": "2d10"
+								},
+								"number": 2,
+								"denomination": 10,
 								"types": [
 									"thunder"
 								],
-								"custom": {
-									"enabled": true,
-									"formula": "(@item.level - 3)d10"
+								"scaling": {
+									"mode": "whole",
+									"number": 1
 								}
 							}
 						]
@@ -6086,11 +6169,19 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
-					"effects": [
+					"behaviors": [
 						{
-							"foundryId": "jallarzisStormOf"
+							"type": "applyActiveEffect",
+							"config": {
+								"effects": [
+									{
+										"foundryId": "jallarzisStormOf"
+									}
+								]
+							}
 						}
 					]
 				}
@@ -6101,14 +6192,15 @@
 					"name": "感官过载",
 					"foundryId": "jallarzisStormOf",
 					"duration": {
-						"seconds": 60
+						"units": "seconds"
 					},
 					"statuses": [
 						"blinded",
 						"deafened",
 						"silenced"
 					],
-					"description": "在此区域内，生物处于&Reference[目盲 apply=false]和&Reference[Deafened apply=false]状态，并且无法施展带有言语成分的法术。"
+					"description": "在此区域内，生物处于&Reference[目盲 apply=false]和&Reference[Deafened apply=false]状态，并且无法施展带有言语成分的法术。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -6753,7 +6845,8 @@
 						],
 						"dc": {
 							"calculation": "spellcasting"
-						}
+						},
+						"visible": true
 					},
 					"effects": [
 						{
@@ -6768,13 +6861,14 @@
 					"name": "心灵之楔",
 					"foundryId": "mindSliver",
 					"duration": {
-						"rounds": 1
+						"units": "rounds",
+						"expiry": "sourceEnd"
 					},
 					"changes": [
 						{
 							"key": "system.bonuses.abilities.save",
-							"mode": "ADD",
-							"value": "-1d4"
+							"value": "-1d4",
+							"mode": "ADD"
 						}
 					],
 					"description": "目标在你下一回合结束前进行的下一次豁免检定中减去1d4。"
@@ -8614,12 +8708,36 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Stun Save",
+					"name": "震慑豁免",
 					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					}
+				},
+				{
+					"ENG_name": "Damage",
+					"name": "伤害",
+					"type": "damage",
 					"activation": {
 						"type": "action"
 					},
+					"duration": {
+						"concentration": true
+					},
 					"damage": {
-						"onSave": "full",
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 4,
@@ -8628,19 +8746,10 @@
 									"psychic"
 								],
 								"scaling": {
-									"mode": "whole",
-									"number": 1
+									"mode": "whole"
 								}
 							}
 						]
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
 					}
 				}
 			],
@@ -8776,10 +8885,10 @@
 							"uuid": "@creature[异怪灵魄（类眼魔）|xphb]"
 						},
 						{
-							"uuid": "@creature[异怪灵魄（史拉蟾）|xphb]"
+							"uuid": "@creature[异怪灵魄（夺心魔）|xphb]"
 						},
 						{
-							"uuid": "@creature[异怪灵魄（夺心魔）|xphb]"
+							"uuid": "@creature[异怪灵魄（史拉蟾）|xphb]"
 						}
 					],
 					"bonuses": {
@@ -8790,7 +8899,8 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8863,7 +8973,8 @@
 					},
 					"match": {
 						"proficiency": true,
-						"attacks": true
+						"attacks": true,
+						"disposition": true
 					}
 				}
 			],
@@ -8933,7 +9044,8 @@
 					},
 					"match": {
 						"attacks": true,
-						"proficiency": true
+						"proficiency": true,
+						"disposition": true
 					}
 				}
 			],
@@ -9014,7 +9126,8 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -9182,7 +9295,8 @@
 					},
 					"match": {
 						"proficiency": true,
-						"attacks": true
+						"attacks": true,
+						"disposition": true
 					}
 				}
 			],
@@ -9257,7 +9371,8 @@
 					"match": {
 						"attacks": true,
 						"saves": true,
-						"proficiency": true
+						"proficiency": true,
+						"disposition": true
 					}
 				}
 			],
@@ -9340,7 +9455,8 @@
 					"match": {
 						"attacks": true,
 						"proficiency": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -9496,7 +9612,8 @@
 					"match": {
 						"proficiency": true,
 						"attacks": true,
-						"saves": true
+						"saves": true,
+						"disposition": true
 					}
 				}
 			],
@@ -9548,18 +9665,20 @@
 					"type": "enchantment",
 					"foundryId": "swiftQuiver",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.properties",
-							"mode": "ADD",
-							"value": "-amm"
+							"value": "-amm",
+							"mode": "ADD"
 						},
 						{
 							"key": "name",
-							"mode": "OVERRIDE",
-							"value": "Swift {}"
+							"value": "Swift {}",
+							"mode": "OVERRIDE"
 						}
 					]
 				}
@@ -9584,18 +9703,13 @@
 								"denomination": 6,
 								"types": [
 									"psychic"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							}
 						],
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"int"
-						],
+						"ability": "int",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -9613,38 +9727,40 @@
 					"name": "混乱思绪",
 					"foundryId": "synapticStatic",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"changes": [
 						{
 							"key": "system.bonuses.mwak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.msak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.rsak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.rwak.attack",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.bonuses.abilities.check",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						},
 						{
 							"key": "system.attributes.concentration.bonuses.save",
-							"mode": "ADD",
-							"value": "- 1d6"
+							"value": "- 1d6",
+							"mode": "ADD"
 						}
 					],
 					"description": "目标所有攻击检定和属性检定减去1d6，包括维持专注的体质豁免检定。目标在其每回合结束时进行一次[[/save ability=int format=long]]豁免，成功则结束此效果。"
@@ -9745,7 +9861,9 @@
 					"name": "心灵感应链接",
 					"foundryId": "telepathy",
 					"duration": {
-						"seconds": 86400
+						"value": 86400,
+						"units": "seconds",
+						"expiry": "turnStart"
 					}
 				}
 			],
@@ -9774,7 +9892,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 6,
+								"denomination": "6",
 								"types": [
 									"piercing"
 								],
@@ -9904,6 +10022,9 @@
 						"type": "action"
 					},
 					"damage": {
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 2,
@@ -9930,9 +10051,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"str"
-						],
+						"ability": "str",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -9949,10 +10068,14 @@
 					"ENG_name": "Prone",
 					"name": "倒地",
 					"foundryId": "thunderousSmite",
+					"duration": {
+						"units": "seconds"
+					},
 					"statuses": [
 						"prone"
 					],
-					"description": "由于被推动10尺距离，目标处于&Reference[倒地 apply=false]状态。"
+					"description": "由于被推动10尺距离，目标处于&Reference[倒地 apply=false]状态。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -10023,7 +10146,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 8,
+								"denomination": "8",
 								"types": [
 									"necrotic"
 								],
@@ -10036,9 +10159,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -10063,7 +10184,7 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 12,
+								"denomination": "12",
 								"types": [
 									"necrotic"
 								],
@@ -10076,9 +10197,7 @@
 						"onSave": "none"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
@@ -11017,13 +11136,10 @@
 						"parts": [
 							{
 								"number": 1,
-								"denomination": 12,
+								"denomination": "12",
 								"types": [
 									"lightning"
-								],
-								"scaling": {
-									"number": 1
-								}
+								]
 							}
 						]
 					}
@@ -11035,8 +11151,9 @@
 					"name": "持续闪电",
 					"foundryId": "witchBolt",
 					"duration": {
-						"rounds": 1,
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"description": "在你的每个后续回合中，你可以使用一个附赠动作自动对目标造成[[/damage 1d12 type=lightning]]点闪电伤害，即使第一次攻击未命中。如果目标离开法术范围或对你处于&Reference[totalcover]状态，则法术终止。"
 				}
@@ -11181,12 +11298,38 @@
 			"source": "XPHB",
 			"activities": [
 				{
+					"ENG_name": "Frightened Save",
+					"name": "恐慌豁免",
 					"type": "save",
+					"activation": {
+						"type": ""
+					},
+					"damage": {
+						"onSave": "full"
+					},
+					"save": {
+						"ability": "wis",
+						"dc": {
+							"calculation": "spellcasting"
+						}
+					},
+					"effects": [
+						{
+							"foundryId": "wrathfulSmite"
+						}
+					]
+				},
+				{
+					"ENG_name": "Damage",
+					"name": "伤害",
+					"type": "damage",
 					"activation": {
 						"type": "action"
 					},
 					"damage": {
-						"onSave": "full",
+						"critical": {
+							"allow": true
+						},
 						"parts": [
 							{
 								"number": 1,
@@ -11200,20 +11343,7 @@
 								}
 							}
 						]
-					},
-					"save": {
-						"ability": [
-							"wis"
-						],
-						"dc": {
-							"calculation": "spellcasting"
-						}
-					},
-					"effects": [
-						{
-							"foundryId": "wrathfulSmite"
-						}
-					]
+					}
 				}
 			],
 			"effects": [
@@ -11222,12 +11352,15 @@
 					"name": "恐慌",
 					"foundryId": "wrathfulSmite",
 					"duration": {
-						"seconds": 60
+						"value": 60,
+						"units": "seconds",
+						"expiry": "turnStart"
 					},
 					"statuses": [
 						"frightened"
 					],
-					"description": "目标获得&Reference[frightened apply=false]状态直至法术结束。在每个回合结束时，恐惧中的目标需重复进行[[/save ability=wis]]豁免检定，成功则自身法术效果终止。"
+					"description": "目标获得&Reference[frightened apply=false]状态直至法术结束。在每个回合结束时，恐惧中的目标需重复进行[[/save ability=wis]]豁免检定，成功则自身法术效果终止。",
+					"showIcon": 2
 				}
 			],
 			"migrationVersion": 3,
@@ -11281,9 +11414,7 @@
 						"onSave": "half"
 					},
 					"save": {
-						"ability": [
-							"wis"
-						],
+						"ability": "wis",
 						"dc": {
 							"calculation": "spellcasting"
 						}
