@@ -1,9 +1,7 @@
 export const SITE_UPDATE = {
-	date: "2026.12.04",
+	date: "2026.12.08",
 	content: [
-		"英雄联盟联动书！{@book 符文之地传说：比尔吉沃特暗潮|LoRDToB}及联动模组{@adventure 蚀魂夜先驱|LoRDToB}",
-		"优化怪物图鉴、物品页超长列表的加载速度及内存占用。",
-		"增加对github资源访问时的代理，兜底国内访问。",
+		"【官方电子扩展】{@filter 错位怪物卷二|bestiary|source=mismv2（搬运自{@link 果园|https://www.goddessfantasy.net/bbs/index.php?topic=175522.0}",
 	],
 };
 
