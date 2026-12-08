@@ -1994,7 +1994,7 @@ Parser._getFullImmRes_getNextProp = obj => ["immune", "resist", "vulnerable", "c
 Parser._getFullImmRes_getRenderedString = (str, {isPlainText = false, isEntry = false, isTitleCase = false, fnGetModString, mode} = {}) => {
 	const conditionCn = mode === "condition" ? Parser._parse_bToA(Parser.CONTITION_TO_EN, str) : null;
 	if (mode === "damageType") str = Parser.dmgTypeToCn(str);
-	if (conditionCn && conditionCn !== str) str = fnGetModString && !isPlainText && str !== "disease" ? `{@condition ${str}||${conditionCn}}` : conditionCn;
+	if (conditionCn && conditionCn !== str) str = fnGetModString && !isPlainText && str !== "disease" ? `{@condition ${conditionCn}||${conditionCn}}` : conditionCn;
 	if (isTitleCase) str = str.toTitleCase();
 	if (isPlainText) return Renderer.stripTags(`${str}`);
 	if (fnGetModString && !conditionCn) str = fnGetModString(str);

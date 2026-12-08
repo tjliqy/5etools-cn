@@ -17379,6 +17379,7 @@ Renderer.hover = class {
 				</head><body class="ve-rd__body-popout">
 				<div class="ve-hwin hoverbox--popout ve-hwin--popout"></div>
 				<script type="text/javascript" defer src="js/parser.js"></script>
+				<script type="text/javascript" defer src="js/regexp-escape.js"></script>
 				<script type="text/javascript" defer src="js/utils.js"></script>
 				<script type="text/javascript" defer src="js/locale.js"></script>
 				</body></html>

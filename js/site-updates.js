@@ -2,6 +2,8 @@ export const SITE_UPDATE = {
 	date: "2026.12.08",
 	content: [
 		"【官方电子扩展】{@filter 错位怪物卷二|bestiary|source=mismv2}（搬运自{@link 果园|https://www.goddessfantasy.net/bbs/index.php?topic=175522.0}）",
+		"增加对旧浏览器内核的兼容性改造。",
+		"修复怪物图鉴的免疫文本的鼠标悬浮框消失的问题。"
 	],
 };
 
