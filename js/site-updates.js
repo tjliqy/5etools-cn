@@ -1,7 +1,7 @@
 export const SITE_UPDATE = {
 	date: "2026.12.08",
 	content: [
-		"【官方电子扩展】{@filter 错位怪物卷二|bestiary|source=mismv2（搬运自{@link 果园|https://www.goddessfantasy.net/bbs/index.php?topic=175522.0}",
+		"【官方电子扩展】{@filter 错位怪物卷二|bestiary|source=mismv2}（搬运自{@link 果园|https://www.goddessfantasy.net/bbs/index.php?topic=175522.0}）",
 	],
 };
 
