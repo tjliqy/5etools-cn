@@ -15,7 +15,12 @@ from typing import Any
 
 DEFAULT_ALLOWED_EXTRA_KEYS = {"ENG_name", "translator"}
 META_TRANSLATORS_PATH = "/_meta/translators"
-DEFAULT_TRANSLATED_KEY_PATHS = ("*/containerCapacity/item/*",)
+DEFAULT_TRANSLATED_KEY_PATHS = (
+    "*/containerCapacity/item/*",
+    # Main-repo data/backgrounds.json keeps feat requirement maps keyed by the
+    # localized feat UID ("健壮|xphb": true); homebrew backgrounds follow it.
+    "*/background/*/feats/*",
+)
 MAX_ALLOWED_DIFFERENCE_EXAMPLES = 50
 TAG_ONLY_NAME = re.compile(r"^\{@[^ ]+ ([^|}]+)(?:\|[^}]*)?}$")
 
