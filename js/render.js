@@ -45,6 +45,7 @@ globalThis.Renderer = class {
 		this._isHeaderIndexIncludeTableCaptions = false;
 		this._isHeaderIndexIncludeImageTitles = false;
 		this._isRenderHeaderIndex = true;
+		this._isHideEnglishNames = false;
 		this._plugins = {};
 		this._fnPostProcess = null;
 		this._extraSourceClasses = null;
@@ -141,6 +142,24 @@ globalThis.Renderer = class {
 	 * @param arr
 	 */
 	setExtraSourceClasses (arr) { this._extraSourceClasses = arr; return this; }
+
+	get isHideEnglishNames () { return this._isHideEnglishNames; }
+
+	withHideEnglishNames (isHideEnglishNames, fn) {
+		if (!isHideEnglishNames) return fn();
+
+		const previous = this._isHideEnglishNames;
+		this._isHideEnglishNames = true;
+		try {
+			return fn();
+		} finally {
+			this._isHideEnglishNames = previous;
+		}
+	}
+
+	getEntryDisplayName (entry) {
+		return this._isHideEnglishNames ? Renderer.utils.getEntryDisplayName(entry) : Parser.getDisplayNameWithEN(entry);
+	}
 
 	// region Header index
 	/**
@@ -1004,7 +1023,7 @@ globalThis.Renderer = class {
 	}
 
 	_renderEntriesSubtypes (entry, textStack, meta, options, incDepth) {
-		const displayName = Parser.getDisplayNameWithEN(entry);
+		const displayName = this.getEntryDisplayName(entry);
 
 		const isInlineTitle = meta.depth >= 2;
 
@@ -1676,7 +1695,8 @@ globalThis.Renderer = class {
 		const cachedLastDepthTrackerProps = MiscUtil.copyFast(this._lastDepthTrackerInheritedProps);
 		this._handleTrackDepth(entry, 2);
 
-		const headerSpan = `<span class="ve-rd__h ve-rd__h--3" ${this._getRenderedTitleIndexAttribute()} ${this._getEnumeratedTitleRel(entry)}><span class="entry-title-inner">${entry.name}。</span><span class="entry-title-inner">${entry.ENG_name}.</span></span> `;
+		const ptEnglishName = !this._isHideEnglishNames && entry.ENG_name ? `<span class="entry-title-inner">${entry.ENG_name}.</span>` : "";
+		const headerSpan = `<span class="ve-rd__h ve-rd__h--3" ${this._getRenderedTitleIndexAttribute()} ${this._getEnumeratedTitleRel(entry)}><span class="entry-title-inner">${entry.name}。</span>${ptEnglishName}</span> `;
 
 		textStack[0] += `<${this.wrapperTag} class="${Renderer.HEAD_2}" ${dataString}>`;
 		if (entry.entries) {
@@ -3466,7 +3486,7 @@ Renderer.utils = class {
 		if (opts.htmlControlRhs && typeof opts.htmlControlRhs !== "string") throw new Error(`Non-string passed as "htmlControlRhs"!`);
 
 		const name = ent._displayName || ent.name;
-		const eng_name = ent.ENG_name;
+		const englishName = Renderer.get().isHideEnglishNames ? null : ent.ENG_name;
 		const pageLinkPart = SourceUtil.getAdventureBookSourceHref(ent.source, ent.page);
 
 		let dataPart = `data-name="${name.qq()}"`;
@@ -3491,7 +3511,7 @@ Renderer.utils = class {
 					<div class="ve-flex-v-center">
 						<div class="ve-flex-col">
 							<h1 class="ve-stats__h-name ve-copyable ve-m-0" onmousedown="event.preventDefault()" onclick="Renderer.utils._pHandleNameClick(this)">${opts.prefix || ""}${name}${opts.suffix || ""}</h1>
-							${eng_name ? `<h3 class="ve-stats__eh-name ve-copyable ve-m-0" onmousedown="event.preventDefault()" onclick="Renderer.utils._pHandleNameClick(this)">${eng_name}</h3>`: ""}
+							${englishName ? `<h3 class="ve-stats__eh-name ve-copyable ve-m-0" onmousedown="event.preventDefault()" onclick="Renderer.utils._pHandleNameClick(this)">${englishName}</h3>` : ""}
 						</div>						${opts.htmlControlRhs || ""}
 						${!globalThis.IS_VTT && ExtensionUtil.ACTIVE && opts.page ? Renderer.utils.getBtnSendToFoundryHtml() : ""}
 					</div>
@@ -7868,7 +7888,7 @@ Renderer.class = class {
 
 	static getDisplayNamedClassFeatureEntry (ent, styleHint) {
 		if (styleHint === "classic" || !ent.level || !ent.name) return ent;
-		return {_displayName: `等级 ${ent.level}: ${Parser.getDisplayNameWithEN(ent)}`, ...ent};
+		return {_displayName: `等级 ${ent.level}: ${Renderer.get().getEntryDisplayName(ent)}`, ...ent};
 	}
 
 	static getDisplayNamedSubclassFeatureEntry (ent, {styleHint = null, isEditionMismatch = false} = {}) {
@@ -7885,7 +7905,7 @@ Renderer.class = class {
 			.map(ent => {
 				if (ent.type !== "entries" || !ent.name) return ent;
 				if (!ent.level) return ent;
-				return {_displayName: `等级 ${ent.level}: ${Parser.getDisplayNameWithEN(ent)}`, ...ent};
+				return {_displayName: `等级 ${ent.level}: ${Renderer.get().getEntryDisplayName(ent)}`, ...ent};
 			});
 		return cpy;
 	}
@@ -12250,7 +12270,8 @@ Renderer.monster = class {
 		const fnRender = Renderer.hover.getFnRenderCompact(page);
 
 		const doRender = (toRender) => {
-			ele.vee.empty().vee.appends(fnRender(toRender));
+			const html = Renderer.get().withHideEnglishNames(ele.hasAttribute("data-rd-hide-english-names"), () => fnRender(toRender));
+			ele.vee.empty().vee.appends(html);
 
 			Renderer.monster._bindListenersScale(toRender, ele, {fnPostRender});
 			fnPostRender?.(toRender);
@@ -16758,6 +16779,7 @@ Renderer.hover = class {
 			preloadId = null,
 			isFauxPage = false,
 			isAllowRedirect = false,
+			isHideEnglishNames = Renderer.get().isHideEnglishNames,
 		},
 	) {
 		return [
@@ -16773,6 +16795,7 @@ Renderer.hover = class {
 			preloadId != null ? `data-vet-preload-id="${`${preloadId}`.qq()}"` : "",
 			isFauxPage ? `data-vet-is-faux-page="true"` : "",
 			isAllowRedirect ? `data-vet-is-allow-redirect="true"` : "",
+			isHideEnglishNames ? `data-vet-hide-english-names="true"` : "",
 			Renderer.hover.getPreventTouchString(),
 		]
 			.filter(Boolean)
@@ -16787,6 +16810,7 @@ Renderer.hover = class {
 			preloadId: ele.getAttribute("data-vet-preload-id"),
 			isFauxPage: ele.getAttribute("data-vet-is-faux-page") === "true",
 			isAllowRedirect: ele.getAttribute("data-vet-is-allow-redirect") === "true",
+			isHideEnglishNames: ele.getAttribute("data-vet-hide-english-names") === "true",
 		};
 	}
 
@@ -16929,14 +16953,14 @@ Renderer.hover = class {
 	static async _pGetLinkContentInfo ({ele, opts, isFluff}) {
 		const linkData = Renderer.hover._pGetLinkContentInfo_getLinkData({ele, opts});
 		let {page, source, hash} = linkData;
-		const {preloadId, customHashId, isFauxPage, isAllowRedirect} = linkData;
+		const {preloadId, customHashId, isFauxPage, isAllowRedirect, isHideEnglishNames} = linkData;
 
 		const redirectMeta = await this._pGetLinkContentInfo_pGetLinkVersionRedirectMeta({page, source, hash, preloadId, customHashId, isAllowRedirect});
 		if (redirectMeta != null) ({page, source, hash} = redirectMeta);
 
 		const toRender = await this._pGetLinkContentInfo_pGetToRender({isFluff, page, source, hash, preloadId, customHashId});
 
-		return {page, source, hash, isFauxPage, isFluff, toRender};
+		return {page, source, hash, isFauxPage, isFluff, isHideEnglishNames, toRender};
 	}
 
 	/* -------------------------------------------- */
@@ -16947,10 +16971,10 @@ Renderer.hover = class {
 			return;
 		}
 
-		const {page, source, hash, isFauxPage, isFluff, toRender} = contentInfo;
+		const {page, source, hash, isFauxPage, isFluff, isHideEnglishNames, toRender} = contentInfo;
 		const eleContent = isFluff
-			? Renderer.hover.getHoverContent_fluff(page, toRender)
-			: Renderer.hover.getHoverContent_stats(page, toRender);
+			? Renderer.hover.getHoverContent_fluff(page, toRender, {isHideEnglishNames})
+			: Renderer.hover.getHoverContent_stats(page, toRender, {isHideEnglishNames});
 
 		// FIXME(Future) replace this with something maintainable
 		const compactReferenceData = {
@@ -16989,6 +17013,7 @@ Renderer.hover = class {
 				customHashId: opts.customHashId,
 				isFauxPage: !!opts.isFauxPage,
 				isAllowRedirect: !!opts.isAllowRedirect,
+				isHideEnglishNames: !!opts.isHideEnglishNames,
 			};
 		}
 
@@ -18253,6 +18278,7 @@ Renderer.hover = class {
 	 * @param [opts.isBookContent]
 	 * @param [opts.isStatic] If this content is to be "static," i.e. display only, containing minimal interactive UI.
 	 * @param [opts.fnRender]
+	 * @param [opts.isHideEnglishNames]
 	 * @param [renderFnOpts]
 	 */
 	static getHoverContent_stats (page, toRender, opts, renderFnOpts) {
@@ -18261,7 +18287,8 @@ Renderer.hover = class {
 
 		const name = toRender._displayName || toRender.name;
 		const fnRender = opts.fnRender || Renderer.hover.getFnRenderCompact(page, {isStatic: opts.isStatic});
-		const out = veT`<table class="ve-w-100 ve-stats ${opts.isBookContent ? `ve-stats--book` : ""}" ${name ? `data-roll-name-ancestor-roller="${Renderer.stripTags(name).qq()}"` : ""}>${fnRender(toRender, renderFnOpts)}</table>`;
+		const html = Renderer.get().withHideEnglishNames(opts.isHideEnglishNames, () => fnRender(toRender, renderFnOpts));
+		const out = veT`<table class="ve-w-100 ve-stats ${opts.isBookContent ? `ve-stats--book` : ""}" ${opts.isHideEnglishNames ? `data-rd-hide-english-names` : ""} ${name ? `data-roll-name-ancestor-roller="${Renderer.stripTags(name).qq()}"` : ""}>${html}</table>`;
 
 		if (!opts.isStatic) {
 			const fnBind = Renderer.hover.getFnBindListenersCompact(page);
@@ -18276,6 +18303,7 @@ Renderer.hover = class {
 	 * @param toRender
 	 * @param [opts]
 	 * @param [opts.isBookContent]
+	 * @param [opts.isHideEnglishNames]
 	 * @param [renderFnOpts]
 	 */
 	static getHoverContent_fluff (page, toRender, opts, renderFnOpts) {
@@ -18308,7 +18336,8 @@ Renderer.hover = class {
 		}
 
 		const name = toRender._displayName || toRender.name;
-		return veT`<table class="ve-w-100 ve-stats ${opts.isBookContent ? `ve-stats--book` : ""}" ${name ? `data-roll-name-ancestor-roller="${Renderer.stripTags(name).qq()}"` : ""}>${Renderer.generic.getCompactRenderedString(toRender, renderFnOpts)}</table>`;
+		const html = Renderer.get().withHideEnglishNames(opts.isHideEnglishNames, () => Renderer.generic.getCompactRenderedString(toRender, renderFnOpts));
+		return veT`<table class="ve-w-100 ve-stats ${opts.isBookContent ? `ve-stats--book` : ""}" ${name ? `data-roll-name-ancestor-roller="${Renderer.stripTags(name).qq()}"` : ""}>${html}</table>`;
 	}
 
 	static getHoverContent_statsCode (toRender, {isSkipClean = false, title = null} = {}) {

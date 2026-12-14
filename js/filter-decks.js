@@ -7,7 +7,7 @@ class PageFilterDecks extends PageFilterBase {
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
 			cnHeader: "杂项",
-			items: ["有卡图", "传奇"],
+			items: ["有卡图", "旧版(5e)"],
 			isMiscFilter: true,
 			selFn: it => it === "有卡图",
 			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),

@@ -344,7 +344,7 @@ class SearchPage {
 							if (isHoverable) {
 								// region Render preview
 
-								Renderer.hover.getHoverContent_stats(page, ent)
+								Renderer.hover.getHoverContent_stats(page, ent, {isHideEnglishNames: true})
 									.vee.removeClass("ve-w-100")
 									.vee.addClass("pg-search__wrp-preview")
 									.vee.addClass("ve-mobile-sm__w-100")

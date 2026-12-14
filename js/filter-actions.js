@@ -30,7 +30,7 @@ class PageFilterActions extends PageFilterBase {
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
 			cnHeader: "杂项",
-			items: ["可选/变体动作", "传奇"],
+			items: ["可选/变体动作", "旧版(5e)"],
 			isMiscFilter: true,
 			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});

@@ -170,7 +170,7 @@ class _RenderSpellsImplBase extends RenderPageImplBase {
 				stackFroms.push(`<div><span class="ve-bold">职业: </span>${Parser.spMainClassesToFull(current)}</div>`);
 			}
 			if (settings.isDisplayClassesLegacy && legacy.length) {
-				stackFroms.push(`<div class="ve-muted"><span class="ve-bold">职业 (传奇): </span>${Parser.spMainClassesToFull(legacy)}</div>`);
+				stackFroms.push(`<div class="ve-muted"><span class="ve-bold">职业 (旧版): </span>${Parser.spMainClassesToFull(legacy)}</div>`);
 			}
 		}
 
@@ -181,7 +181,7 @@ class _RenderSpellsImplBase extends RenderPageImplBase {
 				stackFroms.push(`<div><span class="ve-bold">子职: </span>${current}</div>`);
 			}
 			if (settings.isDisplaySubclassesLegacy && legacy.length) {
-				stackFroms.push(`<div class="ve-muted"><span class="ve-bold">子职 (传奇): </span>${legacy}</div>`);
+				stackFroms.push(`<div class="ve-muted"><span class="ve-bold">子职 (旧版): </span>${legacy}</div>`);
 			}
 		}
 

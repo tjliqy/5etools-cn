@@ -86,7 +86,7 @@ class PageFilterFeats extends PageFilterBase {
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
 			cnHeader: "杂项",
-			items: ["有简介", "有图片", "传奇"],
+			items: ["有简介", "有图片", "旧版(5e)"],
 			isMiscFilter: true,
 			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),
 		});

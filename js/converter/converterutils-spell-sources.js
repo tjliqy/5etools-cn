@@ -66,7 +66,7 @@ class _SpellSourceUtil {
 				filterExpression: spellItem.all,
 				valuesOverride: {
 					"Components & Miscellaneous": {
-						"传奇": 0,
+						"旧版(5e)": 0,
 						"被重制": 0,
 					},
 				},
@@ -80,7 +80,7 @@ class _SpellSourceUtil {
 					filterExpression: spellItem.choose,
 					valuesOverride: {
 						"Components & Miscellaneous": {
-							"传奇": 0,
+							"旧版(5e)": 0,
 							"被重制": 0,
 						},
 					},

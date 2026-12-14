@@ -99,6 +99,19 @@ def stable_token(value) -> str:
 # Dämglesvir per GrimHollowCG24 glossary) are the correct "translated" display
 # for their own {@i}/{@item} references; the analyser cannot know the queue
 # glossary, so these literals are excluded like other machine displays.
+# Feat category codes are routing keys into _meta.featCategories, whose KEYS
+# stay byte-identical Latin in every zh repository (merged evidence: Heliana's
+# featCategories {"Craft": "手作", "Harvest": "剥取"} with category values
+# 'Craft'/'Harvest'; VtMBB {"KF": "血族"} with category 'KF' ×55). The same
+# applies to prerequisite exclusiveFeatCategory selectors and background
+# feats anyFromCategory selectors, which reference those same category keys.
+# Crowdfund backer rolls under bookData "Special Thanks" sections (Kickstarter/
+# Super/Creative backer name lists, ToMT) are identity content (real-person handles
+# with nicknames in quotes, "&" pairs, DJ/GM tags); zh repositories keep them
+# verbatim like the playtester lists above.
+# ToMT item "Bulwark Tattoo" entries[2] "asd" is a three-character author typo in
+# the published source (no recoverable meaning); zh mirrors the defect verbatim.
+SOURCE_TYPO_TOKEN = re.compile(r"^asd$", re.IGNORECASE)
 GLOSSES_LATIN_LOCKED = re.compile(r"^D[äa]mglesvir?$", re.IGNORECASE)
 
 # Bibliography entries under a "References"-named section (author-year-title-
@@ -106,7 +119,7 @@ GLOSSES_LATIN_LOCKED = re.compile(r"^D[äa]mglesvir?$", re.IGNORECASE)
 # stay in the original language per academic citation convention; only the
 # section name itself is localized. First attested in Dr Dhrolin's Dictionary
 # of Dinosaurs monsterFluff chunk-0007.
-MACHINE_LEAF = re.compile(r"/(alId|colStyles(?:\[\d+\])?|summonedByClass|style|type/tags(?:\[\d+\])?|spellcasting(?:\[\d+\])?/ability|featureType(?:\[\d+\])?|page|dmg[12]|(?:skill|save)/[a-z]+|midiProperties/[A-Za-z0-9_]+|healing/bonus|flags(?:/[A-Za-z0-9_.%-]+|\[\d+\])+|foundryEffects(?:\[[^\]]*\])?/changes(?:\[\d+\])?/(?:key|mode|value|priority)|activities(?:\[[^\]]*\])?/roll\.formula|foundryActivities(?:\[[^\]]*\])?/save/dc\.formula|foundryActivities(?:\[[^\]]*\])?/target\.affects/count|foundryActivities(?:\[[^\]]*\])?/check\.associated(?:\[\d+\])?|foundryActivities(?:\[[^\]]*\])?/consumption/targets(?:\[\d+\])?/target|additionalSpells(?:\[[^\]]*\])?/(?:known|innate|prepared)/_(?:\[\d+\])?(?:/(?:atwill|daily|weekly)\/[a-z0-9]+\[\d+\])?/choose|additionalSpells(?:\[[^\]]*\])?/expanded/\d+(?:\[\d+\])?/all|resources(?:\[[^\]]*\])?/count|activities(?:\[[^\]]*\])?/settings/(?:minimumAC|tempFormula)|activities(?:\[[^\]]*\])?/(?:range/value|save/dc\.formula|target\.affects/count|activity\.id)|foundryActivities(?:\[[^\]]*\])?/activity\.id|(?:foundryActivities|activities)(?:\[[^\]]*\])?/effects(?:\[\d+\])?/riders\.(?:activity|effect)(?:\[\d+\])?|activities(?:\[[^\]]*\])?/check\.associated(?:\[\d+\])?|activities(?:\[[^\]]*\])?/consumption\.targets(?:\[\d+\])?/value|activities(?:\[[^\]]*\])?/save\.dc\.formula|activities(?:\[[^\]]*\])?/(?:summon/)?profiles(?:\[\d+\])?/cr|foundryActivities(?:\[[^\]]*\])?/roll\.formula|foundryActivities(?:\[[^\]]*\])?/check/dc\.formula|foundryActivities(?:\[[^\]]*\])?/duration/units|foundryActivities(?:\[[^\]]*\])?/(?:summon/)?profiles(?:\[\d+\])?/uuid|foundryActivities(?:\[[^\]]*\])?/target/affects\.type|spell(?:\[[^\]]*\])?/school|spell(?:\[[^\]]*\])?/subschools(?:\[\d+\])?|foundryClassFeature(?:\[[^\]]*\])?/entryData/resources(?:\[[^\]]*\])?/faces|book(?:\[[^\]]*\])?/author|adventure(?:\[[^\]]*\])?/author|by|fluff(?:\[[^\]]*\])?/entries(?:\[[^\]]*\])?/font(?:\[\d+\])?|foundryImg(?:\[[^\]]*\])?|_copy(?:\[[^\]]*\])?/_mod/inherits\.valueExpression/value|_copy(?:\[[^\]]*\])?/_mod/items(?:\[\d+\])?/replace|items\[name=Example-[^\]]*\]/entr(?:y|ies)(?:\[\d+\])?|items\[name=[^\]]*(?:Playtesters?|Credits?|Artists?|Illustrators?|Authors?|Editors?|Cartographers?|Designers?|Developers?|Proofreaders?|Typesetters?|Consultants?|Playtest)[^\]]*\]/entries(?:\[\d+\])?|fontFamily|itemProperty(?:\[[^\]]*\])?/template|citation(?:\[[^\]]*\])?/name|appliesTo|upgradeType(?:\[\d+\])?|inherits/(?:weight|value)Expression|inherits/propertyAdd(?:\[\d+\])?|disease(?:\[[^\]]*\])?/color|reprintedAs(?:\[\d+\])?/uid|foundryFlags(?:\[[^\]]*\])?/activation\.condition|foundryEffects(?:\[[^\]]*\])?/name|entries\[name=References\]/entries(?:\[\d+\])?(?:/[ib]\[\d+\])?)$")
+MACHINE_LEAF = re.compile(r"/(alId|colStyles(?:\[\d+\])?|summonedByClass|style|type/tags(?:\[\d+\])?|spellcasting(?:\[\d+\])?/ability|featureType(?:\[\d+\])?|page|dmg[12]|(?:skill|save)/[a-z]+|midiProperties/[A-Za-z0-9_]+|healing/bonus|flags(?:/[A-Za-z0-9_.%-]+|\[\d+\])+|foundryEffects(?:\[[^\]]*\])?/changes(?:\[\d+\])?/(?:key|mode|value|priority)|activities(?:\[[^\]]*\])?/roll\.formula|foundryActivities(?:\[[^\]]*\])?/save/dc\.formula|foundryActivities(?:\[[^\]]*\])?/target\.affects/count|foundryActivities(?:\[[^\]]*\])?/check\.associated(?:\[\d+\])?|foundryActivities(?:\[[^\]]*\])?/consumption/targets(?:\[\d+\])?/target|additionalSpells(?:\[[^\]]*\])?/(?:known|innate|prepared)/_(?:\[\d+\])?(?:/(?:atwill|daily|weekly)\/[a-z0-9]+\[\d+\])?/choose|additionalSpells(?:\[[^\]]*\])?/expanded/\d+(?:\[\d+\])?/all|resources(?:\[[^\]]*\])?/count|activities(?:\[[^\]]*\])?/settings/(?:minimumAC|tempFormula)|activities(?:\[[^\]]*\])?/(?:range/value|save/dc\.formula|target\.affects/count|activity\.id)|foundryActivities(?:\[[^\]]*\])?/activity\.id|(?:foundryActivities|activities)(?:\[[^\]]*\])?/effects(?:\[\d+\])?/riders\.(?:activity|effect)(?:\[\d+\])?|activities(?:\[[^\]]*\])?/check\.associated(?:\[\d+\])?|activities(?:\[[^\]]*\])?/consumption\.targets(?:\[\d+\])?/value|activities(?:\[[^\]]*\])?/save\.dc\.formula|activities(?:\[[^\]]*\])?/(?:summon/)?profiles(?:\[\d+\])?/cr|foundryActivities(?:\[[^\]]*\])?/roll\.formula|foundryActivities(?:\[[^\]]*\])?/check/dc\.formula|foundryActivities(?:\[[^\]]*\])?/duration/units|foundryActivities(?:\[[^\]]*\])?/(?:summon/)?profiles(?:\[\d+\])?/uuid|foundryActivities(?:\[[^\]]*\])?/target/affects\.type|spell(?:\[[^\]]*\])?/school|spell(?:\[[^\]]*\])?/subschools(?:\[\d+\])?|foundryClassFeature(?:\[[^\]]*\])?/entryData/resources(?:\[[^\]]*\])?/faces|book(?:\[[^\]]*\])?/author|adventure(?:\[[^\]]*\])?/author|by|fluff(?:\[[^\]]*\])?/entries(?:\[[^\]]*\])?/font(?:\[\d+\])?|foundryImg(?:\[[^\]]*\])?|_copy(?:\[[^\]]*\])?/_mod/inherits\.valueExpression/value|_copy(?:\[[^\]]*\])?/_mod/items(?:\[\d+\])?/replace|items\[name=Example-[^\]]*\]/entr(?:y|ies)(?:\[\d+\])?|items\[name=[^\]]*(?:Playtesters?|Credits?|Artists?|Illustrators?|Authors?|Editors?|Cartographers?|Designers?|Developers?|Proofreaders?|Typesetters?|Consultants?|Playtest)[^\]]*\]/entries(?:\[\d+\])?|fontFamily|itemProperty(?:\[[^\]]*\])?/template|citation(?:\[[^\]]*\])?/name|appliesTo|upgradeType(?:\[\d+\])?|inherits/(?:weight|value)Expression|inherits/propertyAdd(?:\[\d+\])?|disease(?:\[[^\]]*\])?/color|reprintedAs(?:\[\d+\])?/uid|foundryFlags(?:\[[^\]]*\])?/activation\.condition|foundryEffects(?:\[[^\]]*\])?/name|entries\[name=References\]/entries(?:\[\d+\])?(?:/[ib]\[\d+\])?|entries\[name=参考文献\]/entries(?:\[\d+\])?(?:/[ib]\[\d+\])?|book(?:\[[^\]]*\])?/contents(?:\[[^\]]*\])?/headers(?:\[\d+\])?/header|book(?:\[[^\]]*\])?/coverCredit|bookData(?:\[[^\]]*\])?/data(?:\[[^\]]*\])?/entries(?:\[[^\]]*\])?/entries(?:\[\d+\])?/title|colLabels(?:\[\d+\])?)$")
 
 # Renderer variable placeholders like "<$cha_mod$>" (item charge counts) are
 # substituted verbatim by the site and must stay byte-identical.
@@ -533,12 +546,61 @@ _RETAINED_LATIN_NAMES = {
     # verbatim by adjudication.
     "CR <1",
     "/u/AeronDrake",
+    # DDDoD (PartneredDDDoD) binding rulings (2026-12-09 finalize):
+    # botanical species section headings in the four formation chapters keep
+    # their Latin binomials as section names (body text translated; the TOC
+    # headers mirror them), and Kickstarter backer-chosen creature/person
+    # names plus Latin image-caption taxa in the Pledgers' chapter are
+    # identity strings that stay verbatim.
+    "Khitania columnispicata",
+    "Ginkgo apodes",
+    "Siphonospermum simplex",
+    "Sinocarpus decussatus",
+    "Liaoningocladus boii",
+    "Weichselia reticulata",
+    "Marsilea sp.",
+    "Agathis sp.",
+    "Cladophlebis sp.",
+    "Nelumbites",
+    "Phyllites sp.",
+    "Pandanites trinervis",
+    "Araliaephyllum sp.",
+    "Sabalites longirhachis",
+    "Ettingshausenia onomasta",
+    "Klitzschophyllites flabellatus",
+    "Equisetum sp.",
+    "Jaguariba wiersemaniania",
+    "Welwitschiophyllum brasiliense",
+    "Ruffordia goeppertii",
+    "Cosmolepis",
+    "Plataleorhynchus",
+    "Gryphaea",
+    "April & Jakobi Dregan",
+    "Beth & Harrison",
+    "DragonRider9876 (Logan Bell)",
+    "Phengarornis (Leandro Mattos)",
+    "Derrick (Bardo)",
+    "Ogygiocarella",
+    "Ogyginus",
 }
 
 
 def is_retained_species_name(en_str) -> bool:
     s = (en_str or "").strip()
     return s in _RETAINED_SPECIES_NAMES or s in _RETAINED_LATIN_NAMES
+
+
+def is_bibliography_citation(en_str) -> bool:
+    s = (en_str or "").strip()
+    if not s or len(s) < 40 or any("\u4e00" <= ch <= "\u9fff" for ch in s):
+        return False
+    if not re.search(r"\b(?:19|20)\d{2}\b", s):
+        return False
+    # author-list shape: "Surname, I.I.," or "Surname, I.I., and Surname" with
+    # at least one ", " plus a period-delimited initial or year-period.
+    if ", " not in s:
+        return False
+    return bool(re.search(r"\b[A-Z]\.|, [A-Z]\.|\b(?:19|20)\d{2}\.", s))
 
 
 def is_table_value_cell(en_str) -> bool:
@@ -1015,7 +1077,11 @@ def main() -> int:
                 and job.en_str in projected_value
             )
             if untranslated and job.need_translate and not MACHINE_LEAF.search(job.key_path):
-                if is_table_value_cell(job.en_str) or is_retained_species_name(job.en_str):
+                if (
+                    is_table_value_cell(job.en_str)
+                    or is_retained_species_name(job.en_str)
+                    or is_bibliography_citation(job.en_str)
+                ):
                     # Homebrew dynamic-table value cells (variable-substitution
                     # tokens, legend-defined compact codes, dice/currency
                     # composites) and retained pseudo-Latin species names are

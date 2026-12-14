@@ -4,7 +4,7 @@ class PageFilterEquipment extends PageFilterBase {
 	static _MISC_FILTER_ITEMS = [
 		"物品组别",
 		"套组/一批物品",
-		"传奇",
+		"旧版(5e)",
 		"有图片",
 		"有简介",
 		"被重制",

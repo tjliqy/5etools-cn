@@ -14,11 +14,12 @@ export class OmnisearchUtilsUi {
 
 	static getResultLink (resultDoc) {
 		const isFauxPage = this._isFauxPage(resultDoc);
+		const name = resultDoc.cn ?? resultDoc.n;
 
-		if (isFauxPage) return veT`<span tabindex="0" ${resultDoc.h ? this._getResultLink_getHoverString(resultDoc.c, resultDoc.u, resultDoc.s, {isFauxPage}) : ""} class="omni__lnk-name ve-help">${resultDoc.cf}: ${resultDoc.n}</span>`;
+		if (isFauxPage) return veT`<span tabindex="0" ${resultDoc.h ? this._getResultLink_getHoverString(resultDoc.c, resultDoc.u, resultDoc.s, {isFauxPage}) : ""} class="omni__lnk-name ve-help">${resultDoc.cf}: ${name}</span>`;
 
 		const href = this.getResultHref(resultDoc);
-		return veT`<a href="${href}" ${resultDoc.h ? this._getResultLink_getHoverString(resultDoc.c, resultDoc.u, resultDoc.s, {isFauxPage}) : ""} class="omni__lnk-name">${resultDoc.cf}: ${resultDoc.cn ?? resultDoc.n}</a>`;
+		return veT`<a href="${href}" ${resultDoc.h ? this._getResultLink_getHoverString(resultDoc.c, resultDoc.u, resultDoc.s, {isFauxPage}) : ""} class="omni__lnk-name">${resultDoc.cf}: ${name}</a>`;
 	}
 
 	static _getResultLink_getHoverString (category, url, src, {isFauxPage = false} = {}) {
@@ -27,6 +28,7 @@ export class OmnisearchUtilsUi {
 			source: src,
 			hash: url,
 			isFauxPage,
+			isHideEnglishNames: true,
 		});
 	}
 

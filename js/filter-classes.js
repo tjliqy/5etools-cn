@@ -22,7 +22,7 @@ class PageFilterClassesBase extends PageFilterBase {
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
 			cnHeader: "杂项",
-			items: ["被重制", "协力者", "传奇"],
+			items: ["被重制", "协力者", "旧版(5e)"],
 			deselFn: (it) => { return ["被重制", "协力者", "换皮"].includes(it); },
 			displayFnMini: it => it === "被重制" ? "被重制" : it,
 			displayFnTitle: it => it === "被重制" ? it : "",

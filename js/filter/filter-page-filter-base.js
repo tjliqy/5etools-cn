@@ -154,7 +154,7 @@ export class PageFilterBase {
 		if (ent.srd52) ent._fMisc.push(MISC_FILTER_VALUE__SRD_5_2);
 		if (ent.basicRules2024) ent._fMisc.push(MISC_FILTER_VALUE__BASIC_RULES_2024);
 
-		if (SourceUtil.isLegacySourceWotc(ent.source)) ent._fMisc.push("传奇");
+		if (SourceUtil.isLegacySourceWotc(ent.source)) ent._fMisc.push("旧版(5e)");
 
 		if (ent.isReprinted) ent._fMisc.push("被重制");
 		if (ent._isCopy) ent._fMisc.push("修订");

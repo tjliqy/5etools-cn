@@ -53,7 +53,7 @@ class PageFilterRecipes extends PageFilterBase {
 		this._miscFilter = new Filter({
 			header: "Miscellaneous",
 			cnHeader: "杂项",
-			items: ["传奇"],
+			items: ["旧版(5e)"],
 			isMiscFilter: true,
 			displayFn: PageFilterRecipes._miscTagToFull,
 			deselFn: PageFilterBase.defaultMiscellaneousDeselFn.bind(PageFilterBase),

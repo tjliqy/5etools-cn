@@ -42,14 +42,14 @@ function _parseSizeTypeAlignment (line) {
 		"类人生物": "humanoid",
 		"构装生物": "construct",
 		"野兽": "beast",
-		"不死生物": "undead",
+		"亡灵": "undead",
 		"邪魔": "fiend",
-		"天界生物": "celestial",
+		"天族": "celestial",
 		"元素生物": "elemental",
-		"精类": "fey",
+		"妖精": "fey",
 		"巨人": "giant",
 		"怪兽": "monstrosity",
-		"泥形怪物": "ooze",
+		"泥怪": "ooze",
 		"植物": "plant",
 	};
 
