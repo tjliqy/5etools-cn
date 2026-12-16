@@ -159,7 +159,7 @@
 					"ENG_name": "Swipe",
 					"name": "滑掠",
 					"entries": [
-						"{@atkr m} 命中{@hit 5}，触及5尺。{@h}6（{@damage 1d6 + 3}）挥砍伤害。"
+						"{@atkr m} ：{@hit 5}，触及 5 尺。{@h} ：6（{@damage 1d6 + 3}）挥砍伤害。"
 					]
 				},
 				{
@@ -175,7 +175,7 @@
 					"ENG_name": "Big Grin",
 					"name": "大笑",
 					"entries": [
-						"{@actSave wis} {@dc 13}，伊利30尺范围内其可见的单一生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态，持续1分钟。被魅惑期间，目标会在其日常交谈中不时夹杂一些幸运数字。若目标受到任何伤害，该效应将提前结束。"
+						"{@actSave wis} {@dc 13}，伊利能看见的30尺内的一个生物。{@actSaveFail} 目标获得{@condition 魅惑|XPHB}状态，持续1分钟。在被{@condition 魅惑|XPHB}期间，目标会在普通对话中夹杂幸运数字。如果目标受到任意伤害，此效果提前结束。"
 					]
 				}
 			],
@@ -276,7 +276,7 @@
 					"ENG_name": "Looks So Cute",
 					"name": "真可爱",
 					"entries": [
-						"{@actSave wis} {@dc 11}，源自谜拟咪5尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的每名生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态，直至谜拟咪的下一回合开始。魅惑期间，目标陷入{@condition 失能|XPHB}状态，且在其回合内以最短且最直接的路径向谜拟咪移动，尝试进入谜拟咪5尺范围内并抚摸她。若目标受到任意伤害，目标身上的该效应终止。{@actSaveSuccess} 目标在24小时内免疫谜拟咪的真可爱。"
+						"{@actSave wis} {@dc 11}，谜拟咪周围5尺{@variantrule 光环 [效应区域]|XPHB|光环}范围内的每个生物。{@actSaveFail} 目标获得{@condition 魅惑|XPHB}状态，直到谜拟咪的下个回合开始。当处于{@condition 魅惑|XPHB}状态时，目标同时获得{@condition 失能|XPHB}状态，并在其回合内沿着最短最直接的路线向谜拟咪移动，试图进入她5尺范围内抚摸她。若目标受到任何伤害，此效果结束。{@actSaveSuccess} 目标在24小时内免疫谜拟咪的\"看起来真可爱\"。"
 					]
 				}
 			],
@@ -395,7 +395,7 @@
 					"ENG_name": "Luring Aroma",
 					"name": "诱引芳香",
 					"entries": [
-						"{@actSave wis} {@dc 12}，源自怪球的30尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的每名生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态直至其下一回合结束。魅惑期间，目标陷入{@condition 失能|XPHB}状态，且在其回合内以最短且最直接的路径向怪球移动，尝试移动至怪球5尺内。{@actSaveSuccess} 目标在24小时内免疫怪球的诱引芳香。"
+						"{@actSave wis} {@dc 12}，源自怪球的30尺{@variantrule 光环 [效应区域]|XPHB|光环}区域内的每名生物。{@actSaveFail} 目标陷入{@condition 魅惑|XPHB}状态直至其下一回合结束。{@condition 魅惑|XPHB}期间，目标陷入{@condition 失能|XPHB}状态，且在其回合内以最短且最直接的路径向怪球移动，尝试移动至怪球5尺内。{@actSaveSuccess} 目标在24小时内免疫怪球的诱引芳香。"
 					]
 				}
 			],
@@ -518,7 +518,7 @@
 					"ENG_name": "Swallow",
 					"name": "吞咽",
 					"entries": [
-						"{@actSave str} {@dc 17}，正受擒于八爪Plus的单一目标（八爪Plus同一时间至多可吞咽一个巨型目标，或三个大型及更小的目标）。{@actSaveFail} 目标被八爪Plus吞咽，并结束其{@condition 受擒|XPHB}状态。被吞咽的目标陷入{@condition 束缚|XPHB}状态，且对于源自八爪Plus外部的攻击和其他效应具有{@variantrule 掩护|XPHB|全身掩护}；被吞咽的生物{@hazard 窒息|XPHB|窒息}，并在其每个回合开始时受到17（{@damage 5d6}）强酸伤害。被吞咽的非魔法物件会在1分钟后被摧毁。",
+						"{@actSave str} {@dc 17}，一个被八爪Plus{@condition 受擒|XPHB}的目标（八爪Plus一次最多可以吞咽一个巨型目标或三个大型或更小的目标）。{@actSaveFail} 目标被八爪Plus吞咽，不再处于{@condition 受擒|XPHB}状态。被吞咽的目标获得{@condition 束缚|XPHB}状态，并对来自八爪Plus外部的攻击和效果具有{@variantrule 掩护|XPHB|全身掩护}；被吞咽的生物处于{@hazard 窒息|XPHB|窒息}状态，并在其每个回合开始时受到17（{@damage 5d6}）点强酸伤害。被吞咽的非魔法物品在1分钟后被摧毁。",
 						"若八爪Plus在一回合内受到来自其体内某个目标的至少25伤害，则八爪Plus必须在该回合结束时进行一次{@dc 17}的体质豁免，豁免失败则将吐出所有被吞咽的目标，每个目标均会跌落在八爪Plus10尺范围内的空间并陷入{@condition 倒地|XPHB}状态。如果八爪Plus死亡，则被吞咽生物不再被{@condition 束缚|XPHB}并可以使用15尺移动力逃离尸体，以{@condition 倒地|XPHB}状态脱离尸体。"
 					]
 				}

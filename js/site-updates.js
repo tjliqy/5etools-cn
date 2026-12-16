@@ -1,9 +1,9 @@
 export const SITE_UPDATE = {
-	date: "2026.12.08",
+	date: "2026.12.16",
 	content: [
-		"【官方电子扩展】{@filter 错位怪物卷二|bestiary|source=mismv2}（搬运自{@link 果园|https://www.goddessfantasy.net/bbs/index.php?topic=175522.0}）",
-		"增加对旧浏览器内核的兼容性改造。",
-		"修复怪物图鉴的免疫文本的鼠标悬浮框消失的问题。"
+		"搬运校对模组：{@adventure 耀光城之旅|JttRC}",
+		"修复搜索框中部分条目仍显示英文名的BUG。",
+		"修复筛选项中Legacy被翻译成\"传奇\"的错误，改为\"旧版(5e)\"。"
 	],
 };
 
