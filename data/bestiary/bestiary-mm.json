@@ -9056,7 +9056,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}"
+						"{@item 镶钉皮甲|phb|镶钉皮甲}"
 					]
 				}
 			],
@@ -10161,7 +10161,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}"
+						"{@item 镶钉皮甲|phb|镶钉皮甲}"
 					]
 				}
 			],
@@ -10571,7 +10571,7 @@
 					"ENG_name": "Claw",
 					"name": "爪击",
 					"entries": [
-						"{@atk mw} 命中{@hit 6}，触及5尺，单一目标。{@h}6 ({@damage 1d6 + 3}) 点穿刺伤害。"
+						"{@atk mw} 命中{@hit 6}，触及5尺，单一目标。{@h}6（{@damage 1d6 + 3}）点穿刺伤害。"
 					]
 				},
 				{
@@ -21972,7 +21972,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}",
+						"{@item 镶钉皮甲|phb|镶钉皮甲}",
 						"{@item 盾牌|phb}"
 					]
 				}
@@ -22050,7 +22050,7 @@
 					"ENG_name": "Multiattack",
 					"name": "多重攻击",
 					"entries": [
-						"这个卓尔发动两次短剑攻击。"
+						"卓尔发动两次短剑攻击。"
 					]
 				},
 				{
@@ -32924,7 +32924,7 @@
 				{
 					"ac": 16,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}",
+						"{@item 镶钉皮甲|phb|镶钉皮甲}",
 						"{@item 盾牌|phb}"
 					]
 				}
@@ -38106,7 +38106,7 @@
 				{
 					"ac": 18,
 					"from": [
-						"{@item 链甲|PHB}",
+						"{@item 链甲|phb}",
 						"{@item 盾牌|phb}"
 					]
 				}
@@ -49817,7 +49817,7 @@
 				{
 					"ac": 16,
 					"from": [
-						"{@item 链甲|PHB}"
+						"{@item 链甲|phb}"
 					]
 				}
 			],
@@ -50332,7 +50332,7 @@
 				{
 					"ac": 16,
 					"from": [
-						"{@item 链甲|PHB}"
+						"{@item 链甲|phb}"
 					]
 				}
 			],
@@ -68143,7 +68143,7 @@
 			"action": [
 				{
 					"ENG_name": "Multiattack (Humanoid or Hybrid Form Only)",
-					"name": "多重攻击（仅狼与半人形态）",
+					"name": "多重攻击（仅类人生物或混合形态）",
 					"entries": [
 						"野猪人发动两次攻击，其中牙撕Tusks攻击只能使用一次。"
 					]
@@ -68318,28 +68318,28 @@
 			"action": [
 				{
 					"ENG_name": "Multiattack (Humanoid or Hybrid Form Only)",
-					"name": "多重攻击（仅狼与半人形态）",
+					"name": "多重攻击（仅类人生物或混合形态）",
 					"entries": [
 						"鼠人发动两次攻击，其中啃咬Bite攻击只能使用一次。"
 					]
 				},
 				{
 					"ENG_name": "Bite (Rat or Hybrid Form Only)",
-					"name": "啃咬（仅鼠与半人形态）",
+					"name": "啃咬（仅老鼠或混合形态）",
 					"entries": [
-						"{@atk mw} {@hit 4}命中，触及范围5尺，单一目标。{@h}4（{@damage 1d4 + 2}）穿刺伤害。如果目标是类人生物，则其必须成功通过{@dc 11}的体质豁免检定，否则将受到{@variantrule 玩家角色|MM|兽化}诅咒。"
+						"{@atk mw} 命中{@hit 4}，触及5尺，单一目标。{@h}4（{@damage 1d4 + 2}）点穿刺伤害。如果目标是类人生物，则它必须成功通过一次{@dc 11}体质豁免，否则会染上鼠人的{@variantrule 玩家角色|MM|兽化}诅咒。"
 					]
 				},
 				{
 					"ENG_name": "Shortsword (Humanoid or Hybrid Form Only)",
-					"name": "短剑（仅类人与半人形态）",
+					"name": "短剑（仅类人生物或混合形态）",
 					"entries": [
 						"{@atk mw} 命中{@hit 4}，触及5尺，单一目标。{@h}5（{@damage 1d6 + 2}）点穿刺伤害。"
 					]
 				},
 				{
 					"ENG_name": "Hand Crossbow (Humanoid or Hybrid Form Only)",
-					"name": "手弩（仅类人与半人形态）",
+					"name": "手弩（仅类人生物或混合形态）",
 					"entries": [
 						"{@atk rw} 命中{@hit 4}，射程30/120尺，单一目标。{@h}5（{@damage 1d6 + 2}）点穿刺伤害。"
 					]
@@ -68500,7 +68500,7 @@
 			"action": [
 				{
 					"ENG_name": "Multiattack (Humanoid or Hybrid Form Only)",
-					"name": "多重攻击（仅狼与半人形态）",
+					"name": "多重攻击（仅类人生物或混合形态）",
 					"entries": [
 						"类人形态下，虎人发动两次弯刀攻击或两次长弓攻击。在半人形态下，它可以像类人形态一样进行攻击，或发动两次爪抓攻击。"
 					]
@@ -68706,7 +68706,7 @@
 			"action": [
 				{
 					"ENG_name": "Multiattack (Humanoid or Hybrid Form Only)",
-					"name": "多重攻击（仅狼与半人形态）",
+					"name": "多重攻击（仅类人生物或混合形态）",
 					"entries": [
 						"狼人发动两次攻击：两次矛攻击（类人形态），或一次啃咬攻击与一次爪击攻击（半人形态）。"
 					]
@@ -69053,7 +69053,7 @@
 				{
 					"ac": 14,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}"
+						"{@item 镶钉皮甲|phb|镶钉皮甲}"
 					]
 				}
 			],

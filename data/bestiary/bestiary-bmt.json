@@ -90,7 +90,7 @@
 				{
 					"ac": 16,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}"
+						"{@item 镶钉皮甲|phb|镶钉皮甲}"
 					]
 				}
 			],
@@ -1033,21 +1033,21 @@
 				},
 				{
 					"ENG_name": "Bite (Rat or Hybrid Form Only)",
-					"name": "啃咬（仅鼠与半人形态）",
+					"name": "啃咬（仅老鼠或混合形态）",
 					"entries": [
 						"{@atk mw} {@hit 8} 命中，触及范围 5 尺，单一目标。{@h}26 ({@damage 5d8 + 4}) 穿刺伤害。如果目标是类人生物，它必须成功通过一次 {@dc 14} 的体质豁免检定，否则将被诅咒感染 {@variantrule 玩家角色|MM|兽化}。当以此方式被诅咒时，目标保留其阵营、语言和装备，但在其他方面使用鼠人数据卡，排除那些需要目标没有的装备才能使用的动作。在天空中有满月的任何夜晚，目标会变成一个由地下城主控制的通用角色，并保持此状态直到夜晚结束。一个 {@spell 移除诅咒} 法术或类似的魔法可以结束此诅咒。"
 					]
 				},
 				{
 					"ENG_name": "Shortsword (Humanoid or Hybrid Form Only)",
-					"name": "短剑（仅类人与半人形态）",
+					"name": "短剑（仅类人生物或混合形态）",
 					"entries": [
 						"{@atk mw} {@hit 8} 命中，触及5尺，单一目标。{@h}11（{@damage 2d6 + 4}）穿刺伤害外加10（{@damage 3d6}）毒素伤害。"
 					]
 				},
 				{
 					"ENG_name": "Hand Crossbow (Humanoid or Hybrid Form Only)",
-					"name": "手弩（仅类人与半人形态）",
+					"name": "手弩（仅类人生物或混合形态）",
 					"entries": [
 						"{@atk rw} {@hit 8} 命中，射程30/120尺，单一目标。{@h}11（{@damage 2d6 + 4}）穿刺伤害外加10（{@damage 3d6}）毒素伤害。"
 					]
@@ -4359,7 +4359,7 @@
 				},
 				{
 					"ENG_name": "Attack (Costs 2 Actions)",
-					"name": "攻击（花费2个动作）",
+					"name": "攻击（消耗2动作）",
 					"entries": [
 						"玛拉希克斯发动一次锻锤或鞭击攻击。"
 					]
