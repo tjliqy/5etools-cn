@@ -75,7 +75,8 @@ const searchIndex = elasticlunr(function () {
 	this.addField("sA");
 	this.setRef("id");
 });
-SearchUtil.removeStemmer(searchIndex);
+// js/search.js 重构后 SearchUtil.removeStemmer 已移除，改用 js/utils.js initSearchIndex 的等价写法
+searchIndex.pipeline.remove(elasticlunr.Pipeline.getRegisteredFunction("stemmer"));
 
 docs.forEach(doc => {
 	doc.cf = Parser.pageCategoryToFull(doc.c);
