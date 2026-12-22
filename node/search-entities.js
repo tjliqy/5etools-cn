@@ -69,7 +69,7 @@ const getEnglishEntity = (doc) => {
 elasticlunr.clearStopWords();
 elasticlunr.utils.warn = () => {};
 const searchIndex = elasticlunr(function () {
-	this.use(lunr.zh);
+	this.use(elasticlunr.zh);
 	this.addField("n");
 	this.addField("cn");
 	this.addField("sA");
