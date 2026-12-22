@@ -1,9 +1,9 @@
 export const SITE_UPDATE = {
-	date: "2026.12.16",
+	date: "2026.12.22",
 	content: [
-		"搬运校对模组：{@adventure 耀光城之旅|JttRC}",
-		"修复搜索框中部分条目仍显示英文名的BUG。",
-		"修复筛选项中Legacy被翻译成\"传奇\"的错误，改为\"旧版(5e)\"。"
+		"搬运校对{@adventure 深水城：龙金劫|WDH}",
+		"修复{@adventure 耀光城之旅|JttRC}中部分怪物仍为机翻的问题",
+		"感谢{@link 译骰书馆公益中转站|https://trpg.fenpei.art}对本站的大力支持！"
 	],
 };
 
