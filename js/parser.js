@@ -5052,7 +5052,7 @@ Parser.TOOLS_TO_CN = {
 };
 
 Parser.MON_TAG_TO_CN = {
-	"aarakocra": "阿兰寇拉鹰人",
+	"aarakocra": "鸟羽人",
 	"adult chromatic": "成年色彩龙",
 	"angel": "天使",
 	"any": "任意",
