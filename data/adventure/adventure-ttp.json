@@ -18,11 +18,11 @@
 							"type": "insetReadaloud",
 							"id": "070",
 							"entries": [
-								"遇到这样的方框，请在角色初次抵达某地时，或在正文指明的特定情形下，向玩家朗读或转述框内的文字。"
+								"凡以这种方框呈现的文字，都应在角色初次抵达某地，或如正文所述的特定情形下，向玩家朗读或转述。"
 							]
 						},
 						"本书涉及的大部分生物都能在《{@book 怪物图鉴|mm}》《{@book 瓦罗怪物指南|VGM}》和《{@adventure 湮灭之墓|ToA}》中查到数据卡，另有几种新怪物收录在本扩充包末尾。看到以{@bold 粗体}标出的生物名称，就请翻到《{@book 怪物图鉴|mm}》查阅其数据卡。若数据卡另有出处，文中会特别注明。",
-						"冒险中提到的法术和装备详见《{@book 玩家手册|phb}》，魔法物品详见《{@book 城主指南|dmg}》。",
+						"冒险中提及的法术与装备在《{@book 玩家手册|phb}》中有描述，魔法物品则在《{@book 城主指南|dmg}》中描述。",
 						{
 							"ENG_name": "The Snout of Omgar",
 							"name": "奥姆加之鼻",
@@ -331,7 +331,7 @@
 						},
 						{
 							"ENG_name": "Using This Supplement",
-							"name": "如何使用本扩充包",
+							"name": "使用本扩展",
 							"type": "section",
 							"id": "002",
 							"page": 2,
@@ -808,7 +808,7 @@
 				},
 				{
 					"ENG_name": "Island Locations",
-					"name": "岛上各地",
+					"name": "岛屿地点",
 					"type": "section",
 					"id": "01e",
 					"page": 8,
@@ -1242,7 +1242,7 @@
 									"page": 8,
 									"colLabels": [
 										"d8",
-										"见闻"
+										"逸闻"
 									],
 									"colStyles": [
 										"col-2 text-center",
@@ -1416,7 +1416,7 @@
 											"caption": "啊哟哟商品",
 											"page": 9,
 											"colLabels": [
-												"售价",
+												"花费",
 												"商品"
 											],
 											"colStyles": [
@@ -2455,7 +2455,7 @@
 								},
 								{
 									"ENG_name": "11. Throne Room",
-									"name": "11. 王座厅",
+									"name": "11. 王座室",
 									"type": "entries",
 									"id": "038",
 									"page": 14,
@@ -2523,7 +2523,7 @@
 										},
 										{
 											"ENG_name": "Bridge",
-											"name": "吊桥",
+											"name": "桥梁",
 											"type": "entries",
 											"id": "03d",
 											"entries": [
@@ -2719,7 +2719,7 @@
 											"page": 16,
 											"colLabels": [
 												"容器",
-												"所装物品"
+												"内容"
 											],
 											"colStyles": [
 												"col-4",
@@ -2735,7 +2735,7 @@
 													"80磅盐"
 												],
 												[
-													"1号木箱",
+													"1号箱",
 													"马兹提卡（Maztica）铸造的金币150枚"
 												],
 												[
@@ -2747,7 +2747,7 @@
 													"叠放整齐的婚纱和头纱一套（25金币）"
 												],
 												[
-													"4号木箱",
+													"4号箱",
 													"一套{@item 炼金工具|phb}和四瓶{@item 炽火胶(扁瓶装)|phb|炽火胶}"
 												],
 												[
@@ -2763,7 +2763,7 @@
 													"一支镶有珍珠母的{@item 望远镜|phb}（1,000金币），搁在紫色天鹅绒枕头上"
 												],
 												[
-													"8号木箱",
+													"8号箱",
 													"五十小瓶扎哈拉（Zakhara）香水（每瓶5金币）"
 												],
 												[
@@ -2779,20 +2779,20 @@
 													"一架拆散的木制{@item 雪橇|phb}，重300磅（20金币），附有用{@language 通用语|phb}写的组装说明"
 												],
 												[
-													"3号板条箱",
+													"3号箱子",
 													"一把{@item 鲁特琴|phb}（35金币）、一把{@item 里拉琴|phb}（35金币）和一把{@item 提琴|phb}（30金币），用稻草包好"
 												],
 												[
-													"4号板条箱",
+													"4号箱子",
 													"五把{@item 重弩|phb|重弩}和100支{@item 弩矢|phb|弩矢}，用稻草包好"
 												],
 												[
 													"1号陶罐",
-													"空"
+													"空的"
 												],
 												[
 													"2号陶罐",
-													"空"
+													"空的"
 												],
 												[
 													"3号陶罐（绘有飞马）",
@@ -2921,7 +2921,7 @@
 												"蛞蝓在这座洞穴内受到伤害时，可以用反应活化克拉肯雕像的一条触须，令其对雕像20尺内、蛞蝓能看见的一个生物发动一次近战武器攻击（{@hit +3|{@hit 3} 命中}）。若命中，触须造成8（{@damage 1d8 + 4}）点钝击伤害。",
 												"它具有60尺黑暗视觉。",
 												"它听得懂{@language 深渊语|phb}、{@language 原初语|phb|水族语}和{@language 通用语|phb}，但无法说话。",
-												"它的挑战等级为3（700经验值）。"
+												"它的挑战等级为3（700 XP）。"
 											]
 										},
 										"这里还有两只{@creature 幽影||幽影}，与{@area 11|038}里的幽影相似。若{@creature 巨蛞蝓|TTP}受到伤害，它们就会从克拉肯雕像后现身攻击。若蛞蝓的生命值降至11点或更低，它就会对自己施展{@spell 庇护术}，畏缩在克拉肯雕像后面。",
@@ -2954,7 +2954,7 @@
 										},
 										{
 											"ENG_name": "Development",
-											"name": "后续发展",
+											"name": "发展",
 											"type": "entries",
 											"id": "055",
 											"entries": [
@@ -3406,31 +3406,31 @@
 									"ENG_name": "Developer and Managing Editor:",
 									"name": "开发兼执行主编：",
 									"type": "item",
-									"entry": "杰里米·克劳福德"
+									"entry": "Jeremy Crawford"
 								},
 								{
 									"ENG_name": "Editor:",
 									"name": "编辑：",
 									"type": "item",
-									"entry": "金·莫汉"
+									"entry": "Kim Mohan"
 								},
 								{
 									"ENG_name": "Illustrators:",
 									"name": "插画师：",
 									"type": "item",
-									"entry": "理查德·惠特斯、肖恩·伍德"
+									"entry": "Richard Whitters, Shawn Wood"
 								},
 								{
 									"ENG_name": "Graphic Designer:",
 									"name": "平面设计师：",
 									"type": "item",
-									"entry": "埃米·坦吉"
+									"entry": "Emi Tanji"
 								},
 								{
 									"ENG_name": "Cartographer:",
-									"name": "制图：",
+									"name": "地图作者：",
 									"type": "item",
-									"entry": "威尔·道尔"
+									"entry": "Will Doyle"
 								},
 								"TSR公司于1986年出版的D&D游戏补充资料《{@i 生物目录}》（Creature Catalog）为本扩充包提供了灵感和部分文字。"
 							]
@@ -3439,7 +3439,7 @@
 				},
 				{
 					"ENG_name": "Handouts",
-					"name": "玩家资料",
+					"name": "资料",
 					"type": "section",
 					"id": "067",
 					"entries": [

@@ -139,7 +139,8 @@
 				"translator": "不全书"
 			},
 			"tokenCustom": true,
-			"hasToken": true
+			"hasToken": true,
+			"translator": "AI翻译"
 		},
 		{
 			"ENG_name": "Maude",
@@ -163,7 +164,8 @@
 				"translator": "不全书"
 			},
 			"tokenCustom": true,
-			"hasToken": true
+			"hasToken": true,
+			"translator": "AI翻译"
 		},
 		{
 			"ENG_name": "Mr. Greystone",
@@ -189,7 +191,7 @@
 				{
 					"ac": 15,
 					"from": [
-						"{@item 镶钉皮甲|PHB|镶钉皮甲}"
+						"{@item 镶钉皮甲|phb|镶钉皮甲}"
 					]
 				}
 			],
@@ -249,7 +251,7 @@
 					"ENG_name": "Club",
 					"name": "短棒",
 					"entries": [
-						"{@atk mw} 命中{@hit 7}，触及5尺，单一目标。{@h}11（{@damage 2d6 + 4}）点钝击伤害。"
+						"{@atk mw} 命中{@hit 7}，触及 5 尺，单一目标。{@h}11 ({@damage 2d6 + 4}) 点钝击伤害。"
 					]
 				},
 				{
@@ -285,7 +287,8 @@
 				"RNG",
 				"RW"
 			],
-			"hasToken": true
+			"hasToken": true,
+			"translator": "AI翻译"
 		}
 	]
 }

@@ -496,7 +496,6 @@
 				"CC"
 			],
 			"hasToken": true,
-			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
@@ -1889,7 +1888,7 @@
 					"ENG_name": "Quarterstaff",
 					"name": "长棍",
 					"entries": [
-						"{@atk mw} 命中{@hit 6}（使用{@spell 橡棍术}时{@hit 4}），触及5尺，单一目标。{@h}7（{@damage 1d6 + 4}）钝击伤害，若双手持用则为8（{@damage 1d8 + 4}）钝击伤害，或使用{@spell 橡棍术}时为6（{@damage 1d8 + 2}）钝击伤害。"
+						"{@atk mw} {@hit 6}命中（使用橡棍术时为{@hit 4}命中），触及5尺，单一目标。{@h}7（{@damage 1d6 + 4}）钝击伤害，若双手持握则为8（{@damage 1d8 + 4}）钝击伤害，或使用{@spell 橡棍术}时为6（{@damage 1d8 + 2}）钝击伤害。"
 					]
 				}
 			],
@@ -1907,7 +1906,6 @@
 				"MLW"
 			],
 			"hasToken": true,
-			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
@@ -2916,7 +2914,6 @@
 				"G"
 			],
 			"hasToken": true,
-			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
@@ -3739,7 +3736,7 @@
 				},
 				{
 					"ENG_name": "Friend of the Sea",
-					"name": "大海之友",
+					"name": "海洋之友",
 					"entries": [
 						"通过手势和声音，俄申努斯可以与任何具有天生游泳速度的野兽交流简单的想法。"
 					]
@@ -3900,7 +3897,7 @@
 				},
 				{
 					"ENG_name": "Hook",
-					"name": "铁钩",
+					"name": "钩爪",
 					"entries": [
 						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}7（{@damage 1d8 + 3}）点穿刺伤害，并且目标{@condition 受擒}（逃脱{@dc 13}）。"
 					]
@@ -4636,7 +4633,7 @@
 					"ENG_name": "Bite",
 					"name": "啃咬",
 					"entries": [
-						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}5（{@damage 1d4 + 3}）穿刺伤害。"
+						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}5（{@damage 1d4 + 3}）点穿刺伤害。"
 					]
 				},
 				{
@@ -4772,7 +4769,7 @@
 					"ENG_name": "Bite",
 					"name": "啃咬",
 					"entries": [
-						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}5（{@damage 1d4 + 3}）穿刺伤害。"
+						"{@atk mw} 命中{@hit 5}，触及5尺，单一目标。{@h}5（{@damage 1d4 + 3}）点穿刺伤害。"
 					]
 				},
 				{
@@ -5613,7 +5610,6 @@
 				"DR"
 			],
 			"hasToken": true,
-			"hasFluff": true,
 			"hasFluffImages": true
 		},
 		{
@@ -6281,7 +6277,7 @@
 				},
 				{
 					"ENG_name": "Bite (Costs 2 Actions)",
-					"name": "啃咬（消耗2个动作）",
+					"name": "啃咬（花费2个动作）",
 					"entries": [
 						"千齿进行一次咬击。"
 					]

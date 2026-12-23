@@ -2057,8 +2057,9 @@
 			"source": "ToA",
 			"page": 167,
 			"entries": [
-				"当你由于受到伤害而使生命值降低至0时，你可以选择使其降低至1点。该护咒使用九次后消失。"
-			]
+				"当你由于受到伤害而使生命值降低至 0 时，你可以选择使其降低至 1 点。该护咒使用九次后消失。"
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Charm of Pandaria",
@@ -2348,8 +2349,9 @@
 			"source": "ToA",
 			"page": 167,
 			"entries": [
-				"该护咒使你免疫非魔法攻击的穿刺和挥砍伤害，但获得钝击易伤。该护咒持续10天后消失。"
-			]
+				"该护咒使你免疫非魔法攻击的穿刺和挥砍伤害，但获得钝击易伤。该护咒持续 10 天后消失。"
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Charm of the Donjon",
@@ -2481,8 +2483,9 @@
 			"source": "ToA",
 			"page": 167,
 			"entries": [
-				"该护咒允许你用一个动作来吃下一口刚刚死亡不超过1天的类人生物的肉。当你这样做时，你恢复{@dice 3d8 + 3}点生命值。该护咒使用3次后消失。"
-			]
+				"该护咒允许你用一个动作来吃下一口刚刚死亡不超过 1 天的类人生物的肉。当你这样做时，你恢复 {@dice 3d8 + 3} 点生命值。该护咒使用 3 次后消失。"
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Charm of the Heroes' Feast",
@@ -2595,8 +2598,9 @@
 			"source": "ToA",
 			"page": 167,
 			"entries": [
-				"该护咒可以让你的一处残缺肢体或器官重新长出来，比如一条胳膊、一只脚或一只眼睛。该护咒使用1次后消失。"
-			]
+				"该护咒可以让你的一处残缺肢体或器官重新长出来，比如一条胳膊、一只脚或一只眼睛。该护咒使用 1 次后消失。"
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Charm of the Mirage",
@@ -2873,8 +2877,9 @@
 			"source": "ToA",
 			"page": 167,
 			"entries": [
-				"该护咒可以让你用一个动作吐出一只青蛙。青蛙理解并听从你的命令。该护咒使用3次后消失。"
-			]
+				"该护咒可以让你用一个动作吐出一只青蛙 frog。青蛙理解并听从你的命令。该护咒使用 3 次后消失。"
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Charm of the Talons",
@@ -3027,8 +3032,9 @@
 			"source": "ToA",
 			"page": 167,
 			"entries": [
-				"在该护咒持续期间，你可以用一个动作，通过气味来确定30英尺内的贵重金属和宝石的位置，比如硬币和珠宝。该护咒持续3天后消失。"
-			]
+				"当该护咒持续时，你可以用一个动作，通过气味来确定 30 尺内的贵重金属和石头的位置，比如硬币和宝石。该护咒持续 3 天后消失。"
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Charm of Vicious Mockery",
@@ -3124,7 +3130,7 @@
 			"source": "ToA",
 			"page": 179,
 			"entries": [
-				"当你携带着无脸粘土时，你无需饮食和呼吸。携带该玩偶时，该增益持续30天。之后，该护咒从你身上消失。",
+				"当你携带着无脸粘土时，你无需饮食和呼吸。携带该玩偶时，该增益持续 30 天。之后，该护咒从你身上消失。",
 				"每只玩偶都是一个微型构装生物。摧毁玩偶会让其中小孩的灵魂被{@adventure 易魂装置|ToA|5|易魂装置}捕获。",
 				{
 					"type": "statblockInline",
@@ -3149,10 +3155,12 @@
 						],
 						"conditionImmune": [
 							"poisoned"
-						]
+						],
+						"translator": "吃掉花的羊等"
 					}
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Clockwerk Charm",
@@ -4094,11 +4102,12 @@
 							"ENG_name": "Power:",
 							"name": "能力：",
 							"type": "item",
-							"entry": "宿主的敏捷值变成23，除非它已经更高。"
+							"entry": "宿主的敏捷值变成 23，除非它已经更高。"
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Innocent Blood",
@@ -4260,10 +4269,12 @@
 						],
 						"conditionImmune": [
 							"poisoned"
-						]
+						],
+						"translator": "吃掉花的羊等"
 					}
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Karametra's Devotee",
@@ -4534,7 +4545,8 @@
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Manifest Charm of Daanvi, the Perfect Order",
@@ -4706,13 +4718,13 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "诚实而善良"
+							"entry": "诚实且善良"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
 							"name": "继承的缺点：",
 							"type": "item",
-							"entry": "\"无论任何时候，我都只说真话。\""
+							"entry": "\"无论何时，我都只说真话。\""
 						},
 						{
 							"ENG_name": "Enemy:",
@@ -4724,11 +4736,12 @@
 							"ENG_name": "Power:",
 							"name": "能力：",
 							"type": "item",
-							"entry": "宿主可以使用一个动作来{@condition 隐形}。宿主穿戴和携带的所有物件只要还在宿主身上，就会与宿主一同{@condition 隐形}。如果宿主攻击、施法、强迫他人进行豁免或造成伤害，该隐形效果将结束。"
+							"entry": "宿主可以使用一个动作来{@condition 隐形}。你正在持用和携带的所有物件都将与你一同{@condition 隐形}。如果你攻击、施法、强迫他人进行豁免或造成伤害，该隐形效果将结束。"
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Mogis's Devotee",
@@ -4804,7 +4817,7 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "自私而残忍"
+							"entry": "自私且残忍"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
@@ -4822,11 +4835,12 @@
 							"ENG_name": "Power:",
 							"name": "能力：",
 							"type": "item",
-							"entry": "宿主可以在垂直表面上自由移动，也可以倒挂在天花板上移动，且无需占用双手。宿主还将获得与其步行速度相同的攀爬速度。"
+							"entry": "宿主可以在垂直表面和天花板上自由移动，这无需占用你的双手。你还将获得与你的步行速度相同的攀爬速度。"
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Nylea's Devotee",
@@ -4917,7 +4931,7 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "胆怯而偏执"
+							"entry": "胆怯且偏执"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
@@ -4935,11 +4949,12 @@
 							"ENG_name": "Power:",
 							"name": "能力：",
 							"type": "item",
-							"entry": "宿主可以额外同调一个魔法物品。当奥博娜卡离开宿主时，宿主失去与所有魔法物品的同调。"
+							"entry": "宿主可以额外同调一个魔法物品。当奥博娜卡离开你时，你失去与所有魔法物品的同调。"
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Observatory Charm",
@@ -5019,7 +5034,7 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "精明而狡诈"
+							"entry": "精明且狡诈"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
@@ -5037,11 +5052,12 @@
 							"ENG_name": "Power:",
 							"name": "能力：",
 							"type": "item",
-							"entry": "宿主不会被{@status 突袭}，所有感知检定具优势，并且不会受到任何坠落伤害。"
+							"entry": "宿主不会被{@status 突袭}，同时你所有基于感知的属性检定具优势，并且你不会受到任何坠落伤害。"
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Pharika's Devotee",
@@ -5379,7 +5395,7 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "明智而善良"
+							"entry": "智慧且高尚"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
@@ -5401,7 +5417,8 @@
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Sight of the Earth-Warder",
@@ -5472,7 +5489,7 @@
 				}
 			],
 			"entries": [
-				"当你携带着草包时，该护咒使你可以使用一个动作施放法术{@spell 以太化}，无需任何法术成分。使用三次后，该护咒从你身上消失。",
+				"当你携带着草包时，该护咒使你可以使用一个动作施放法术{@spell 以太化}，无需任何法术成分。使用三遍后，该护咒从你身上消失。",
 				"每只玩偶都是一个微型构装生物。摧毁玩偶会让其中小孩的灵魂被{@adventure 易魂装置|ToA|5|易魂装置}捕获。",
 				{
 					"type": "statblockInline",
@@ -5497,10 +5514,12 @@
 						],
 						"conditionImmune": [
 							"poisoned"
-						]
+						],
+						"translator": "吃掉花的羊等"
 					}
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Strength of Wrynn",
@@ -5694,7 +5713,7 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "自私自利而优柔寡断"
+							"entry": "自私自利且优柔寡断"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
@@ -5716,7 +5735,8 @@
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Vlagomir's Spark",
@@ -5767,7 +5787,7 @@
 							"ENG_name": "Personality:",
 							"name": "个性：",
 							"type": "item",
-							"entry": "暴力而疯狂"
+							"entry": "暴力且疯狂"
 						},
 						{
 							"ENG_name": "Inherited flaw:",
@@ -5785,11 +5805,12 @@
 							"ENG_name": "Power:",
 							"name": "能力：",
 							"type": "item",
-							"entry": "宿主可以用动作对周围60英尺内自己可以看见的一个生物发动一次心灵打击。目标必须进行一次{@dc 16}的感知豁免，豁免失败则陷入{@condition 震慑}，直至目标的下回合结束时。"
+							"entry": "宿主可以用动作对周围 60 英尺内你可以看见的一个生物发动一次心灵打击。目标必须进行一次 {@dc 16} 的感知豁免，豁免失败则陷入{@condition 震慑}，直至其下回合结束时。"
 						}
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		},
 		{
 			"ENG_name": "Yuan-Ti Pureblood Transformation",
@@ -5824,7 +5845,7 @@
 					"name": "黑暗视觉",
 					"type": "entries",
 					"entries": [
-						"你在60英尺范围内能将微光光照视为明亮光照，将黑暗视为微光光照。你无法在黑暗中分辨颜色，只能看到有灰度的黑白画面。"
+						"你在60尺范围内的微光光照下视物视为明亮光照，60尺黑暗下视物视为微光光照。你无法在黑暗中分辨颜色，只能看到灰色轮廓。"
 					]
 				},
 				{
@@ -5832,7 +5853,7 @@
 					"name": "天生施法",
 					"type": "entries",
 					"entries": [
-						"你掌握了戏法{@spell 毒气喷涌||毒气喷溅}。你可以通过此特质无限次地施放{@spell 化兽为友}，但只能用它来影响蛇类。从3级开始，你也可以通过此特质施放{@spell 暗示术}。一旦你施放了它，在下次长休完成前你无法再次施放。魅力是你施放这些法术的关键施法属性。"
+						"你习得戏法{@spell 毒气喷涌}。你可以通过此特质无限制地施放{@spell 化兽为友}，但以此施放的法术目标只能是蛇。从3级开始，你还可以通过此特质施放{@spell 暗示术}。一旦你施放了它，在你完成一次长休前无法再次施放。魅力是你这些法术的施法属性。"
 					]
 				},
 				{
@@ -5840,18 +5861,19 @@
 					"name": "魔法抗性",
 					"type": "entries",
 					"entries": [
-						"你为了对抗法术或其他魔法效应而进行的豁免具优势。"
+						"你在对抗法术和其他魔法效果时进行的豁免检定具有优势。"
 					]
 				},
 				{
 					"ENG_name": "Poison Immunity",
-					"name": "毒素免疫",
+					"name": "中毒免疫",
 					"type": "entries",
 					"entries": [
 						"你免疫毒素伤害和{@condition 中毒}状态。"
 					]
 				}
-			]
+			],
+			"translator": "吃掉花的羊等"
 		}
 	]
 }
