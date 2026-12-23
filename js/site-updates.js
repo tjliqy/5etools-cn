@@ -1,8 +1,9 @@
 export const SITE_UPDATE = {
-	date: "2026.12.22",
+	date: "2026.12.23",
 	content: [
-		"搬运校对{@adventure 深水城：龙金劫|WDH}",
-		"修复{@adventure 耀光城之旅|JttRC}中部分怪物仍为机翻的问题",
+		"搬运校对{@adventure 湮灭之墓|TOA}、{@adventure 龟人扩充包|TTP}",
+		"AI翻译《NERDS恢复和谐系列》",
+		"更新站内{@link 术语表|https://5e.kiwee.top/terms.html}",
 		"感谢{@link 译骰书馆公益中转站|https://trpg.fenpei.art}对本站的大力支持！"
 	],
 };
