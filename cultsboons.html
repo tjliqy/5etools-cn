@@ -72,17 +72,14 @@
 
 	<!-- 百度自动推送 -->
 	<script>
-		(function(){
-			var bp = document.createElement('script');
-			var curProtocol = window.location.protocol.split(':')[0];
-			if (curProtocol === 'https') {
-				bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-			} else {
-				bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-			}
-			var s = document.getElementsByTagName("script")[0];
-			s.parentNode.insertBefore(bp, s);
-		})();
+		// List pages start initializing on the window load event.
+		window.addEventListener("load", () => {
+			const bp = document.createElement("script");
+			bp.src = window.location.protocol === "https:"
+				? "https://zz.bdstatic.com/linksubmit/push.js"
+				: "http://push.zhanzhang.baidu.com/push.js";
+			document.head.appendChild(bp);
+		}, {once: true});
 	</script>
 </head>
 
