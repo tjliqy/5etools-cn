@@ -2561,7 +2561,7 @@
 				{
 					"type": "list",
 					"items": [
-						"直到法术结束，该生物{@variantrule 免疫|XPHB}{@condition 魅惑|XPHB}和{@condition 恐慌|XPHB}状态。如果该生物已经陷入{@condition 魅惑|XPHB}和{@condition 恐慌|XPHB}状态，则这些状态在持续时间内被压制。",
+						"直到法术结束，该生物{@variantrule 免疫|XPHB}{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态。如果该生物已经陷入{@condition 魅惑|XPHB}或{@condition 恐慌|XPHB}状态，则这些状态在持续时间内被压制。",
 						"该生物对你选择的之前{@variantrule 敌对【态度】|XPHB|敌对}的生物态度变为{@variantrule 冷漠【态度】|XPHB|冷漠}。该冷漠态度持续到目标受到伤害或者看到自己的盟友受到伤害。当法术结束时，该生物恢复到原本的态度。"
 					]
 				}
@@ -2743,7 +2743,7 @@
 				}
 			],
 			"entries": [
-				"选择法术距离内你可见的一名类人生物，迫使该生物进行一次感知豁免，如果你或者你的同伴正在与它战斗，它进行的这次豁免将具有{@variantrule 优势|XPHB}优势。如果它豁免失败，它陷入{@condition 魅惑|XPHB}魅惑状态直到法术结束，或者直到你或你的同伴对它造成伤害。被{@condition 魅惑|XPHB}魅惑的生物将对你{@variantrule 友好【态度】|XPHB|友好}。在法术结束时，生物会知道它曾被你{@condition 魅惑|XPHB}魅惑。"
+				"选择法术距离内你可见的一名类人生物，迫使该生物进行一次感知豁免，如果你或者你的同伴正在与它战斗，它进行的这次豁免将具有{@variantrule 优势|XPHB}。如果它豁免失败，它陷入{@condition 魅惑|XPHB}魅惑状态直到法术结束，或者直到你或你的同伴对它造成伤害。被{@condition 魅惑|XPHB}魅惑的生物将对你{@variantrule 友好【态度】|XPHB|友好}。在法术结束时，生物会知道它曾被你{@condition 魅惑|XPHB}魅惑。"
 			],
 			"entriesHigherLevel": [
 				{
